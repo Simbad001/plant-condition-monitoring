@@ -32,7 +32,7 @@ Written 27 Dec 2026. One HTML file (`index.html`, about 390 KB). It runs offline
 
 All lengths are in metres. x points east, y points north, z is height. An area's (x, y) is its south-west corner; a machine's (x, y) is its centre. Every machine is drawn as a 2.8 m x 1.8 m box, whatever its real size.
 
-## Data format (the 4 tables from the assessment)
+## Data format (the 4 tables from `../layout-planning.md`)
 
 | File | Columns |
 |---|---|
@@ -44,7 +44,7 @@ All lengths are in metres. x points east, y points north, z is height. An area's
 - The page recognises each table from its header row, so file names do not matter.
 - Extra columns are kept.
 - Files separated by semicolons (German Excel) and decimal commas are read too.
-- Two changes from the assessment: `name` was added to assets, and "medium / size" became two columns.
+- Two changes from the layout notes: `name` was added to assets, and "medium / size" became two columns.
 - The project file (.json) holds the four tables plus plan settings and function-block rules. Rules are not stored in the CSVs.
 
 ## How the numbers are made
