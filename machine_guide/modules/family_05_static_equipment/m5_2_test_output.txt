@@ -1,0 +1,18 @@
+true condition     sev  health life y  worst      detected
+healthy              1    0.89   77.2  vent       none
+floor_corrosion    0.3    0.74   77.2  floor_AE   none
+floor_corrosion    1.0    0.41   77.2  floor_AE   floor corrosion (floor acoustic emission +12 dB): plan internal inspection with floor scan (MFL)
+shell_corrosion    0.3    0.66   35.2  shell_rate shell corrosion (rate 0.08 mm/year, about 35 years left): UT map, check coating and product water
+shell_corrosion    1.0     0.0   15.5  shell_rate shell corrosion (rate 0.19 mm/year, about 16 years left): UT map, check coating and product water
+bottom_leak        0.3     0.7   77.2  loss       bottom leak (46 L/h unaccounted, gauges agree): isolate, confirm with a static hold, check leak detection / sump
+bottom_leak        1.0     0.0   77.2  loss       bottom leak (151 L/h unaccounted, gauges agree): isolate, confirm with a static hold, check leak detection / sump
+gauge_drift        0.3    0.74   77.2  gauges     none
+gauge_drift        1.0    0.11   77.2  gauges     level gauge drift (33 mm between gauges): overfill risk - recalibrate before the next fill; apparent loss is not a leak
+settlement         0.3    0.75   77.2  settle     none
+settlement         1.0     0.0   77.2  settle     settlement (+36 mm out-of-plane change): survey and assess against API 653 Annex B
+vent_blocked       0.3    0.59   77.2  vent       vent blocked (fill pressure 1.02 x set): stop filling, inspect pressure/vacuum vent and flame arrester
+vent_blocked       1.0     0.0   77.2  vent       vent blocked (fill pressure 1.37 x set): stop filling, inspect pressure/vacuum vent and flame arrester
+seal_damage        0.3    0.57   77.2  seal       rim seal damage (359 ppm at roof vents): inspect floating roof seal and fittings
+seal_damage        1.0     0.0   77.2  seal       rim seal damage (1059 ppm at roof vents): inspect floating roof seal and fittings
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -1,0 +1,18 @@
+true condition     sev  health  worst     detected
+healthy              1    0.92  kv        none
+stiction           0.3    0.67  stiction  stiction (0.9 % of travel): loop will cycle - check packing tightness, stem, guide; plan overhaul
+stiction           1.0     0.0  stiction  stiction (2.3 % of travel): loop will cycle - check packing tightness, stem, guide; plan overhaul
+packing_leak       0.3    0.56  emission  packing leak (175 ppm at the stem): re-tighten to procedure or repack (low-emission packing)
+packing_leak       1.0     0.0  emission  packing leak (525 ppm at the stem): re-tighten to procedure or repack (low-emission packing)
+actuator_leak      0.3    0.49  air       actuator air leak (air use x1.9): check diaphragm, tubing, positioner relay
+actuator_leak      1.0     0.0  air       actuator air leak (air use x3.9): check diaphragm, tubing, positioner relay
+positioner_drift   0.3    0.74  deviation none
+positioner_drift   1.0    0.11  deviation positioner drift (travel deviation 3.3 %): recalibrate positioner and travel feedback
+seat_leak          0.3    0.39  seat      seat leak (0.69 % of rated flow when closed): lap or replace seat/plug at next opportunity
+seat_leak          1.0     0.0  seat      seat leak (2.09 % of rated flow when closed): lap or replace seat/plug at next opportunity
+trim_erosion       0.3    0.55  kv        trim erosion (flow x1.15 at same travel): inspect plug and seat, check cavitation and solids
+trim_erosion       1.0     0.0  kv        trim erosion (flow x1.44 at same travel): inspect plug and seat, check cavitation and solids
+cavitation         0.3    0.78  noise     none
+cavitation         1.0    0.25  noise     cavitation (body noise +15 dB): check dp against choked limit, raise back pressure or anti-cavitation trim
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

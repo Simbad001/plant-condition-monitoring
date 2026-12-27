@@ -1,0 +1,18 @@
+true condition         sev  health loss pts  worst     detected
+healthy                  1    0.88    -0.02  cond      none
+soot                   0.3    0.76     0.39  gas_dp    none
+soot                   1.0    0.32     1.35  gas_dp    fire-side fouling (stack +30 K, flue gas dp +56 %, stack loss +1.3 points): clean fire tubes
+scale                  0.3    0.86     0.32  stack     none
+scale                  1.0    0.51     1.12  stack     water-side scale (stack +25 K with normal flue gas dp): inspect water side, descale, check softener history
+excess_air             0.3    0.73      0.4  O2        none
+excess_air             1.0     0.1     1.57  O2        excess air drift (O2 5.9 %, stack loss +1.6 points): re-tune burner air/fuel curve
+incomplete_combustion  0.3    0.13    -0.16  CO        incomplete combustion (CO 110 ppm, O2 2.5 %): burner service - air/fuel ratio, flame, nozzle
+incomplete_combustion  1.0     0.0    -0.47  CO        incomplete combustion (CO 320 ppm, O2 1.4 %): burner service - air/fuel ratio, flame, nozzle
+tube_leak              0.3    0.88    -0.02  cond      none
+tube_leak              1.0    0.54    -0.02  water     tube leak (make-up +11 % above the water balance): check for wet flue gas or steam in the furnace, plan shutdown
+blowdown_failure       0.3    0.61    -0.02  cond      blowdown failure (conductivity +14 % over set point): check blowdown valve and controller - foaming and carry-over risk
+blowdown_failure       1.0     0.0    -0.02  cond      blowdown failure (conductivity +35 % over set point): check blowdown valve and controller - foaming and carry-over risk
+softener               0.3    0.57    -0.02  hardness  softener breakthrough (feed hardness 0.036 mmol/L): regenerate softener, check salt - scale risk
+softener               1.0     0.0    -0.02  hardness  softener breakthrough (feed hardness 0.106 mmol/L): regenerate softener, check salt - scale risk
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

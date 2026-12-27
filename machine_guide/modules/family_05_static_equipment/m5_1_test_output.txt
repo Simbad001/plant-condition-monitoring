@@ -1,0 +1,18 @@
+true condition     sev  health life y  worst     detected
+healthy              1    0.95   47.1  relief    none
+general_corrosion  0.3    0.74   22.1  corr_rate none
+general_corrosion  1.0    0.11    9.7  corr_rate general corrosion (rate 0.38 mm/year, about 10 years left): check process chemistry, shorten inspection interval
+pitting            0.3    0.74   35.0  pitting   none
+pitting            1.0    0.11   17.6  pitting   pitting (thinnest spot 1.7 mm below mean, about 18 years left): map with UT grid, check process water and deposits
+cracking           0.3    0.62   47.1  AE        cracking (acoustic emission +8 dB in pressure hold): locate with AE, size with TOFD/PAUT, fitness-for-service check
+cracking           1.0    0.24   47.1  AE        cracking (acoustic emission +15 dB in pressure hold): locate with AE, size with TOFD/PAUT, fitness-for-service check
+cui                0.3    0.79   47.1  CUI       none
+cui                1.0    0.26   47.1  CUI       corrosion under insulation (wet-insulation anomaly 5.7 K): strip insulation locally, UT the shell
+fatigue_cycling    0.3    0.72   47.1  cycles    none
+fatigue_cycling    1.0     0.0   47.1  cycles    pressure cycling (fatigue usage x2.7): review operation, inspect nozzle welds for fatigue cracks
+relief_leak        0.3    0.68   47.1  relief    relief device leak (outlet acoustic level up): passing or simmering - check set pressure margin, overhaul device
+relief_leak        1.0    0.35   47.1  relief    relief device leak (outlet acoustic level up): passing or simmering - check set pressure margin, overhaul device
+flange_leak        0.3    0.56   47.1  leak      flange leak (162 ppm at nozzles): tighten to procedure or replace gasket
+flange_leak        1.0     0.0   47.1  leak      flange leak (512 ppm at nozzles): tighten to procedure or replace gasket
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

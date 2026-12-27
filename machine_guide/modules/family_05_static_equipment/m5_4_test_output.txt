@@ -1,0 +1,16 @@
+true condition     sev  health  worst      detected
+healthy              1    0.92  backwash   none
+element_clogging   0.3    0.57  dp_high    element clogging (dp x1.43 at reference flow): plan changeover / element change
+element_clogging   1.0     0.0  dp_high    element clogging (dp x2.47 at reference flow): plan changeover / element change
+debris_slug        0.3    0.71  jump       none
+debris_slug        1.0    0.01  jump       debris slug (dp step 52% of clean in 1 h): clean basket, look for the debris source upstream
+element_rupture    0.3    0.71  dp_low     none
+element_rupture    1.0    0.09  dp_low     element rupture (dp x0.39, particles +5.9 codes): change over, replace element, check bypass
+seal_bypass        0.3    0.89  particles  none
+seal_bypass        1.0    0.57  particles  seal bypass (particles +2.9 ISO codes, dp normal): check O-ring, element seating, changeover leak
+backwash_failure   0.3    0.54  backwash   backwash failure (dp after backwash x1.31): check backwash drive, drain and timer
+backwash_failure   1.0     0.0  backwash   backwash failure (dp after backwash x1.90): check backwash drive, drain and timer
+sensor_stuck       0.3    0.78  dp_signal  none
+sensor_stuck       1.0     0.0  dp_signal  dp sensor stuck (dp signal flat): blow down impulse lines, check transmitter before trusting dp
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)

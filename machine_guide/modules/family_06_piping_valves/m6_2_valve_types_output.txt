@@ -1,0 +1,7 @@
+globe          main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
+butterfly      main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
+ball           main 17/17 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+diaphragm      main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
+electric       main 15/15 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+
+All 5 types: main 79/79; fresh named 226/240, green 14, unclear 0; mild named 110/240; wrong (all) 0

@@ -1,0 +1,18 @@
+true condition  sev  health UA loss%  worst    detected
+healthy           1    0.92      0.6  power    none
+fin_fouling     0.3    0.71      9.6  UA       none
+fin_fouling     1.0    0.09     30.5  UA       air-side fin fouling (UA -30 %, air dp +60 %): wash the fins (low-pressure water or air)
+tube_fouling    0.3    0.76      8.1  UA       none
+tube_fouling    1.0    0.24     25.5  UA       tube-side fouling (UA -25 %, process dp +39 %): clean tubes, check process side
+pitch_loss      0.3    0.76      6.6  power    none
+pitch_loss      1.0    0.01     20.5  power    blade pitch loss (fan power -33 % at the same speed, UA -21 %): reset blade angle, check hub
+belt_slip       0.3    0.69      5.1  slip     belt slip (motor-to-fan slip 3.0 %, fan power down): re-tension or replace belts
+belt_slip       1.0     0.0     15.6  slip     belt slip (motor-to-fan slip 5.8 %, fan power down): re-tension or replace belts
+unbalance       0.3    0.76      0.6  1x       none
+unbalance       1.0    0.49      0.6  1x       fan unbalance (1x up): clean blades, check for damaged or iced blade, balance
+bearing         0.3     0.6      0.6  bearing  fan bearing damage (bearing line in envelope up - Simbad rule): plan bearing change
+bearing         1.0    0.22      0.6  bearing  fan bearing damage (bearing line in envelope up - Simbad rule): plan bearing change
+recirculation   0.3    0.82      0.6  recirc   none
+recirculation   1.0     0.3      0.6  recirc   hot-air recirculation (air inlet 5.3 K above ambient): check wind walls, seals, plot layout
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

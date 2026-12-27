@@ -1,0 +1,20 @@
+true condition         sev  health margin  worst     detected
+healthy                  1    0.96   2.01  cooling   none
+tray_flooding          0.3     0.8   2.01  dp_fluct  none
+tray_flooding          1.0    0.52   2.01  dp_fluct  tray flooding (dp fluctuation +10 dB, dp x1.29): reduce vapour load or reflux
+tray_fouling           0.3    0.75   2.01  dp_high   none
+tray_fouling           1.0    0.12   2.01  dp_high   tray fouling (dp x1.58 at same load, dp steady): plan cleaning, check feed solids
+tray_damage            0.3    0.74   2.01  impurity  none
+tray_damage            1.0    0.39   2.01  dp_low    tray damage (dp x0.59, impurity x3.8): gamma scan, plan tray repair
+reboiler_fouling       0.3    0.81   2.01  reboiler  none
+reboiler_fouling       1.0    0.23   2.01  reboiler  reboiler fouling (U 62% of clean): clean reboiler, check steam trap and condensate
+catalyst_deactivation  0.3    0.75   2.01  activity  none
+catalyst_deactivation  1.0     0.0   2.01  activity  catalyst deactivation (inlet +18 K needed for the same conversion): plan regeneration or change-out
+bed_plugging           0.3    0.65   2.01  bed_dp    bed plugging (bed dp x1.35 at same flow): skim or screen the top layer, check fines and coke
+bed_plugging           1.0     0.0   2.01  bed_dp    bed plugging (bed dp x2.08 at same flow): skim or screen the top layer, check fines and coke
+maldistribution        0.3    0.75   2.01  radial    none
+maldistribution        1.0    0.09   2.01  radial    maldistribution (29 K across the bed): check distributor, channelling, hot spots
+cooling_loss           0.3    0.66   1.71  cooling   cooling loss (UA 83% of design, runaway margin 1.71): check coolant flow and fouling, reduce feed
+cooling_loss           1.0     0.0    1.0  cooling   cooling loss (UA 49% of design, runaway margin 1.00): check coolant flow and fouling, reduce feed
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

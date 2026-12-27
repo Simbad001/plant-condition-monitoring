@@ -1,0 +1,16 @@
+true condition  sev  health U loss%   dph%   dpc%  worst    detected
+healthy           1     0.9     0.5    0.1   -0.9  balance  none
+hot_fouling     0.3    0.72     9.4   24.1   -0.9  U        none
+hot_fouling     1.0    0.09    30.3   80.2   -0.9  U        hot-side fouling (U -30 %, hot dp +80 %): clean in place or open and clean plates
+cold_fouling    0.3    0.72     9.4    0.1   22.8  U        none
+cold_fouling    1.0    0.09    30.3    0.1   78.3  U        cold-side fouling (U -30 %, cold dp +78 %): check water treatment, clean in place
+internal_leak   0.3    0.49     0.5    0.1   -0.9  cross    internal leak (process loop conductivity +34 uS/cm): pressure or dye test, replace cracked plate
+internal_leak   1.0     0.0     0.5    0.1   -0.9  cross    internal leak (process loop conductivity +104 uS/cm): pressure or dye test, replace cracked plate
+gasket_leak     0.3    0.54     0.5    0.1   -0.9  drip     external gasket leak (1.7 L/h): check tightening dimension, replace gasket
+gasket_leak     1.0     0.0     0.5    0.1   -0.9  drip     external gasket leak (5.2 L/h): check tightening dimension, replace gasket
+debris          0.3    0.56     2.9    0.1   58.5  dp_cold  debris in the cold-side inlet port (dp +58 %, small U loss): backflush, check strainer
+debris          1.0     0.0     8.4    0.1  197.2  dp_cold  debris in the cold-side inlet port (dp +197 %, small U loss): backflush, check strainer
+sensor_drift    0.3    0.72     0.5    0.1   -0.9  balance  none
+sensor_drift    1.0     0.3     0.5    0.1   -0.9  balance  temperature sensor drift (heat balance off by 15 %): calibrate - close approach makes U very sensitive
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)

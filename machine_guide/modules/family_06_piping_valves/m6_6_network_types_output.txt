@@ -1,0 +1,6 @@
+refrigerant    main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+desiccant      main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
+breathing      main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+workshop       main 11/11 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+
+All 4 types: main 60/60; fresh named 184/192, green 8, unclear 0; mild named 90/192; wrong (all) 0

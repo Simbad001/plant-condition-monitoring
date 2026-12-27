@@ -1,0 +1,18 @@
+true condition         sev  health  worst     detected
+healthy                  1    0.92  O2        none
+coking                 0.3    0.78  TMT       none
+coking                 1.0    0.22  TMT       coking (TMT +39 K, pass dp +48 %): plan decoking, check creep life
+pass_imbalance         0.3    0.75  pass_flow none
+pass_imbalance         1.0    0.12  pass_flow pass flow imbalance (pass flow off by 18 %): balance pass control valves, check that pass for coking
+impingement            0.3    0.78  hot_spot  none
+impingement            1.0    0.22  hot_spot  flame impingement (hot spot 51 K above its pass): adjust or clean that burner, check flame length
+excess_air             0.3    0.81  O2        none
+excess_air             1.0    0.18  O2        excess air drift (O2 5.7 %): reduce air, close registers - efficiency loss
+incomplete_combustion  0.3    0.04  CO        incomplete combustion (CO 118 ppm, O2 2.3 %): add air, check burners - afterburning risk
+incomplete_combustion  1.0     0.0  CO        incomplete combustion (CO 328 ppm, O2 1.2 %): add air, check burners - afterburning risk
+low_draft              0.3    0.78  draft     none
+low_draft              1.0    0.25  draft     loss of draft (arch +4 Pa): open stack damper, check casing leaks and air registers - flue gas leaks out
+convection_fouling     0.3    0.84  conv_dp   none
+convection_fouling     1.0    0.43  conv_dp   convection section fouling (stack +38 K, convection dp +48 %): soot blow or wash
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

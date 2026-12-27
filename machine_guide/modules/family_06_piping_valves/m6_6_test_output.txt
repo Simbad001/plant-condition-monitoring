@@ -1,0 +1,18 @@
+true condition   sev  health  worst  detected
+healthy            1    0.93  phead  none
+leaks            0.3    0.65  base   leaks (flow at no production 18 % of demand): ultrasonic leak survey, tag and repair
+leaks            1.0     0.0  base   leaks (flow at no production 35 % of demand): ultrasonic leak survey, tag and repair
+restriction      0.3    0.64  dp     restriction (pressure drop 0.62 bar to the far end): change filter elements, check dryer and pipe size
+restriction      1.0     0.0  dp     restriction (pressure drop 1.18 bar to the far end): change filter elements, check dryer and pipe size
+dryer_fault      0.3    0.67  dew    dryer fault (pressure dew point +3 K): check refrigerant circuit / desiccant, inlet temperature, bypass
+dryer_fault      1.0     0.0  dew    dryer fault (pressure dew point +12 K): check refrigerant circuit / desiccant, inlet temperature, bypass
+drain_failure    0.3    0.66  wet    drain failure (liquid water at low points, signal 1.4): check zero-loss drains and their alarms
+drain_failure    1.0     0.0  wet    drain failure (liquid water at low points, signal 4.2): check zero-loss drains and their alarms
+poor_control     0.3    0.91  spec   none
+poor_control     1.0    0.38  spec   poor control (specific power 7.7 kW per m3/min): unloaded running or bad sequencing - check master controller
+pressure_high    0.3    0.63  phead  pressure set too high (0.9 bar above need): lower the set point - about 7 % energy per bar
+pressure_high    1.0     0.0  phead  pressure set too high (1.6 bar above need): lower the set point - about 7 % energy per bar
+oil_carryover    0.3     0.1  oil    oil carry-over (0.17 mg/m3 after filters): change coalescing filter, check compressor separator
+oil_carryover    1.0     0.0  oil    oil carry-over (0.52 mg/m3 after filters): change coalescing filter, check compressor separator
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

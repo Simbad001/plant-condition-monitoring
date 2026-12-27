@@ -1,0 +1,14 @@
+true condition   sev  health  worst  detected
+healthy            1    0.92  bp     none
+blow_through     0.3    0.58  duty   blow-through (steam passing +7 dB, discharging 49% of the time): failed open - replace, steam is lost
+blow_through     1.0     0.0  floor  blow-through (steam passing +25 dB, discharging 98% of the time): failed open - replace, steam is lost
+leaking          0.3    0.87  floor  none
+leaking          1.0    0.52  floor  leaking (steam between discharges +10 dB): seat wear - plan repair at next survey
+blocked          0.3    0.45  sub    blocked (inlet 15 K below saturation, trap quiet): failed closed or strainer blocked - water hammer risk; clean or replace
+blocked          1.0     0.0  sub    blocked (inlet 43 K below saturation, trap quiet): failed closed or strainer blocked - water hammer risk; clean or replace
+back_pressure    0.3    0.65  bp     back pressure high (return line 20 % of inlet): trap backs up - check return line, flash vessel, check valves
+back_pressure    1.0    0.02  bp     back pressure high (return line 41 % of inlet): trap backs up - check return line, flash vessel, check valves
+undersized       0.3    0.58  duty   undersized or overloaded (discharging 49% of the time): trap near capacity - check load
+undersized       1.0     0.0  duty   undersized or overloaded (inlet 23 K below saturation, discharging continuously): check load and trap capacity
+
+11/11 cases named correctly (a mild fault still rated healthy counts as correct)

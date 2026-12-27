@@ -1,0 +1,16 @@
+true condition    sev  health  dev K  worst      detected
+healthy             1    0.94   0.02  bio        none
+fill_fouling      0.3    0.77   0.92  fill_dp    none
+fill_fouling      1.0    0.33   3.02  fill_dp    fill fouling (capability +3.0 K, fill dp +67 %): inspect and clean or replace fill
+nozzle_clog       0.3    0.88   0.62  spread     none
+nozzle_clog       1.0    0.56   2.02  spread     clogged distribution nozzles (cell spread +2.9 K): clean nozzles and distribution basin
+low_airflow       0.3     0.7   0.77  power      none
+low_airflow       1.0    0.08   2.52  power      low air flow (fan power -31 % at same speed): check blade pitch and belts (chapters 1.4, 3.7)
+blowdown_failure  0.3     0.8   0.02  cond       none
+blowdown_failure  1.0     0.0   0.02  cond       blowdown failure (conductivity +35 % over set point): check blowdown valve and controller - scaling risk
+bio_growth        0.3    0.76   0.02  bio        none
+bio_growth        1.0    0.34   0.02  bio        biological growth (10^5.3 CFU/mL): shock-dose biocide, test for Legionella, check dead legs
+basin_leak        0.3    0.82   0.02  water      none
+basin_leak        1.0     0.4   0.02  water      basin leak or overflow (make-up +29 % above the water balance): check float valve, basin, drift eliminators
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)

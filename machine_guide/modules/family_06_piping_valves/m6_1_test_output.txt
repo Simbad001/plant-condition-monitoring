@@ -1,0 +1,18 @@
+true condition     sev  health life y  worst     detected
+healthy              1    0.89   47.0  hanger    none
+general_corrosion  0.3    0.66   21.5  corr_rate general corrosion (rate 0.11 mm/year, about 22 years left at worst bend): check fluid chemistry, inhibitor
+general_corrosion  1.0     0.0    9.5  corr_rate general corrosion (rate 0.25 mm/year, about 9 years left at worst bend): check fluid chemistry, inhibitor
+erosion            0.3    0.58   26.2  bend_rate erosion at bends (bend rate x1.9 of straight, about 26 years left): check velocity and solids, UT scan bends
+erosion            1.0     0.0   11.2  bend_rate erosion at bends (bend rate x3.5 of straight, about 11 years left): check velocity and solids, UT scan bends
+vibration_fatigue  0.3    0.74   47.0  vibration none
+vibration_fatigue  1.0    0.42   47.0  vibration vibration fatigue risk (12.1 mm/s at small-bore connection): brace branch, find excitation (pump pulsation, flow)
+water_hammer       0.3    0.47   47.0  surge     water hammer (transient 0.86 x design pressure): slow valve closing, check check-valves and pump trips
+water_hammer       1.0     0.0   47.0  surge     water hammer (transient 1.21 x design pressure): slow valve closing, check check-valves and pump trips
+support_failure    0.3    0.84   47.0  hanger    none
+support_failure    1.0    0.21   47.0  hanger    support failure (hanger travel +26 mm from reference): inspect spring hanger and guides, re-check stresses
+cui                0.3    0.72   47.0  CUI       none
+cui                1.0    0.19   47.0  CUI       corrosion under insulation (wet-insulation anomaly 6.0 K): strip locally, UT, repair cladding
+leak               0.3    0.56   47.0  leak      leak (162 ppm along the line): locate, isolate, clamp or repair
+leak               1.0     0.0   47.0  leak      leak (512 ppm along the line): locate, isolate, clamp or repair
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

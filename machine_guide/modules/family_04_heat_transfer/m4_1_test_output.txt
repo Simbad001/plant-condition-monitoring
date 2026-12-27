@@ -1,0 +1,18 @@
+true condition  sev  health U loss%   dpt%   dps%  worst     detected
+healthy           1    0.89     0.5    0.1   -0.9  balance   none
+tube_fouling    0.3    0.72     9.4    9.1   -0.9  U         none
+tube_fouling    1.0    0.09    30.3   30.1   -0.9  U         tube-side fouling (U -30 %, tube dp +30 %): check water treatment, clean tubes
+shell_fouling   0.3    0.72     9.4    0.1   13.9  U         none
+shell_fouling   1.0    0.09    30.3    0.1   48.6  U         shell-side fouling (U -30 %, shell dp +49 %): plan bundle pull and clean
+tube_leak       0.3    0.55     0.5    0.1   -0.9  leak      tube leak (oil in cooling water 17 ppm): isolate, pressure-test, plug the tube
+tube_leak       1.0     0.0     0.5    0.1   -0.9  leak      tube leak (oil in cooling water 52 ppm): isolate, pressure-test, plug the tube
+blockage        0.3    0.46     3.5   45.1   -0.9  dp_tube   tube blockage (tube dp +45 % with small U loss): backflush, check strainer, clean tubes
+blockage        1.0     0.0    10.4  150.2   -0.9  dp_tube   tube blockage (tube dp +150 % with small U loss): backflush, check strainer, clean tubes
+bypass          0.3    0.76     8.0    0.1  -11.3  U         none
+bypass          1.0    0.24    25.4    0.1  -35.6  U         shell bypass (U -25 %, shell dp -36 %): baffle or seal-strip damage - inspect bundle
+tube_vibration  0.3    0.79     0.5    0.1   -0.9  noise     none
+tube_vibration  1.0    0.37     0.5    0.1   -0.9  noise     flow-induced tube vibration (shell noise up): check shell flow against design, inspect tubes at baffles
+sensor_drift    0.3    0.93     0.5    0.1   -0.9  balance   none
+sensor_drift    1.0    0.51     0.5    0.1   -0.9  balance   temperature or flow sensor drift (heat balance off by 8 %): calibrate before trusting U
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

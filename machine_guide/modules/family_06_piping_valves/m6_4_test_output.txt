@@ -1,0 +1,14 @@
+true condition   sev  health  worst    detected
+healthy            1    0.93  bp       none
+seat_leak        0.3    0.72  leak     none
+seat_leak        1.0    0.02  leak     seat leak (outlet acoustic +20 dB): simmer or seat damage - check operating margin, lap seat
+set_high         0.3    0.64  set_hi   set pressure high (opens +3.6 % late): DANGER - fouling, corrosion or sticking; overhaul and retest now (near the 3 % tolerance: retest immediately to confirm - test scatter is about 1 %)
+set_high         1.0     0.0  set_hi   set pressure high (opens +12.0 % late): DANGER - fouling, corrosion or sticking; overhaul and retest now
+set_low          0.3     0.7  set_lo   none
+set_low          1.0     0.0  set_lo   set pressure low (opens -10.0 % early): spring weak or wrong - early lifts and simmer; reset or replace spring
+chatter          0.3    0.76  chatter  none
+chatter          1.0    0.13  chatter  chatter (6 cycles per lift): inlet loss over 3 % or valve oversized - check inlet line and sizing
+back_pressure    0.3    0.57  bp       back pressure high (7 % of set at relief): check discharge line and flare header - conventional valve: opening pressure rises with it
+back_pressure    1.0     0.0  bp       back pressure high (15 % of set at relief): check discharge line and flare header - conventional valve: opening pressure rises with it
+
+11/11 cases named correctly (a mild fault still rated healthy counts as correct)
