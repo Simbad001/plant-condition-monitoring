@@ -1,0 +1,20 @@
+Frequencies, Hz: {'fmot': 24.58, 'ffan': 15.61, 'fbelt': 6.18, 'fbp': 187.3, 'bpfo': 112.48, 'bpfi': 152.86}
+
+true condition   sev  health   v mm/s  detected
+healthy            1    0.99     0.67  none
+unbalance        0.3    0.92     0.72  none
+unbalance        1.0     0.0      2.5  unbalance (clean impeller, then balance)
+belt             0.3    0.54      0.8  belt wear / slack belt (lines at belt frequency harmonics)
+belt             1.0     0.0     1.65  belt wear / slack belt (lines at belt frequency harmonics)
+misalignment     0.3    0.04     0.72  pulley / shaft misalignment (high axial 1x)
+misalignment     1.0     0.0     0.89  pulley / shaft misalignment (high axial 1x)
+looseness        0.3     0.0     0.66  mechanical looseness
+looseness        1.0     0.0     1.37  mechanical looseness
+bearing          0.3     0.0     0.67  rolling bearing defect (outer race)
+bearing          1.0     0.0     0.67  rolling bearing defect (outer race)
+stall            0.3    0.07     0.67  rotating stall: check damper position, filter and operating point
+stall            1.0     0.0      0.7  rotating stall: check damper position, filter and operating point
+blade_pass       0.3    0.29     0.92  high blade-pass: check cut-off gap, inlet obstruction, damper vanes
+blade_pass       1.0     0.0     1.99  high blade-pass: check cut-off gap, inlet obstruction, damper vanes
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

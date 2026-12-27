@@ -1,0 +1,20 @@
+Synchronous speed 1500 rpm (no slip); baseline field current 99.8 A, field resistance 1.002 ohm, start 12.1 s
+
+true condition   sev  health  detected
+healthy            1    0.95  none
+shorted_turns    0.3    0.64  field winding shorted turns (one pole weak on flux probe, 1x grows with field current)
+shorted_turns    1.0     0.0  field winding shorted turns (one pole weak on flux probe, 1x grows with field current)
+exciter_diode    0.3    0.51  exciter rotating rectifier fault (field ripple up): failed diode or fuse
+exciter_diode    1.0     0.0  exciter rotating rectifier fault (field ripple up): failed diode or fuse
+rotor_ground     0.3    0.69  rotor (field) insulation falling: ground fault risk - check earth-fault relay, inspect field leads
+rotor_ground     1.0     0.0  rotor (field) insulation falling: ground fault risk - check earth-fault relay, inspect field leads
+damper_crack     0.3    0.77  none
+damper_crack     1.0     0.3  damper (starting) winding damage: run-up time longer - inspect damper bars
+unbalance        0.3    0.83  none
+unbalance        1.0    0.39  mechanical unbalance (1x up, independent of field current)
+cooling          0.3    0.71  none
+cooling          1.0    0.15  stator temperature high: cooling (cooler, filters, fans) or overexcitation
+pm_demag         0.3    0.76  none
+pm_demag         1.0    0.06  PM motor demagnetisation (back-EMF constant down): check magnet temperature history
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

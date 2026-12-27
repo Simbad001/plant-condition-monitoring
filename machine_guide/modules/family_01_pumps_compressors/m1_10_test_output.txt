@@ -1,0 +1,20 @@
+Frequencies, Hz: bowl 53.33, motor 24.75, gearbox mesh 680, BPFO 218.7
+
+true condition   sev  health  torque  detected
+healthy            1    0.91    2.99  none
+unbalance        0.3    0.75    2.99  none
+unbalance        1.0    0.17    2.99  bowl unbalance: uneven solids build-up (flush) or scroll/bowl wear - check after CIP
+main_bearing     0.3     0.0    2.99  main bearing defect (envelope at BPFO)
+main_bearing     1.0     0.0    2.99  main bearing defect (envelope at BPFO)
+plugging         0.3    0.48    3.24  scroll torque rising: solids overload / plugging starting - reduce feed, raise differential speed
+plugging         1.0     0.0    3.82  scroll torque rising: solids overload / plugging starting - reduce feed, raise differential speed
+scroll_wear      0.3    0.75    2.99  none
+scroll_wear      1.0    0.18    2.99  centrate solids up at normal torque: scroll flight wear (or chemistry / feed change) - inspect hard-facing
+gearbox          0.3    0.78    2.99  none
+gearbox          1.0     0.0    2.99  gearbox wear (mesh harmonics up): oil analysis, plan gearbox service
+isolators        0.3     0.8    2.99  none
+isolators        1.0    0.33    2.99  vibration isolators degraded (frame 1x / bearing 1x up): replace rubber mounts
+belt_slip        0.3    0.56    2.99  belt slip (bowl speed below motor x pulley ratio): tension or replace belts
+belt_slip        1.0     0.0    2.99  belt slip (bowl speed below motor x pulley ratio): tension or replace belts
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

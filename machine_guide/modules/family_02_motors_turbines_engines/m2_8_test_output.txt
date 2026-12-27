@@ -1,0 +1,24 @@
+Baseline: volumetric eff 0.9595, mechanical eff 0.9367, case drain 10.0 L/min, speed 1501 rpm, torque 597 N.m
+
+true condition         sev  health   eta_v  eta_hm  drain  detected
+healthy                  1    0.86  0.9596  0.9432    9.5  none
+internal_leakage       0.3     0.4  0.9416  0.9432   13.7  internal leakage (case drain up, volumetric efficiency down): piston/barrel wear - plan exchange unit
+internal_leakage       1.0     0.0  0.8996  0.9432   23.7  internal leakage (case drain up, volumetric efficiency down): piston/barrel wear - plan exchange unit
+port_plate             0.3    0.68    0.95  0.9432   11.7  valve plate / port plate scoring (piston-frequency pressure ripple up, case hotter): inspect valve plate and barrel face
+port_plate             1.0     0.0  0.9276  0.9432   17.1  valve plate / port plate scoring (piston-frequency pressure ripple up, case hotter): inspect valve plate and barrel face
+piston_damage          0.3    0.51  0.9548  0.9432   10.6  piston / bore damage on one piston (once-per-turn speed ripple): strip and inspect rotating group
+piston_damage          1.0     0.0  0.9436  0.9432   13.3  piston / bore damage on one piston (once-per-turn speed ripple): strip and inspect rotating group
+bearing                0.3    0.57  0.9596  0.9402    9.5  bearing damage (envelope line at bearing defect frequency): oil analysis, plan bearing change
+bearing                1.0     0.0  0.9596  0.9332    9.5  bearing damage (envelope line at bearing defect frequency): oil analysis, plan bearing change
+friction               0.3    0.75  0.9596  0.9312    9.5  none
+friction               1.0    0.16  0.9596  0.9031    9.5  mechanical friction up (torque efficiency down, drain normal, case hotter): check lubrication, side load, internal rubbing
+cavitation             0.3     0.5  0.9596  0.9432    9.5  cavitation (boost/replenishing pressure low, high-frequency noise up): check charge pump, anti-cavitation valves, overrunning load
+cavitation             1.0     0.0  0.9596  0.9432    9.5  cavitation (boost/replenishing pressure low, high-frequency noise up): check charge pump, anti-cavitation valves, overrunning load
+case_drain_restricted  0.3    0.55  0.9596  0.9432    9.5  case pressure high (case drain line restricted): clear drain line/filter - shaft seal at risk
+case_drain_restricted  1.0     0.0  0.9596  0.9432    9.5  case pressure high (case drain line restricted): clear drain line/filter - shaft seal at risk
+contamination          0.3    0.49  0.9596  0.9432    9.5  oil contamination (particle code up): find ingress, filter, check filter bypass
+contamination          1.0     0.0  0.9596  0.9432    9.5  oil contamination (particle code up): find ingress, filter, check filter bypass
+water                  0.3    0.51  0.9596  0.9432    9.5  water in oil: find source (cooler, breather), dehydrate oil
+water                  1.0     0.0  0.9596  0.9432    9.5  water in oil: find source (cooler, breather), dehydrate oil
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

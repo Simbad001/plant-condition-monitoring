@@ -1,0 +1,18 @@
+Carrier 5.147 Hz, GMF 416.91 Hz, planet pass 15.441 Hz, sun fault 59.56 Hz, planet fault 13.897 Hz (2x 27.794), ratio 4.857
+
+true condition sev  health mesh      Simbad today   worst       detected
+healthy          1    0.97 Normal    ring           harm        none
+sun_tooth      0.3     0.4 Normal    ring           line_sun    sun gear tooth damage (demodulated line at 59.56 Hz rose) - Warning: borescope the stage
+sun_tooth      1.0     0.4 Normal    sun,ring       line_sun    sun gear tooth damage (demodulated line at 59.56 Hz rose) - Warning: borescope the stage
+planet_tooth   0.3    0.97 Normal    ring           debris      none
+planet_tooth   1.0     0.4 Normal    ring           line_planet planet gear tooth damage (demodulated line at 2x13.90 Hz rose) - Warning: borescope the stage
+ring_tooth     0.3    0.15 Critical  ring           mesh        ring gear tooth damage (planet-pass line 15.44 Hz rose over the healthy run) - Warning: borescope the stage
+ring_tooth     1.0    0.15 Critical  ring           mesh        ring gear tooth damage (planet-pass line 15.44 Hz rose over the healthy run) - Warning: borescope the stage
+load_sharing   0.3     0.2 Normal    ring           carrier_sb  uneven load sharing / carrier eccentricity (carrier-order sidebands up): check planet pins, carrier and float
+load_sharing   1.0     0.0 Normal    ring           carrier_sb  uneven load sharing / carrier eccentricity (carrier-order sidebands up): check planet pins, carrier and float
+wear           0.3    0.79 Normal    ring           harm        none
+wear           1.0    0.52 Normal    ring           harm        distributed wear (2x/3x GMF up): contact pattern, oil analysis
+oil_debris     0.3    0.67 Normal    ring           debris      oil debris up with vibration normal (early wear): oil analysis, chip detector
+oil_debris     1.0     0.0 Normal    ring           debris      oil debris up with vibration normal (early wear): oil analysis, chip detector
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -1,0 +1,22 @@
+Baseline: efficiency 0.876, oil 40.4 K over ambient, Cu 32 ppm, backlash 0.20 mm
+
+true condition sev  health    eff    dT  worst     detected
+healthy          1    0.95  0.876  40.1  iso       none
+wheel_wear     0.3    0.76  0.873  40.7  cu        none
+wheel_wear     1.0    0.16  0.866  42.1  cu        bronze wheel wear (copper in oil and/or backlash up): trend backlash, check oil type and temperature, plan wheel change
+wheel_pitting  0.3    0.67  0.876  40.1  sb_wheel  wheel flank pitting (wheel-rate sidebands / mesh up, copper rising): inspect wheel flanks, oil analysis
+wheel_pitting  1.0    0.32  0.876  40.1  sb_wheel  wheel flank pitting (wheel-rate sidebands / mesh up, copper rising): inspect wheel flanks, oil analysis
+lubrication    0.3     0.8  0.864  43.7  temp      none
+lubrication    1.0     0.3  0.836  52.1  temp      lubrication problem (oil hotter and efficiency down at the same load, copper normal): check oil grade (synthetic PAG/PAO), level, cooling
+worm_bearing   0.3    0.95  0.876  40.1  iso       none
+worm_bearing   1.0    0.65  0.876  40.1  bearing   worm thrust bearing damage (envelope line at its defect frequency rose): plan bearing change - axial load is high
+misalignment   0.3    0.75  0.876  41.0  sb_worm   none
+misalignment   1.0    0.43  0.876  43.1  sb_worm   misalignment / center distance or contact pattern error (2x mesh or worm-rate sidebands up): check contact pattern and mounting
+worm_scoring   0.3    0.55  0.873  40.1  fe        worm flank scoring (iron in oil up): check oil cleanliness and the worm surface
+worm_scoring   1.0     0.0  0.866  40.1  fe        worm flank scoring (iron in oil up): check oil cleanliness and the worm surface
+contamination  0.3    0.59  0.876  40.1  iso       oil contamination (particle code up): filter/change oil, seal breather
+contamination  1.0     0.0  0.876  40.1  iso       oil contamination (particle code up): filter/change oil, seal breather
+oil_leak       0.3    0.76  0.876  41.0  level     none
+oil_leak       1.0    0.13  0.876  43.1  level     oil level low (leak at seals - worm shaft seal most often): refill, find and fix the leak
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

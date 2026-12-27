@@ -1,0 +1,24 @@
+Running speed 16.67 Hz, bar pass 2500 Hz, drive ripple 300 Hz, flux constant 4.595 V s/rad
+
+true condition   sev  health  detected
+healthy            1    0.91  none
+scr_misfire      0.3     0.0  thyristor drive fault (50 Hz ripple in armature current): misfiring thyristor or gate circuit
+scr_misfire      1.0     0.0  thyristor drive fault (50 Hz ripple in armature current): misfiring thyristor or gate circuit
+out_of_round     0.3     0.7  commutator out of round (brush holder 1x up, sparking): measure runout, skim commutator
+out_of_round     1.0     0.0  commutator out of round (brush holder 1x up, sparking): measure runout, skim commutator
+high_bar         0.3     0.0  high or low commutator bar (impact once per turn at the brush): measure bar-to-bar profile
+high_bar         1.0     0.0  high or low commutator bar (impact once per turn at the brush): measure bar-to-bar profile
+brush_wear       0.3    0.79  none
+brush_wear       1.0     0.2  brush wear rate high: check grade, spring pressure, current density, contamination
+field_short      0.3    0.69  field weak (flux estimate down): field winding shorted turns or field supply fault
+field_short      1.0     0.0  field weak (flux estimate down): field winding shorted turns or field supply fault
+filter           0.3    0.67  cooling air filter clogged (filter dp and armature temperature up): replace filter
+filter           1.0    0.11  cooling air filter clogged (filter dp and armature temperature up): replace filter
+insulation       0.3    0.75  none
+insulation       1.0    0.15  insulation resistance falling (carbon dust / moisture): clean and dry, check brush dust extraction
+bearing          0.3     0.0  bearing defect (envelope at BPFO)
+bearing          1.0     0.0  bearing defect (envelope at BPFO)
+unbalance        0.3    0.75  none
+unbalance        1.0    0.17  armature unbalance (1x)
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

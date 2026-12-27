@@ -1,0 +1,23 @@
+Frequencies, Hz: 1x 24.67, vane pass 296.0, BPFO 88.8
+Baseline: p 11.56 kPa, blank-off 2.51 kPa, seal dT 10.7 K, cavitation margin 4.83, power 37.0 kW
+
+true condition   sev  health   p kPa  blank margin  detected
+healthy            1    0.85   11.26   2.57   4.71  none
+hot_seal_water   0.3    0.61   12.44   2.57   3.61  seal liquid too hot: capacity loss - check seal water cooler / supply temperature
+hot_seal_water   1.0     0.0   16.87   2.57   2.23  seal liquid too hot: capacity loss - check seal water cooler / supply temperature
+low_seal_flow    0.3     0.7   12.42   2.57   4.95  none
+low_seal_flow    1.0     0.0   16.53   2.57   5.25  low seal liquid flow: check strainer, valve, supply pressure
+too_deep         0.3    0.56    9.04   2.57   3.79  cavitation: running too close to vapour pressure - open the anti-cavitation (air bleed) valve
+too_deep         1.0     0.0     4.1   2.57   1.73  cavitation: running too close to vapour pressure - open the anti-cavitation (air bleed) valve
+internal_wear    0.3    0.65   13.06   3.09   5.45  internal wear: blank-off pressure up (impeller / port plate clearance)
+internal_wear    1.0     0.0    18.7   5.82   7.74  internal wear: blank-off pressure up (impeller / port plate clearance)
+air_leak         0.3    0.84   12.49   2.57   5.22  none
+air_leak         1.0    0.34   15.39   2.57    6.4  air leak into the system: pump healthy (blank-off normal) - leak-up test and leak search
+scale            0.3     0.6    11.3   2.57   4.66  scale or deposits on impeller (power and 1x up): descale
+scale            1.0     0.0    11.4   2.57   4.53  scale or deposits on impeller (power and 1x up): descale
+bearing          0.3     0.0   11.26   2.57   4.71  bearing defect (envelope at BPFO)
+bearing          1.0     0.0   11.26   2.57   4.71  bearing defect (envelope at BPFO)
+misalignment     0.3     0.4   11.26   2.57   4.71  coupling misalignment (axial 2x)
+misalignment     1.0     0.0   11.26   2.57   4.71  coupling misalignment (axial 2x)
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

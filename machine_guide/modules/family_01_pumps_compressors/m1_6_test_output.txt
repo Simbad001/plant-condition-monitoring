@@ -1,0 +1,20 @@
+Frequencies, Hz: {'fm': 49.5, 'ff': 33.0, 'lp': 198.0, 'bpfo': 251.5}
+
+true condition   sev  health     SP  T_dis  detected
+healthy            1     0.9   5.99   83.9  none
+rotor_contact    0.3    0.88   6.05   85.8  none
+rotor_contact    1.0    0.08   6.05   85.8  rotor contact / clearance loss (sidebands at male-rotor speed)
+bearing          0.3     0.0   5.99   84.3  rotor bearing defect (discharge end): check oil condition and water content
+bearing          1.0     0.0   5.99   84.3  rotor bearing defect (discharge end): check oil condition and water content
+misalignment     0.3     0.0   6.01   85.3  coupling / motor misalignment (axial 2x)
+misalignment     1.0     0.0   6.01   85.3  coupling / motor misalignment (axial 2x)
+cooler_fouling   0.3    0.82   5.99   88.1  none
+cooler_fouling   1.0    0.17   5.99   97.9  high discharge temperature: cooler fouling or thermostatic valve stuck
+thermostat_open  0.3    0.58   5.99   79.1  low discharge temperature: thermostatic valve stuck open, condensate risk in oil
+thermostat_open  1.0     0.0   5.99   67.9  low discharge temperature: thermostatic valve stuck open, condensate risk in oil
+separator        0.3    0.74   6.08   83.9  none
+separator        1.0    0.14   6.29   83.9  oil separator clogged: replace element
+internal_wear    0.3    0.74   6.15   83.9  none
+internal_wear    1.0    0.02   6.58   83.9  specific power up with normal separator: internal wear, inlet valve not fully open or internal leak
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

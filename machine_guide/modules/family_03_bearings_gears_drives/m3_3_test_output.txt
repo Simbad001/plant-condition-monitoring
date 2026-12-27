@@ -1,0 +1,22 @@
+GMF 575.0 Hz, output 14.024 Hz; baseline: GMF 0.305 g, SER in 0.0005, SER out 0.0005, FM4 2.95
+
+true condition sev  health mesh        FM4  worst    detected
+healthy          1     0.9 Normal     2.89  debris   none
+wear           0.3     0.8 Normal     2.88  harm     none
+wear           1.0    0.53 Normal     2.88  harm     uniform wear / profile change (2x and 3x GMF up, few sidebands): inspect contact pattern, oil analysis
+pitting        0.3    0.15 Critical   3.14  mesh     pitting / distributed flank damage on the pinion (input) (sideband energy x5.9, several orders, mesh Critical): inspect flanks, oil analysis
+pitting        1.0    0.15 Critical   3.98  mesh     pitting / distributed flank damage on the pinion (input) (sideband energy x39.4, several orders, mesh Critical): inspect flanks, oil analysis
+pinion_ecc     0.3    0.15 Critical    2.5  mesh     eccentricity / runout of the pinion (input) (only 1x sidebands grew, mesh Critical): check runout, bore and fit
+pinion_ecc     1.0    0.15 Critical   2.37  mesh     eccentricity / runout of the pinion (input) (only 1x sidebands grew, mesh Critical): check runout, bore and fit
+wheel_ecc      0.3     0.4 Warning    2.89  mesh     eccentricity / runout of the wheel (output) (only 1x sidebands grew, mesh Warning): check runout, bore and fit
+wheel_ecc      1.0    0.15 Critical   2.89  mesh     eccentricity / runout of the wheel (output) (only 1x sidebands grew, mesh Critical): check runout, bore and fit
+broken_tooth   0.3     0.0 Normal    26.24  fm4      local tooth damage on the pinion (TSA FM4 up, once-per-turn pattern) - INFORMATION ONLY: not reliable on real data for broken/chipped teeth; inspect with borescope
+broken_tooth   1.0     0.0 Critical  49.16  fm4      local tooth damage on the pinion (TSA FM4 up, once-per-turn pattern) - INFORMATION ONLY: not reliable on real data for broken/chipped teeth; inspect with borescope
+misalignment   0.3    0.73 Normal     3.24  shaft2x  none
+misalignment   1.0    0.15 Critical   3.33  mesh     misalignment (2x shaft line, 2x GMF or 2x-shaft sidebands up; looseness can also raise 2x): check shaft alignment and housing distortion
+bearing        0.3     0.9 Normal      2.9  debris   none
+bearing        1.0    0.65 Normal     2.98  bearing  input bearing outer race (envelope line at BPFO) - see chapter 3.1
+oil_debris     0.3    0.43 Normal     2.89  debris   oil debris up with vibration normal (early wear): oil analysis, ferrography, filter check
+oil_debris     1.0     0.0 Normal     2.89  debris   oil debris up with vibration normal (early wear): oil analysis, ferrography, filter check
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

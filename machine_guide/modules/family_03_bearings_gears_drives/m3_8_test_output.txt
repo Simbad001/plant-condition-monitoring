@@ -1,0 +1,16 @@
+true condition  sev  health elong%  sag%  worst     detected
+healthy           1    0.96    0.3  1.95  mesh      none
+chain_wear      0.3    0.65    0.9   2.4  elong     chain wear (elongation 0.9 %): plan chain change; check sprockets - replace both if teeth hooked
+chain_wear      1.0     0.0    2.3  3.45  elong     chain wear (elongation 2.3 %): plan chain change; check sprockets - replace both if teeth hooked
+slack           0.3    0.73    0.3  2.85  sag       none
+slack           1.0     0.1    0.3  4.95  sag       slack chain (sag 5.0 % of centres, elongation normal): adjust tensioner or centres
+sprocket_wear   0.3    0.69    0.3  1.95  mesh      sprocket tooth wear (mesh harmonics up, elongation normal): inspect teeth, replace sprocket and chain together
+sprocket_wear   1.0    0.36    0.3  1.95  mesh      sprocket tooth wear (mesh harmonics up, elongation normal): inspect teeth, replace sprocket and chain together
+misalignment    0.3    0.74    0.3  1.95  axial     none
+misalignment    1.0    0.42    0.3  1.95  axial     sprocket misalignment (axial 1x up on both shafts): align sprockets with a straight edge or laser
+lubrication     0.3    0.71    0.3  1.95  hf        none
+lubrication     1.0    0.39    0.3  1.95  hf        poor lubrication (chain warmer, high-frequency level up): check oiler, relubricate, look for rust
+stiff_link      0.3    0.69    0.3  1.95  chainpass stiff or damaged link (one hit per chain pass, kurtosis up): find the link with a strobe, replace it
+stiff_link      1.0    0.36    0.3  1.95  chainpass stiff or damaged link (one hit per chain pass, kurtosis up): find the link with a strobe, replace it
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -1,0 +1,25 @@
+Slip at rated load 0.0133; broken-bar sidebands at rated load 48.67 / 51.33 Hz; eccentricity 25.33 / 74.67 Hz; BPFO 88.3 Hz
+Baseline line-to-sideband: rotor bars 62.5 dB, eccentricity 56.5 dB
+
+true condition     sev  health bar dB I unb% V unb%  detected
+healthy              1    0.87   62.5   0.25   0.44  none
+broken_bar         0.3    0.61   54.8   0.25   0.44  broken rotor bar (sidebands at 2sf, line-to-sideband 55 dB)
+broken_bar         1.0     0.0   36.6   0.25   0.44  broken rotor bar (sidebands at 2sf, line-to-sideband 37 dB)
+eccentricity       0.3     0.7   62.5   0.25   0.44  none
+eccentricity       1.0     0.0   62.5   0.25   0.44  air-gap eccentricity (current sidebands at line +/- running speed)
+bearing            0.3     0.0   62.5   0.25   0.44  bearing defect (envelope at BPFO): check for VFD bearing currents if inverter-fed
+bearing            1.0     0.0   62.5   0.25   0.44  bearing defect (envelope at BPFO): check for VFD bearing currents if inverter-fed
+unbalance          0.3    0.75   62.5   0.25   0.44  none
+unbalance          1.0    0.17   62.5   0.25   0.44  rotor unbalance (1x)
+soft_foot          0.3     0.7   62.5   0.25   0.44  2x line-frequency vibration without eccentricity sidebands: soft foot or loose stator
+soft_foot          1.0     0.0   62.5   0.25   0.44  2x line-frequency vibration without eccentricity sidebands: soft foot or loose stator
+misalignment       0.3     0.4   62.5   0.25   0.44  coupling misalignment (axial 2x running speed)
+misalignment       1.0     0.0   62.5   0.25   0.44  coupling misalignment (axial 2x running speed)
+voltage_unbalance  0.3    0.46   62.5   6.55   0.75  supply voltage unbalance (motor not at fault): check supply, connections, fuses
+voltage_unbalance  1.0     0.0   62.5  21.25   2.85  supply voltage unbalance (motor not at fault): check supply, connections, fuses
+turn_short         0.3    0.85   62.5   2.65   0.44  none
+turn_short         1.0    0.29   62.5   8.25   0.44  stator winding fault (current unbalance with balanced voltage): insulation tests
+cooling            0.3    0.56   62.5   0.25   0.44  winding hotter than load explains: cooling blocked (fan, fins, cowl) or high ambient
+cooling            1.0     0.0   62.5   0.25   0.44  winding hotter than load explains: cooling blocked (fan, fins, cowl) or high ambient
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

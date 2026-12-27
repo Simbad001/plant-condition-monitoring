@@ -1,0 +1,22 @@
+Baseline: 1x 9.6 um 0-pk, overall 19.9 um pk-pk, metal 85.0 C, attitude 40 deg
+
+true condition  sev  health  pp um  metal  worst      detected
+healthy           1    0.93   19.9   85.6  iso        none
+oil_whirl       0.3    0.65   20.2   84.0  whirl      oil whirl - Attention (sub-synchronous line at 0.44x): check oil temperature/viscosity, bearing load and clearance; if it locks onto a natural frequency when speed rises it is oil whip
+oil_whirl       1.0     0.4   23.1   84.0  whirl      oil whirl - Warning (sub-synchronous line at 0.44x): check oil temperature/viscosity, bearing load and clearance; if it locks onto a natural frequency when speed rises it is oil whip
+rub             0.3    0.65   21.1   86.2  half       rub (line at exactly 0.5x shaft speed, 1x up): check seals and clearances, thermal bow
+rub             1.0    0.65   24.5   87.6  half       rub (line at exactly 0.5x shaft speed, 1x up): check seals and clearances, thermal bow
+wear            0.3    0.69   21.6   85.6  centerline bearing wear (shaft centerline lower, clearance up, 1x up): plan babbitt inspection, measure clearance
+wear            1.0    0.13   25.7   85.6  centerline bearing wear (shaft centerline lower, clearance up, 1x up): plan babbitt inspection, measure clearance
+overheat        0.3    0.75   19.9   91.6  metal_T    none
+overheat        1.0    0.23   19.9  105.6  metal_T    bearing overheating (babbitt temperature up with oil supply normal): check oil cooler, viscosity, load - wiping risk
+oil_supply      0.3    0.69   19.9   90.1  supply_p   oil supply low (supply pressure down, metal temperature up): check pump, filter, orifice - risk of wiping
+oil_supply      1.0     0.0   19.9  100.6  supply_p   oil supply low (supply pressure down, metal temperature up): check pump, filter, orifice - risk of wiping
+misalignment    0.3    0.76   20.3   86.8  2x         none
+misalignment    1.0    0.31   22.3   89.6  attitude   misalignment / load shift (2x up, attitude angle changed): check alignment and thermal growth
+unbalance       0.3    0.79   31.6   85.6  1x         none
+unbalance       1.0    0.51   59.0   85.6  1x         unbalance (1x up, centerline and temperature normal): check 1x phase, balance
+contamination   0.3    0.57   19.9   86.2  iso        oil contamination (particle code up): filter, find ingress - scoring of the babbitt
+contamination   1.0     0.0   19.9   87.6  iso        oil contamination (particle code up): filter, find ingress - scoring of the babbitt
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

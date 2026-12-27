@@ -1,0 +1,24 @@
+Frequencies, Hz: motor 24.50, intermediate 6.125, output 1.500, mesh1 416.5, mesh2 73.5, blade pass 9.0, output BPFO 11.7
+
+true condition   sev  health   P kW  detected
+healthy            1    0.93   5.49  none
+gear_tooth       0.3     0.0   5.49  gear tooth damage on the bevel pinion (sidebands at 6.125 Hz around mesh 2)
+gear_tooth       1.0     0.0   5.49  gear tooth damage on the bevel pinion (sidebands at 6.125 Hz around mesh 2)
+gear_wear        0.3    0.78   5.54  none
+gear_wear        1.0     0.0   5.65  gear wear (mesh harmonics up, no strong sidebands): oil analysis
+output_bearing   0.3    0.46   5.49  output bearing defect (envelope at BPFO, low speed)
+output_bearing   1.0     0.0   5.49  output bearing defect (envelope at BPFO, low speed)
+unbalance        0.3     0.7   5.49  none
+unbalance        1.0     0.0   5.49  impeller unbalance (build-up or erosion) or bent shaft: check runout
+blade_loss       0.3     0.6   5.29  impeller blade loss or damage (1x up, power down): stop and inspect
+blade_loss       1.0     0.0   4.83  impeller blade loss or damage (1x up, power down): stop and inspect
+steady_bearing   0.3     0.0   5.46  steady (bottom) bearing wear or loose baffle (broadband low-frequency rattling)
+steady_bearing   1.0     0.0   5.46  steady (bottom) bearing wear or loose baffle (broadband low-frequency rattling)
+low_level        0.3     0.0   5.05  low liquid level: impeller near the surface (power down, sloshing) - process, not machine
+low_level        1.0     0.0   4.09  low liquid level: impeller near the surface (power down, sloshing) - process, not machine
+seal             0.3    0.72   5.49  none
+seal             1.0    0.02   5.49  mechanical seal leak (seal pot pressure falling)
+misalignment     0.3     0.4   5.49  motor-gearbox coupling misalignment (axial 2x motor)
+misalignment     1.0     0.0   5.49  motor-gearbox coupling misalignment (axial 2x motor)
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -1,0 +1,22 @@
+Baseline exponents (comp/exp HE, comp/exp CE): [1.327, 1.318, 1.322, 1.317]
+
+true condition   sev end  health  detected
+healthy            1 HE    0.95  none   n=[1.324, 1.313, 1.321, 1.317]
+suction_valve    0.3 HE    0.75  none   n=[1.301, 1.324, 1.321, 1.317]
+suction_valve    1.0 CE    0.13  suction valve leak, crank end   n=[1.324, 1.313, 1.252, 1.37]
+discharge_valve  0.3 HE    0.72  none   n=[1.355, 1.302, 1.321, 1.317]
+discharge_valve  1.0 CE    0.06  discharge valve leak, crank end   n=[1.324, 1.313, 1.416, 1.271]
+rings            0.3 HE    0.79  none   n=[1.305, 1.322, 1.3, 1.33]
+rings            1.0 CE     0.4  piston ring leak (both ends change, no single hot valve)   n=[1.285, 1.343, 1.261, 1.351]
+rider_band       0.3 HE    0.77  none   n=[1.324, 1.313, 1.321, 1.317]
+rider_band       1.0 CE    0.21  rider band wear (rod drop)   n=[1.324, 1.313, 1.321, 1.317]
+packing          0.3 HE    0.76  none   n=[1.324, 1.313, 1.321, 1.317]
+packing          1.0 CE    0.18  packing leak (packing temperature / vent flow)   n=[1.324, 1.313, 1.321, 1.317]
+crosshead        0.3 HE    0.65  crosshead / pin looseness (impacts at rod load reversal)   n=[1.324, 1.313, 1.321, 1.317]
+crosshead        1.0 CE     0.0  crosshead / pin looseness (impacts at rod load reversal)   n=[1.324, 1.313, 1.321, 1.317]
+liquid           0.3 HE    0.61  liquid in cylinder (impacts during compression): STOP, check separator and drains   n=[1.324, 1.313, 1.321, 1.317]
+liquid           1.0 CE     0.0  liquid in cylinder (impacts during compression): STOP, check separator and drains   n=[1.324, 1.313, 1.321, 1.317]
+frame            0.3 HE    0.79  none   n=[1.324, 1.313, 1.321, 1.317]
+frame            1.0 CE    0.32  frame / foundation: high 1x, check anchor bolts and grout   n=[1.324, 1.313, 1.321, 1.317]
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

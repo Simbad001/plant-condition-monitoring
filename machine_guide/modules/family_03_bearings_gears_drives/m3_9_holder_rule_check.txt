@@ -1,0 +1,7 @@
+healthy         holder +6 dB  0/40   kurtosis x2  0/40   full module named 40/40
+bearing_damage  holder +6 dB 19/40   kurtosis x2 24/40   full module named 40/40
+lubrication     holder +6 dB 29/40   kurtosis x2  0/40   full module named 28/40
+unbalance       holder +6 dB  0/40   kurtosis x2  0/40   full module named 29/40
+clamping        holder +6 dB  0/40   kurtosis x2  0/40   full module named 40/40
+crash           holder +6 dB  0/40   kurtosis x2  0/40   full module named 37/40
+chatter         holder +6 dB  0/40   kurtosis x2  0/40   full module named 40/40

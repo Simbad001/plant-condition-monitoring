@@ -1,0 +1,20 @@
+Baseline: polytropic efficiency 0.800, orbit 18.5 um p-p
+
+true condition sev  health   orbit     eta  detected
+healthy          1    0.98    18.7   0.799  none
+unbalance      0.3     0.7    29.3   0.799  none
+unbalance      1.0     0.0    54.3   0.799  unbalance: 1x rise (check for fouling or erosion first)
+misalignment   0.3     0.0    26.8   0.799  misalignment: 2x forward and reverse (check thermal growth, pipe strain)
+misalignment   1.0     0.0    46.6   0.799  misalignment: 2x forward and reverse (check thermal growth, pipe strain)
+oil_whirl      0.3     0.0    26.4   0.798  oil whirl: forward sub-synchronous ~0.43x (check bearing clearance, oil temperature)
+oil_whirl      1.0     0.0    46.0   0.798  oil whirl: forward sub-synchronous ~0.43x (check bearing clearance, oil temperature)
+rub            0.3     0.0    20.4   0.799  rub: exact 1/2x with 1 1/2x and 2 1/2x (check clearances, thermal bow)
+rub            1.0     0.0    32.0   0.799  rub: exact 1/2x with 1 1/2x and 2 1/2x (check clearances, thermal bow)
+thrust_wear    0.3    0.83    18.7   0.799  none
+thrust_wear    1.0    0.41    18.7   0.799  thrust bearing wear: axial position drift (check thrust pad temperatures, balance piston)
+surge          0.3    0.26    18.7   0.803  surge: check anti-surge valve and controller, flow and process
+surge          1.0     0.0    18.7   0.803  surge: check anti-surge valve and controller, flow and process
+fouling        0.3    0.68    21.1   0.784  fouling: polytropic efficiency drop (plan wash or cleaning)
+fouling        1.0     0.0    26.7   0.749  fouling: polytropic efficiency drop (plan wash or cleaning)
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

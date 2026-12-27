@@ -1,0 +1,24 @@
+Running speed 100 Hz; baseline efficiency 0.833, slow roll 15.6 um
+
+true condition   sev  health    eta  detected
+healthy            1    0.91  0.833  none
+blade_loss       0.3    0.63   0.83  sudden 1x vector change: possible blade or shroud loss - reduce load, analyse, prepare to stop
+blade_loss       1.0     0.0   0.83  sudden 1x vector change: possible blade or shroud loss - reduce load, analyse, prepare to stop
+bowed_rotor      0.3    0.58  0.833  rotor bow before start (slow-roll eccentricity up): keep on turning gear until it recovers
+bowed_rotor      1.0     0.0  0.833  rotor bow before start (slow-roll eccentricity up): keep on turning gear until it recovers
+rub              0.3     0.0  0.833  rub (0.5x with odd half orders): check seals, differential expansion, alignment
+rub              1.0     0.0  0.833  rub (0.5x with odd half orders): check seals, differential expansion, alignment
+oil_whirl        0.3     0.0  0.833  oil whirl (0.38-0.48x): oil temperature, bearing clearance, load on bearing
+oil_whirl        1.0     0.0  0.833  oil whirl (0.38-0.48x): oil temperature, bearing clearance, load on bearing
+fouling          0.3    0.73  0.824  none
+fouling          1.0     0.1  0.803  steam path fouling (first-stage pressure per flow up, efficiency down, thrust up): water wash or clean
+erosion          0.3    0.73  0.824  none
+erosion          1.0     0.1  0.803  steam path erosion / damage (first-stage pressure per flow down, efficiency down): inspect nozzles
+water_induction  0.3    0.78  0.833  none
+water_induction  1.0    0.15  0.833  water induction risk (casing top-bottom difference up): check drains, attemperator, extraction lines - TRIP if large
+governor         0.3    0.67  0.833  governor / valve hunting (speed oscillates): check actuator, valve stem, servo oil, tuning
+governor         1.0     0.0  0.833  governor / valve hunting (speed oscillates): check actuator, valve stem, servo oil, tuning
+varnish          0.3    0.84  0.833  none
+varnish          1.0    0.38  0.833  lube oil varnish potential up (MPC): varnish removal, check oil temperature hot spots
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

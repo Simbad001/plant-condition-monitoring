@@ -1,0 +1,21 @@
+Fault frequencies, Hz: {'fr': 24.67, 'bpfo': np.float64(88.42), 'bpfi': np.float64(133.58), 'ftf': np.float64(9.82), 'bsf': np.float64(58.13)}
+Baseline: {'kurt': 2.435, 'hf': 0.015, 'hump': 3.541, 'harm': 0.001, 'temp': 54.884, 'BPFO_1': 1.58, 'BPFI_1': 2.174, 'BSF_1': 1.634, 'FTF_1': 1.932}
+
+true condition sev  health  kurt  worst  detected
+healthy          1     1.0  2.43  BPFO   none
+outer_race     0.3    0.15  2.45  BPFO   outer race defect (envelope lines at BPFO) - Critical
+outer_race     1.0    0.15  3.09  BPFO   outer race defect (envelope lines at BPFO) - Critical
+inner_race     0.3     0.4  2.47  BPFI   inner race defect (envelope lines at BPFI, 1x sidebands) - Warning
+inner_race     1.0    0.15  3.44  BPFI   inner race defect (envelope lines at BPFI, 1x sidebands) - Critical
+ball           0.3    0.99  2.44  hf     none
+ball           1.0    0.65  2.93  BSF    rolling element (ball) defect (envelope lines at BSF / 2xBSF, FTF sidebands) - Attention
+cage           0.3     0.4  2.84  FTF    cage defect (envelope lines at FTF): replace soon - cage failures progress fast - Warning
+cage           1.0    0.15  4.73  FTF    cage defect (envelope lines at FTF): replace soon - cage failures progress fast - Critical
+lubrication    0.3    0.69  2.78  hf     poor lubrication (high-frequency noise / temperature up, no defect lines): re-grease, check grease type and amount
+lubrication    1.0    0.22   3.0  hf     poor lubrication (high-frequency noise / temperature up, no defect lines): re-grease, check grease type and amount
+fluting        0.3    0.76  2.43  hump   none
+fluting        1.0    0.21  2.44  hump   electrical fluting (narrow hump 1.5-3 kHz, no impacts): check shaft grounding, insulated bearing, VFD common-mode
+loose_fit      0.3    0.58  2.38  harm   loose fit / ring creep (shaft harmonics 3-8x up): check housing and shaft fits
+loose_fit      1.0    0.07  2.27  harm   loose fit / ring creep (shaft harmonics 3-8x up): check housing and shaft fits
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

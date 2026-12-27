@@ -1,0 +1,16 @@
+true condition   sev  health  slip%  span%  worst     detected
+healthy            1    0.93   1.57   -1.8  tension   none
+belt_wear        0.3    0.72   1.57   -1.8  fb        none
+belt_wear        1.0     0.4   1.57   -1.8  fb        belt wear / cracks (belt frequency harmonics up, belt warmer): inspect and replace the full belt set
+low_tension      0.3    0.66   2.47   -9.1  tension   low belt tension (slip 2.5 %, span frequency -9 %): re-tension to the maker's value, check belt wear
+low_tension      1.0    0.01   4.57  -26.3  tension   low belt tension (slip 4.6 %, span frequency -26 %): re-tension to the maker's value, check belt wear
+over_tension     0.3     0.8   1.42    4.1  bearing_T none
+over_tension     1.0    0.33   1.07   17.9  tension   belt over-tension (span frequency +18 %, motor bearing warmer): reduce tension - bearing and shaft overload
+misalignment     0.3    0.72   1.57   -1.8  axial     none
+misalignment     1.0     0.4   1.57   -1.8  axial     pulley misalignment (axial 1x up on both shafts): laser pulley alignment, check pulleys run true
+eccentric_pulley 0.3    0.78   1.57   -1.8  radial    none
+eccentric_pulley 1.0    0.48   1.57   -1.8  radial    eccentric driven pulley (1x up mainly in the belt direction): check pulley run-out and bore
+unbalance        0.3    0.81   1.57   -1.8  radial    none
+unbalance        1.0    0.53   1.57   -1.8  radial    fan unbalance (driven 1x up in both directions): clean and balance the fan
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)

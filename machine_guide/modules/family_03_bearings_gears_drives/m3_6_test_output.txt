@@ -1,0 +1,14 @@
+true condition sev  health rad.deg ax.deg  worst         detected
+healthy          1    0.95      53     45  temp          none
+unbalance      0.3    0.82       3     45  radial_1x     none
+unbalance      1.0    0.35       1     45  radial_1x     unbalance (radial 1x change in phase across the coupling, 1 deg): balance coupling/rotor
+angular_mis    0.3     0.4      53    179  axial_1x      angular misalignment (axial 1x change 179 deg out of phase across the coupling): laser alignment
+angular_mis    1.0     0.0      53    180  axial_1x      angular misalignment (axial 1x change 180 deg out of phase across the coupling): laser alignment
+parallel_mis   0.3    0.71     178     45  radial_2x     none
+parallel_mis   1.0    0.39     180     45  radial_2x     parallel (offset) misalignment (radial 2x up / radial 1x change 180 deg across): laser alignment, check thermal growth
+insert_wear    0.3    0.68      53     45  temp          worn elastomer insert (shaft harmonics up, coupling warmer): replace insert, check alignment
+insert_wear    1.0    0.05      53     45  temp          worn elastomer insert (shaft harmonics up, coupling warmer): replace insert, check alignment
+hub_loose      0.3    0.74      53     45  phase_scatter none
+hub_loose      1.0    0.21      53     45  phase_scatter loose coupling hub / key (1x phase unsteady between readings, harmonics up): check hub fit, key, set screws
+
+11/11 cases named correctly (a mild fault still rated healthy counts as correct)

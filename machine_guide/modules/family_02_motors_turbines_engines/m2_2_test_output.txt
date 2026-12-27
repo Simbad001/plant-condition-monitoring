@@ -1,0 +1,25 @@
+Running speed 49.75 Hz, 2x running 99.5 Hz vs 2x line 100.0 Hz; rotor bar sidebands 49.50 / 50.50 Hz; whirl band 18.9-24.4 Hz
+Baseline: PD max 109 mV, bow 3.6 um, bar sidebands 60.0 dB
+
+true condition       sev  health  PD mV bow um  detected
+healthy                1    0.95    101    4.4  none
+pd_local             0.3    0.71    212    4.4  none
+pd_local             1.0     0.0    481    4.4  partial discharge up in one phase: local insulation defect (slot or end-winding) - offline tests
+pd_contamination     0.3    0.81    176    4.4  none
+pd_contamination     1.0    0.33    352    4.4  partial discharge up in all phases: contamination / end-winding tracking - check humidity, clean
+cooler_fouling       0.3    0.72    101    4.4  none
+cooler_fouling       1.0    0.16    101    4.4  cooler fouling (cold-air temperature and all RTDs up): clean the air-water cooler
+hotspot              0.3    0.85    101    4.4  none
+hotspot              1.0    0.15    101    4.4  local hotspot (one RTD far above the others): blocked vent duct or RTD fault - check RTD first
+thermal_bow          0.3    0.59    101   11.7  thermal bow (1x vector changes from cold to hot): rotor thermal sensitivity, shorted laminations or uneven cooling
+thermal_bow          1.0     0.0    101   29.2  thermal bow (1x vector changes from cold to hot): rotor thermal sensitivity, shorted laminations or uneven cooling
+oil_whirl            0.3    0.29    101    4.4  oil whirl in sleeve bearing (0.38-0.49x): check oil temperature, bearing clearance
+oil_whirl            1.0     0.0    101    4.4  oil whirl in sleeve bearing (0.38-0.49x): check oil temperature, bearing clearance
+broken_bar           0.3    0.64    101    4.4  broken rotor bar / end ring (current sidebands at 2sf)
+broken_bar           1.0     0.0    101    4.4  broken rotor bar / end ring (current sidebands at 2sf)
+stator_2lf           0.3     0.7    101    4.4  2x line-frequency vibration: stator core / frame looseness or soft foot (air-gap)
+stator_2lf           1.0     0.0    101    4.4  2x line-frequency vibration: stator core / frame looseness or soft foot (air-gap)
+bearing_insulation   0.3    0.45    101    4.4  bearing insulation failure (shaft current up): test pedestal insulation, check grounding brush
+bearing_insulation   1.0     0.0    101    4.4  bearing insulation failure (shaft current up): test pedestal insulation, check grounding brush
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -1,0 +1,20 @@
+Frequencies, Hz: {'fin': 24.667, 'fint': 8.031, 'ffan': 2.202, 'gmf1': 345.333, 'gmf2': 136.527, 'fbp': 13.212}
+
+true condition       sev  health  detected
+healthy                1    0.96  none
+mass_unbalance       0.3    0.92  none
+mass_unbalance       1.0    0.25  mass unbalance: clean blades, check for water in blades, then balance
+aero_unbalance       0.3    0.89  none
+aero_unbalance       1.0     0.0  aerodynamic unbalance: check blade pitch angles and tracking
+blade_resonance      0.3     0.0  blade resonance: check speed vs blade natural frequency, inspect blades for cracks
+blade_resonance      1.0     0.0  blade resonance: check speed vs blade natural frequency, inspect blades for cracks
+stall                0.3     0.0  stall: check fill/filter blockage, blade pitch and operating point
+stall                1.0     0.0  stall: check fill/filter blockage, blade pitch and operating point
+bevel_pinion         0.3     0.0  gear damage on the bevel pinion (input shaft): sidebands at input speed around GMF1
+bevel_pinion         1.0     0.0  gear damage on the bevel pinion (input shaft): sidebands at input speed around GMF1
+helical_wheel        0.3     0.0  gear damage on the helical output wheel: sidebands at fan speed around GMF2
+helical_wheel        1.0     0.0  gear damage on the helical output wheel: sidebands at fan speed around GMF2
+shaft_misalignment   0.3     0.0  drive-shaft / coupling misalignment (2x input, axial)
+shaft_misalignment   1.0     0.0  drive-shaft / coupling misalignment (2x input, axial)
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)

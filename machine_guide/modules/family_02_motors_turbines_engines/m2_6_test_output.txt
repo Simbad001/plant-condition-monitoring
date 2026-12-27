@@ -1,0 +1,22 @@
+Baseline: compressor efficiency 0.8610, EGT spread 13.5 K, heat rate 10493 kJ/kWh
+
+true condition       sev  health   eta_c spread  detected
+healthy                1    0.94  0.8596   10.0  none
+comp_fouling         0.3    0.64  0.8521   10.0  compressor fouling (compressor efficiency down, flow down): online / offline water wash
+comp_fouling         1.0     0.0  0.8346   10.0  compressor fouling (compressor efficiency down, flow down): online / offline water wash
+inlet_filter         0.3     0.7  0.8596   10.0  inlet filter loading (pressure drop up): pulse-clean or replace filters
+inlet_filter         1.0    0.04  0.8596   10.0  inlet filter loading (pressure drop up): pulse-clean or replace filters
+fuel_nozzle          0.3    0.88  0.8596   19.7  none
+fuel_nozzle          1.0    0.32  0.8596   47.7  exhaust temperature spread up (adjacent cold spot): fuel nozzle or combustor liner/transition piece - borescope
+hot_section          0.3    0.83  0.8596   10.0  none
+hot_section          1.0    0.41  0.8596   10.0  hot section degradation (heat rate and EGT up with a clean compressor): plan hot gas path inspection
+combustion_dynamics  0.3     0.8  0.8596   10.0  none
+combustion_dynamics  1.0    0.36  0.8596   10.0  combustion dynamics up: DLN tuning, fuel split, fuel quality - risk to combustor hardware
+unbalance            0.3    0.82  0.8596   10.0  none
+unbalance            1.0    0.36  0.8596   10.0  rotor unbalance or blade damage (1x up): check 1x vector trend for a step
+bearing_debris       0.3    0.74  0.8596   10.0  none
+bearing_debris       1.0    0.16  0.8596   10.0  bearing distress (oil debris rising): check chip detectors, oil analysis, plan inspection
+stall                0.3    0.76  0.8596   10.0  none
+stall                1.0    0.21  0.8596   10.0  compressor stall / surge precursor (discharge pressure fluctuating): unload, check IGVs and bleed valves
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

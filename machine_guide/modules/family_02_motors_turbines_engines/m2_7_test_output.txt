@@ -1,0 +1,22 @@
+1x 25.0 Hz, half order 12.5 Hz, firing frequency 150 Hz
+
+true condition sev cyl  health  detected
+healthy          1  12    0.97  none
+misfire        0.3  12    0.62  misfire on cylinder 12 (low peak pressure, colder exhaust): spark plug / ignition / gas valve
+misfire        1.0  12     0.0  misfire on cylinder 12 (cold exhaust, half-order speed ripple, lowest peak pressure): spark plug / ignition / gas valve
+injector       0.3  12    0.88  none
+injector       1.0  12    0.39  injector or combustion fault on cylinder 12 (hot exhaust, lower peak pressure): test injector
+knock          0.3  12    0.88  none
+knock          1.0  12    0.47  knock on cylinder 12: retard timing / reduce load, check gas quality and charge temperature
+ring_wear      0.3  12    0.75  none
+ring_wear      1.0  12    0.22  piston ring / liner wear (blow-by and iron up): compression test, borescope liners
+coolant_leak   0.3  12    0.64  coolant in oil (glycol marker up): stop soon - liner seals, head gasket, oil cooler
+coolant_leak   1.0  12     0.0  coolant in oil (glycol marker up): stop soon - liner seals, head gasket, oil cooler
+turbo          0.3  12    0.81  none
+turbo          1.0  12    0.25  turbocharger fouling or charge air leak (boost down, all exhaust temperatures up): wash turbo, check intercooler
+bearing_wear   0.3  12     0.8  none
+bearing_wear   1.0  12    0.37  main / big-end bearing wear (bearing metals or temperature up): oil analysis, inspect bearing shells
+damper         0.3  12    0.78  none
+damper         1.0  12    0.08  torsional vibration damper degrading (damper temperature up): sample damper fluid, check torsional vibration
+
+17/17 cases named correctly incl. cylinder (a mild fault still rated healthy counts as correct)

@@ -1,0 +1,18 @@
+Fault frequencies, Hz: {'fr': 49.3, 'vp': 296.0, 'bpfo': np.float64(149.8), 'bpfi': np.float64(244.9), 'ftf': np.float64(18.7), 'bsf': np.float64(96.5)}
+
+true condition          sev  health  zone   v mm/s  detected
+healthy                   1    0.98     A     1.16  none
+unbalance               0.3    0.51     B     2.79  unbalance
+unbalance               1.0     0.0     D      6.7  unbalance
+misalignment            0.3    0.05     A     1.77  misalignment
+misalignment            1.0     0.0     B     3.49  misalignment
+looseness               0.3    0.61     A     1.25  mechanical looseness
+looseness               1.0     0.0     A      2.2  mechanical looseness
+outer_race              0.3     0.0     A     1.16  outer race bearing defect
+outer_race              1.0     0.0     A     1.16  outer race bearing defect
+inner_race              0.3     0.0     A     1.16  inner race bearing defect
+inner_race              1.0     0.0     A     1.16  inner race bearing defect
+cavitation              0.3     0.0     A     1.17  cavitation (check suction pressure)
+cavitation              1.0     0.0     A     1.28  cavitation (check suction pressure)
+
+13/13 cases named correctly (a mild fault still rated healthy also counts as correct)
