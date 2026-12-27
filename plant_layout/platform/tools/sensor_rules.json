@@ -1,0 +1,101 @@
+{
+  "_about": "Keyword rules that turn the free-text 'sensor' column of machine-catalogue.csv into sensor types. One catalogue text can match several types. how = online (a fixed, cabled sensor), route (a portable reading on the inspection walk), data (already in the control system, no new sensor). Patterns are case-insensitive regular expressions that work the same in JavaScript and Python. OTH is used only when nothing else matches. Embedded into index.html by build_embeds.py.",
+  "rules": [
+    {
+      "code": "VIB",
+      "label": "Vibration (accelerometer)",
+      "how": "online",
+      "pattern": "accelero|vibration|velocity sensor|envelope|bump test|run-up|coast-down|seismic|\\b1x\\b"
+    },
+    {
+      "code": "PRX",
+      "label": "Shaft proximity probe / key phasor",
+      "how": "online",
+      "pattern": "proximity|key-? ?phasor|axial position|eddy"
+    },
+    {
+      "code": "TMP",
+      "label": "Temperature (RTD / thermocouple)",
+      "how": "online",
+      "pattern": "temperat|\\brtds?\\b|thermocouple|\\btc\\b|thermistor|pt100|thermometer|\\bdts\\b|hot spot"
+    },
+    {
+      "code": "PRS",
+      "label": "Pressure / differential pressure",
+      "how": "online",
+      "pattern": "pressure|\\bdp\\b"
+    },
+    {
+      "code": "FLW",
+      "label": "Flow",
+      "how": "online",
+      "pattern": "flow"
+    },
+    {
+      "code": "LVL",
+      "label": "Level",
+      "how": "online",
+      "pattern": "\\blevel\\b|radar"
+    },
+    {
+      "code": "SPD",
+      "label": "Speed / position",
+      "how": "online",
+      "pattern": "speed|tacho|encoder|\\bpulse|position|stroke|displacement|slip|end play|tilt|tracking|edge sensor|alignment"
+    },
+    {
+      "code": "ELE",
+      "label": "Electrical (current, power, voltage, insulation)",
+      "how": "online",
+      "pattern": "current|power|voltage|energy meter|\\bkw\\b|insulation|partial discharge|\\btev\\b|\\buhf\\b|i2t|micro-ohm|\\bdga\\b|torque|ripple|earth.?fault|capacitor|hfct|bushing|battery m|commutation"
+    },
+    {
+      "code": "FRC",
+      "label": "Force / strain / weight",
+      "how": "online",
+      "pattern": "tonnage|strain|load cell|weight|\\bscale\\b"
+    },
+    {
+      "code": "ANA",
+      "label": "Analyser (oil, water, gas, humidity)",
+      "how": "online",
+      "pattern": "particle counter|water-in-oil|ferrous|conductiv|turbidity|\\bph\\b|analy[sz]er|\\bco\\b|oxygen|\\bo2\\b|moisture|humidity|dew ?point|oil vapour|gas density|\\brh\\b|gas detector|leak sensor|water sensor|water detector|oil debris|chip detector|metal particle|dust|furan|flash point|triboelectric|density|flame"
+    },
+    {
+      "code": "OIL",
+      "label": "Oil / lab sample (taken on the walk)",
+      "how": "route",
+      "pattern": "oil analysis|oil sample|lab sample|sample|lab test"
+    },
+    {
+      "code": "ULT",
+      "label": "Ultrasound / acoustic (portable)",
+      "how": "route",
+      "pattern": "ultrason|ultrasound|acoustic|\\bae\\b|leak survey|leak det|sniff|ldar"
+    },
+    {
+      "code": "THM",
+      "label": "Thermography (IR camera)",
+      "how": "route",
+      "pattern": "thermograph|ir camera|\\bir\\b|infrared|thermal camera|thermal imag"
+    },
+    {
+      "code": "VIS",
+      "label": "Visual inspection / NDT / test (on the walk)",
+      "how": "route",
+      "pattern": "visual|inspection|\\but\\b|paut|tofd|coupon|strobe|gauge|test|check|borescope|endoscop|record|\\blog\\b|survey|camera|measure|laser"
+    },
+    {
+      "code": "DAT",
+      "label": "Control-system data (no new sensor)",
+      "how": "data",
+      "pattern": "historian|drive data|controller|diagnostic|\\bplc\\b|scada|\\bdcs\\b|statistics|smart health|from control system|protection relay|auxiliary contacts|counter|asset management|deviation alarm|telematics|fan monitor|filter monitor"
+    },
+    {
+      "code": "OTH",
+      "label": "Other (read the catalogue text)",
+      "how": "route",
+      "pattern": "$^"
+    }
+  ]
+}

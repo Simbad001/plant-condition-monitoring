@@ -1,0 +1,32 @@
+tag,name,chapter,type_variant,area_id,x_m,y_m,z_m,parent_tag,duty,consequence,monitoring
+TR-01,Main transformer,9.1,"oil-filled, 1000 kVA (example)",A-ELEC,31,29,0,,running,5,online
+SWG-01,LV main switchgear,9.2,LV switchboard 400 V (example),A-ELEC,35.5,29,0,,running,5,online
+PLC-01,PLC + marshalling cabinet,10.2,PLC rack with I/O (example),A-ELEC,40.5,29,0,,running,5,online
+VFD-101A,Drive pump A,9.3,75 kW low-voltage drive (example),A-ELEC,31,23,0,,running,3,online
+VFD-101B,Drive pump B,9.3,75 kW low-voltage drive (example),A-ELEC,35.5,23,0,,standby,3,online
+VFD-401,Drive tower fan,9.3,30 kW low-voltage drive (example),A-ELEC,40.5,23,0,,running,3,online
+M-101A,Motor pump A,2.1,LV induction motor 75 kW (example),A-PUMP,3,10,0,P-101A,running,3,online
+C-101A,Coupling pump A,3.6,disc pack coupling (example),A-PUMP,6.5,10,0,P-101A,running,3,route
+P-101A,Cooling water pump A,1.1,"end-suction, 75 kW (example)",A-PUMP,10,10,0,,running,4,online
+M-101B,Motor pump B,2.1,LV induction motor 75 kW (example),A-PUMP,3,5,0,P-101B,standby,3,online
+C-101B,Coupling pump B,3.6,disc pack coupling (example),A-PUMP,6.5,5,0,P-101B,standby,3,route
+P-101B,Cooling water pump B,1.1,"end-suction, 75 kW (example)",A-PUMP,10,5,0,,standby,4,online
+FS-101,Cooling water strainer,5.4,basket strainer DN200 (example),A-PUMP,14.5,7.5,0,,running,3,route
+E-201,Plate heat exchanger,4.2,gasketed plate HX (example),A-PUMP,18.5,7.5,0,,running,4,online
+XV-201,HX outlet isolation valve,6.3,butterfly valve DN200 (example),A-PUMP,22,7.5,0,,running,2,route
+TCV-201,Tower return control valve,6.2,globe control valve DN200 (example),A-PUMP,22,11.5,0,,running,3,online
+TT-201,HX outlet temperature transmitter,10.1,RTD transmitter 4-20 mA (example),A-PUMP,18.5,3,0,,running,2,online
+CT-401,Cooling tower cell,4.4,induced-draught counterflow cell (example),A-CT,40,6,0,,running,4,route
+M-401,Motor tower fan,2.1,LV induction motor 30 kW (example),A-CT,32,12,0,FAN-401,running,3,online
+GB-401,Tower fan gearbox,3.3,right-angle fan gearbox (example),A-CT,36,12,0,FAN-401,running,3,online
+FAN-401,Tower fan,1.4,axial fan 6 m diameter (example),A-CT,40,12,0,CT-401,running,4,online
+LT-401,Basin level transmitter,10.1,radar level 4-20 mA (example),A-CT,45,4,0,,running,2,online
+M-601,Motor compressor 1,2.1,LV induction motor 90 kW (example),A-COMP,3,29,0,CP-601,running,3,online
+CP-601,Screw compressor 1,1.6,"oil-injected screw, 90 kW (example)",A-COMP,7,29,0,,running,4,online
+M-602,Motor compressor 2,2.1,LV induction motor 90 kW (example),A-COMP,3,22,0,CP-602,standby,3,online
+CP-602,Screw compressor 2,1.6,"oil-injected screw, 90 kW (example)",A-COMP,7,22,0,,standby,4,online
+R-601,Air receiver,5.1,"vertical receiver 5 m3, 10 bar (example)",A-COMP,12,25.5,0,,running,4,route
+PSV-601,Receiver relief valve,6.4,spring safety valve (example),A-COMP,12,30,0,R-601,running,4,route
+AF-601,Air filter + dryer filter,5.4,coalescing filter (example),A-COMP,16.5,25.5,0,,running,3,route
+AIR-601,Compressed-air header,6.6,plant air header DN80 (example),A-COMP,21,25.5,0,,running,5,route
+PT-601,Header pressure transmitter,10.1,pressure transmitter 0-16 bar (example),A-COMP,21,30,0,,running,2,online
