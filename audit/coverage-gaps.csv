@@ -1,0 +1,798 @@
+﻿chapter,machine,iso14224_equipment_class,reference_failure_mode,covered,where_covered,safety_related,detectable_by_cm,priority,suggested_addition
+1.1,Centrifugal pump,Pumps,External leakage of process medium (mechanical seal),yes,cat: Mechanical seal failure,yes,partly,high,
+1.1,Centrifugal pump,Pumps,Vibration from unbalance / misalignment / looseness,yes,unbalance; misalignment; looseness,no,yes,medium,
+1.1,Centrifugal pump,Pumps,Rolling bearing damage,yes,outer_race; inner_race,no,yes,high,
+1.1,Centrifugal pump,Pumps,Cavitation / low NPSH,yes,cavitation,no,yes,medium,
+1.1,Centrifugal pump,Pumps,Low output (impeller and wear-ring wear),yes,cat: Impeller and wear-ring wear,no,yes,medium,
+1.1,Centrifugal pump,Pumps,Off-BEP running / recirculation,yes,cat: Recirculation / off-BEP running,no,yes,medium,
+1.1,Centrifugal pump,Pumps,Dry running / loss of suction (ordinary seal pumps),partly,cat: Dry running (magnet-drive type only),yes,yes,high,Dry-run fault for all types: motor power drop + seal chamber temperature (known D15)
+1.1,Centrifugal pump,Pumps,Overheating of oil-lubricated bearings (oil level / oil quality),partly,indirect via bearing faults,no,yes,medium,Oil level sight-glass check + oil analysis row for oil-sump pumps
+1.1,Centrifugal pump,Pumps,Fail to start on demand (standby / fire-water pumps),no,,yes,partly,high,"Start-test log for standby pumps: start current, time to pressure, run hours"
+1.1,Centrifugal pump,Pumps,Spurious stop / trip,no,,no,partly,medium,Trip log per pump linked to 2.1 motor and 10.3 trips
+1.1,Centrifugal pump,Pumps,Internal leakage: check valve passing / reverse rotation of standby pump,no,,no,yes,medium,Reverse-rotation or speed check at standby pump; discharge check-valve passing row (link 6.3)
+1.1,Centrifugal pump,Pumps,Plugged / choked suction strainer,partly,cavitation symptom; 5.4,no,yes,medium,Suction strainer dp row linked to 5.4
+1.1,Centrifugal pump,Pumps,"Structural deficiency: shaft crack, baseplate / grout",yes,cat: Shaft crack,no,partly,medium,
+1.1,Centrifugal pump,Pumps,Bent shaft,no,,no,yes,low,"Bent shaft (1x axial, phase across coupling) (known D15)"
+1.1,Centrifugal pump,Pumps,Axial thrust / thrust bearing wear (between-bearings),yes,cat type: Thrust bearing wear,no,yes,medium,
+1.2,Positive displacement pump,Pumps,Suction / discharge valve leak (internal leakage),yes,suction_valve; discharge_valve,no,yes,medium,
+1.2,Positive displacement pump,Pumps,External leakage: packing / plunger seal,yes,packing_wear,yes,yes,high,
+1.2,Positive displacement pump,Pumps,Diaphragm rupture (process to hydraulic side),yes,cat: Diaphragm rupture,yes,yes,high,
+1.2,Positive displacement pump,Pumps,Cavitation / incomplete filling,yes,cavitation,no,yes,medium,
+1.2,Positive displacement pump,Pumps,Crosshead / crank bearing knock,yes,knock,no,yes,medium,
+1.2,Positive displacement pump,Pumps,Pulsation damper failure,yes,cat: Pulsation damper failure,no,yes,medium,
+1.2,Positive displacement pump,Pumps,Relief valve passing,yes,cat: Relief valve passing,no,yes,medium,
+1.2,Positive displacement pump,Pumps,Overpressure: blocked discharge with relief not lifting,no,,yes,partly,high,Discharge pressure high trip + link to 6.4 set-pressure test for the pump relief valve
+1.2,Positive displacement pump,Pumps,Low output from internal wear,yes,cat: Internal wear,no,yes,medium,
+1.2,Positive displacement pump,Pumps,Crankcase lube oil degraded / low level,no,,no,yes,medium,Oil level + oil analysis row for the power end
+1.2,Positive displacement pump,Pumps,Metering accuracy drift (dosing pumps),no,,no,yes,medium,Flow vs stroke check (calibration column / flowmeter) for metering types
+1.2,Positive displacement pump,Pumps,Drive gearbox damage (triplex reducer),partly,3.3 gearbox module,no,yes,medium,Point to 3.3 for the speed reducer
+1.2,Positive displacement pump,Pumps,Stator wear (progressing cavity) / hose failure (peristaltic),yes,cat types,no,yes,medium,
+1.2,Positive displacement pump,Pumps,Fail to start,no,,no,partly,low,Start log
+1.3,Centrifugal fan and blower,Blowers and fans,Unbalance (build-up / erosion),yes,unbalance,no,yes,medium,
+1.3,Centrifugal fan and blower,Blowers and fans,Belt wear / slack belt,yes,belt,no,yes,medium,
+1.3,Centrifugal fan and blower,Blowers and fans,Misalignment,yes,misalignment,no,yes,medium,
+1.3,Centrifugal fan and blower,Blowers and fans,Rolling bearing damage,yes,cat: Rolling bearing damage,no,yes,high,
+1.3,Centrifugal fan and blower,Blowers and fans,Looseness / weak base,yes,cat: Looseness / soft foot / weak base,no,yes,medium,
+1.3,Centrifugal fan and blower,Blowers and fans,Rotating stall / surge,yes,cat: Rotating stall / surge,no,yes,medium,
+1.3,Centrifugal fan and blower,Blowers and fans,Structural resonance,yes,cat: Structural resonance,no,yes,medium,
+1.3,Centrifugal fan and blower,Blowers and fans,Blade crack / blade release,yes,cat: Blade crack,yes,partly,high,
+1.3,Centrifugal fan and blower,Blowers and fans,Damper / inlet-vane fault (low or high output),yes,cat type: Damper or inlet-vane fault,no,yes,medium,
+1.3,Centrifugal fan and blower,Blowers and fans,Low output from fouled impeller or duct restriction,partly,via unbalance and damper rows,no,yes,medium,Flow / static pressure vs damper position row (performance)
+1.3,Centrifugal fan and blower,Blowers and fans,"External leakage of flue or process gas (casing, shaft seal)",no,,yes,partly,medium,Casing / shaft seal leak row for ID and process-gas fans (gas detector or inspection)
+1.3,Centrifugal fan and blower,Blowers and fans,Bearing overheating on hot-gas fans (cooling disc / cooling water),no,,no,yes,medium,Bearing temperature + cooling-water flow row for hot-gas fans
+1.3,Centrifugal fan and blower,Blowers and fans,Fail to start / spurious stop,no,,no,partly,low,Start / trip log
+1.4,Axial fan,Blowers and fans,Mass unbalance,yes,mass_unbalance,no,yes,medium,
+1.4,Axial fan,Blowers and fans,Aerodynamic unbalance (pitch / track),yes,aero_unbalance,no,yes,medium,
+1.4,Axial fan,Blowers and fans,Blade crack / blade release,yes,cat: Blade resonance / blade crack,yes,partly,high,
+1.4,Axial fan,Blowers and fans,Stall,yes,cat: Stall,no,yes,medium,
+1.4,Axial fan,Blowers and fans,Right-angle gearbox tooth damage,yes,cat: Gear tooth damage,no,yes,high,
+1.4,Axial fan,Blowers and fans,Drive-shaft / coupling misalignment,yes,cat: Drive-shaft / coupling misalignment,no,yes,medium,
+1.4,Axial fan,Blowers and fans,Rolling bearing damage,yes,cat: Rolling bearing damage,no,yes,high,
+1.4,Axial fan,Blowers and fans,Pitch mechanism wear / control fault,yes,cat: Pitch mechanism wear; Pitch control fault,no,yes,medium,
+1.4,Axial fan,Blowers and fans,Water in gearbox oil,yes,cat: Water in gearbox oil,no,yes,medium,
+1.4,Axial fan,Blowers and fans,Gearbox oil leak / low level,no,,no,yes,medium,Oil level switch / leak inspection row (long drive-shaft cooling tower fans)
+1.4,Axial fan,Blowers and fans,Vibration cut-out switch not working (cooling tower fans),no,,yes,no,medium,Function test of the vibration switch in the inspection plan
+1.4,Axial fan,Blowers and fans,Ice on blades (cooling tower fans in winter),no,,no,yes,low,Unbalance trend vs ambient temperature; de-icing reverse run
+1.4,Axial fan,Blowers and fans,Fail to start / spurious stop,no,,no,partly,low,Start / trip log
+1.5,Centrifugal compressor,Compressors,Unbalance,yes,unbalance,no,yes,medium,
+1.5,Centrifugal compressor,Compressors,Misalignment,yes,misalignment,no,yes,medium,
+1.5,Centrifugal compressor,Compressors,Oil whirl / whip,yes,oil_whirl; oil_whip,no,yes,high,
+1.5,Centrifugal compressor,Compressors,Rub (seal / labyrinth),yes,rub,no,yes,medium,
+1.5,Centrifugal compressor,Compressors,Thrust bearing wear / axial position,yes,cat: Thrust bearing wear,yes,yes,high,
+1.5,Centrifugal compressor,Compressors,Surge,yes,surge,yes,yes,high,
+1.5,Centrifugal compressor,Compressors,"Fouling (low output, efficiency loss)",yes,fouling,no,yes,medium,
+1.5,Centrifugal compressor,Compressors,Shaft crack,yes,cat: Shaft crack,yes,partly,high,
+1.5,Centrifugal compressor,Compressors,Dry gas seal failure (external leakage of process gas),yes,cat: Dry gas seal failure,yes,yes,high,
+1.5,Centrifugal compressor,Compressors,Abnormal instrument reading (probe fault / runout),yes,cat: Probe fault / electrical runout,no,yes,medium,
+1.5,Centrifugal compressor,Compressors,"Lube / seal oil system failure (pump auto-start, filter dp, oil quality)",no,,yes,yes,high,"Lube oil system faults: header pressure, filter dp, standby pump auto-start test, oil analysis"
+1.5,Centrifugal compressor,Compressors,Anti-surge valve slow or stuck,partly,via surge; 6.2 control valve,yes,yes,high,Anti-surge valve stroke / response-time test row
+1.5,Centrifugal compressor,Compressors,Liquid carry-over into suction (scrubber level high),no,,yes,partly,high,Suction scrubber level high + vibration spike row (link 5.1)
+1.5,Centrifugal compressor,Compressors,External leakage at casing / flanges,partly,via dry gas seal row,yes,partly,medium,Gas detection at the compressor house as a row
+1.5,Centrifugal compressor,Compressors,Fail to start / spurious trip,no,,no,partly,medium,Start and trip log with cause codes
+1.6,Screw compressor,Compressors,Rotor bearing damage,yes,bearing,no,yes,high,
+1.6,Screw compressor,Compressors,Rotor contact / clearance loss,yes,rotor_contact,no,yes,medium,
+1.6,Screw compressor,Compressors,Coupling misalignment,yes,misalignment,no,yes,medium,
+1.6,Screw compressor,Compressors,Oil cooler fouling (overheating),yes,cooler_fouling,no,yes,medium,
+1.6,Screw compressor,Compressors,Thermostatic valve stuck,yes,thermostat_open,no,yes,medium,
+1.6,Screw compressor,Compressors,Oil separator clogged (oil carry-over),yes,separator,no,yes,medium,
+1.6,Screw compressor,Compressors,Low output: internal wear / inlet valve,yes,internal_wear,no,yes,medium,
+1.6,Screw compressor,Compressors,Regulation / network fault,yes,cat: Regulation / network fault,no,yes,medium,
+1.6,Screw compressor,Compressors,"Oil degradation (oxidation, varnish, water)",no,,no,yes,medium,"Oil analysis row: viscosity, TAN, water, varnish (known C04)"
+1.6,Screw compressor,Compressors,High discharge temperature / separator fire,partly,via cooler and thermostat faults,yes,yes,high,Discharge temperature trip function test and separator element carbon check
+1.6,Screw compressor,Compressors,Separator vessel safety valve,no,6.4 not linked,yes,no,medium,Link the separator vessel to 5.1 / 6.4 inspection
+1.6,Screw compressor,Compressors,External oil leaks,no,,no,yes,low,Oil top-up rate row
+1.6,Screw compressor,Compressors,Fail to start / spurious stop,no,,no,partly,low,Start / trip log
+1.7,Reciprocating compressor,Compressors,Suction / discharge valve leak,yes,suction_valve; discharge_valve,no,yes,high,
+1.7,Reciprocating compressor,Compressors,Piston ring leak,yes,rings,no,yes,medium,
+1.7,Reciprocating compressor,Compressors,Rider band wear,yes,rider_band,no,yes,medium,
+1.7,Reciprocating compressor,Compressors,Packing leak (external leakage of process gas),yes,packing,yes,yes,high,
+1.7,Reciprocating compressor,Compressors,Crosshead / pin looseness,yes,crosshead,no,yes,medium,
+1.7,Reciprocating compressor,Compressors,Liquid in cylinder,yes,liquid,yes,yes,high,
+1.7,Reciprocating compressor,Compressors,Rod load too high / no reversal,yes,cat: Rod load too high / no reversal,yes,yes,high,
+1.7,Reciprocating compressor,Compressors,Frame / foundation / pulsation vibration,yes,frame,no,yes,medium,
+1.7,Reciprocating compressor,Compressors,Main / crank bearing wear,partly,via crosshead knock,no,yes,medium,Main bearing temperature + oil analysis row
+1.7,Reciprocating compressor,Compressors,Cylinder / frame lubrication failure (lubricator no-flow),no,,no,yes,high,Lubricator no-flow switch and frame oil pressure row
+1.7,Reciprocating compressor,Compressors,Cooling-water jacket failure / high discharge temperature,no,,no,yes,medium,Discharge temperature per stage and jacket water flow row
+1.7,Reciprocating compressor,Compressors,Capacity control (unloader) fault,no,,no,yes,medium,Unloader position vs load step check
+1.7,Reciprocating compressor,Compressors,Fail to start / spurious trip,no,,no,partly,low,Start / trip log
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Seal liquid too hot,yes,hot_seal_water,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Low seal liquid flow,yes,low_seal_flow,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Cavitation (running too deep),yes,too_deep,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Low output: internal wear,yes,internal_wear,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Air leaks into system,yes,air_leak,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Scale / deposits,yes,scale,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Bearing damage,yes,bearing,no,yes,high,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Misalignment,yes,misalignment,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Oil degradation (rotary vane),yes,cat: Oil degradation,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Overheating / deposits (dry screw),yes,cat: Overheating / deposits,no,yes,medium,
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Mechanical seal leak,no,,no,partly,medium,Seal leak row (as 1.1)
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Hot surface in explosive atmosphere (dry pumps on solvents),no,,yes,partly,medium,ATEX row: casing temperature vs temperature class
+1.8,Vacuum pump,Pumps (vacuum - verify class; may sit under Compressors),Fail to start,no,,no,partly,low,Start log
+1.9,Agitator,Mixers,Gear tooth damage,yes,gear_tooth,no,yes,high,
+1.9,Agitator,Mixers,Gear wear,yes,gear_wear,no,yes,medium,
+1.9,Agitator,Mixers,Output bearing damage,yes,output_bearing,no,yes,high,
+1.9,Agitator,Mixers,Impeller unbalance / bent shaft,yes,unbalance,no,yes,medium,
+1.9,Agitator,Mixers,Impeller blade loss,yes,blade_loss,no,yes,medium,
+1.9,Agitator,Mixers,Steady bearing wear / loose internals,yes,steady_bearing,no,yes,medium,
+1.9,Agitator,Mixers,Low liquid level,yes,low_level,no,yes,medium,
+1.9,Agitator,Mixers,Mechanical seal leak (toxic medium),yes,seal,yes,yes,high,
+1.9,Agitator,Mixers,Coupling misalignment,yes,misalignment,no,yes,medium,
+1.9,Agitator,Mixers,Loss of agitation during an exothermic batch,partly,indirect: 5.3 cooling loss,yes,yes,high,Agitation-lost row (speed or power near zero while batch runs) as safety alert linked to 5.3 runaway
+1.9,Agitator,Mixers,Double-seal barrier fluid loss (seal pot level / pressure),no,,yes,yes,medium,Barrier pot level and pressure row
+1.9,Agitator,Mixers,Gearbox oil degradation / leak,partly,via gear wear,no,yes,medium,Gearbox oil level and oil analysis row
+1.9,Agitator,Mixers,Shaft fatigue crack,no,,no,partly,medium,1x and 2x trend vs load; NDT at major overhaul
+1.10,Decanter centrifuge,Centrifuges,Bowl unbalance,yes,unbalance,no,yes,medium,
+1.10,Decanter centrifuge,Centrifuges,Main bearing damage,yes,main_bearing,no,yes,high,
+1.10,Decanter centrifuge,Centrifuges,Solids overload / plugging,yes,plugging,no,yes,medium,
+1.10,Decanter centrifuge,Centrifuges,Scroll flight wear,yes,scroll_wear,no,yes,medium,
+1.10,Decanter centrifuge,Centrifuges,Gearbox wear,yes,gearbox,no,yes,medium,
+1.10,Decanter centrifuge,Centrifuges,Isolator ageing,yes,isolators,no,yes,low,
+1.10,Decanter centrifuge,Centrifuges,Belt slip,yes,belt_slip,no,yes,medium,
+1.10,Decanter centrifuge,Centrifuges,Bowl corrosion / erosion (burst risk),yes,cat: Bowl corrosion / erosion,yes,partly,high,
+1.10,Decanter centrifuge,Centrifuges,Bowl not closing / seal loss (disc stack),yes,cat type,no,yes,medium,
+1.10,Decanter centrifuge,Centrifuges,Overspeed / bowl stress fatigue,no,,yes,partly,high,Speed-limit check vs bowl rating and NDT interval log for the bowl
+1.10,Decanter centrifuge,Centrifuges,Inert gas purge loss (gas-tight solvent decanters),no,,yes,yes,high,Nitrogen purge pressure / O2 row for inerted machines
+1.10,Decanter centrifuge,Centrifuges,Vibration trip switch not working,no,,yes,no,medium,Function test of the vibration trip in the inspection plan
+1.10,Decanter centrifuge,Centrifuges,Lube oil / grease failure of bearings,partly,via main_bearing,no,yes,medium,Oil temperature / circulation row
+2.1,LV induction motor,Electric motors,Bearing damage,yes,bearing,no,yes,high,
+2.1,LV induction motor,Electric motors,Broken rotor bars,yes,broken_bar,no,yes,medium,
+2.1,LV induction motor,Electric motors,Air-gap eccentricity,yes,eccentricity,no,yes,medium,
+2.1,LV induction motor,Electric motors,Soft foot / loose stator,yes,soft_foot,no,yes,medium,
+2.1,LV induction motor,Electric motors,Stator winding insulation (turn short),yes,turn_short,no,yes,high,
+2.1,LV induction motor,Electric motors,Supply voltage unbalance,yes,voltage_unbalance,no,yes,medium,
+2.1,LV induction motor,Electric motors,Cooling loss (overheating),yes,cooling,no,yes,medium,
+2.1,LV induction motor,Electric motors,Unbalance / misalignment,yes,unbalance; misalignment,no,yes,medium,
+2.1,LV induction motor,Electric motors,Hot connections in terminal box,yes,cat: Hot connections,yes,yes,medium,
+2.1,LV induction motor,Electric motors,Bearing current / EDM (VFD fed),yes,cat type,no,yes,medium,
+2.1,LV induction motor,Electric motors,Ex surface temperature,partly,"cat type row (no unit / action, known A06)",yes,partly,high,Fix the row (known A06)
+2.1,LV induction motor,Electric motors,"Fail to start (locked rotor, starter fault)",no,,no,partly,medium,Start current and run-up time log
+2.1,LV induction motor,Electric motors,"Low insulation resistance after standstill (moisture, heater fault)",no,,no,partly,medium,Anti-condensation heater current + IR test before start
+2.1,LV induction motor,Electric motors,Ex terminal box / gland integrity,no,,yes,no,medium,Ex inspection item (IEC 60079-17) in the inspection plan
+2.2,MV motor,Electric motors,Local stator insulation defect (PD),yes,pd_local,yes,yes,high,
+2.2,MV motor,Electric motors,End-winding contamination / tracking,yes,pd_contamination,no,yes,medium,
+2.2,MV motor,Electric motors,Cooler fouling,yes,cooler_fouling,no,yes,medium,
+2.2,MV motor,Electric motors,Local hotspot,yes,hotspot,no,yes,medium,
+2.2,MV motor,Electric motors,Rotor thermal bow,yes,thermal_bow,no,yes,medium,
+2.2,MV motor,Electric motors,Oil whirl (sleeve bearing),yes,oil_whirl,no,yes,medium,
+2.2,MV motor,Electric motors,Broken rotor bar / end ring,yes,broken_bar,no,yes,medium,
+2.2,MV motor,Electric motors,Stator core / frame looseness,yes,stator_2lf,no,yes,medium,
+2.2,MV motor,Electric motors,Bearing insulation failure,yes,bearing_insulation,no,yes,medium,
+2.2,MV motor,Electric motors,Excess starts,yes,cat: Excess starts,no,yes,medium,
+2.2,MV motor,Electric motors,Cooler water leak,yes,cat type,no,yes,medium,
+2.2,MV motor,Electric motors,End-winding bracing looseness,partly,via stator_2lf,no,partly,medium,End-winding vibration / bump test row
+2.2,MV motor,Electric motors,"Sleeve bearing oil supply (oil ring stuck, low level)",partly,3.2 plain bearing,no,yes,medium,Oil ring / oil level row for ring-oiled bearings
+2.2,MV motor,Electric motors,Fail to start,no,,no,partly,medium,Start current and run-up time log
+2.3,Synchronous motor,Electric motors,Field winding shorted turns,yes,shorted_turns,no,yes,medium,
+2.3,Synchronous motor,Electric motors,Rotating rectifier (exciter diode) fault,yes,exciter_diode,no,yes,medium,
+2.3,Synchronous motor,Electric motors,Field ground fault,yes,rotor_ground,no,yes,medium,
+2.3,Synchronous motor,Electric motors,Damper bar cracks,yes,damper_crack,no,yes,medium,
+2.3,Synchronous motor,Electric motors,Unbalance,yes,unbalance,no,yes,medium,
+2.3,Synchronous motor,Electric motors,Stator cooling,yes,cooling,no,yes,medium,
+2.3,Synchronous motor,Electric motors,PM demagnetisation,yes,pm_demag,no,yes,medium,
+2.3,Synchronous motor,Electric motors,Brush / slip ring wear,yes,cat: Brush and slip ring wear,no,yes,medium,
+2.3,Synchronous motor,Electric motors,Pole slipping / loss of field,yes,cat: Pole slipping / loss of field,yes,yes,high,
+2.3,Synchronous motor,Electric motors,Stator insulation PD (6.6 kV machine),no,only in 2.2,yes,yes,high,Reuse the 2.2 PD fault for 2.3 (same voltage class)
+2.3,Synchronous motor,Electric motors,"Torsional oscillation at start (pulsating torque, coupling / shaft fatigue)",no,,yes,partly,high,"Start event log + torsional check of the train (coupling, shaft)"
+2.3,Synchronous motor,Electric motors,Sleeve bearing faults,partly,3.2 plain bearing,no,yes,medium,Point to 3.2
+2.3,Synchronous motor,Electric motors,Air-gap eccentricity,no,,no,yes,medium,Eccentricity row as 2.1
+2.3,Synchronous motor,Electric motors,Fail to synchronise / start,no,,no,partly,medium,Start and synchronisation log
+2.4,DC motor,Electric motors,Fast brush wear,yes,brush_wear,no,yes,medium,
+2.4,DC motor,Electric motors,Commutator out of round / high bar,yes,out_of_round; high_bar,no,yes,medium,
+2.4,DC motor,Electric motors,Poor commutation,yes,cat: Poor commutation,no,yes,medium,
+2.4,DC motor,Electric motors,Thyristor drive misfire,yes,scr_misfire,no,yes,medium,
+2.4,DC motor,Electric motors,Field winding fault,yes,field_short,no,yes,medium,
+2.4,DC motor,Electric motors,Insulation contamination (carbon dust),yes,insulation,no,yes,medium,
+2.4,DC motor,Electric motors,Cooling loss / filter,yes,filter,no,yes,medium,
+2.4,DC motor,Electric motors,Flashover,yes,cat: Flashover,yes,partly,high,
+2.4,DC motor,Electric motors,Bearing damage / unbalance,yes,bearing; unbalance,no,yes,medium,
+2.4,DC motor,Electric motors,Field loss leading to overspeed,partly,via field_short,yes,yes,high,Field-loss / overspeed trip function test row
+2.4,DC motor,Electric motors,Armature winding fault (open / shorted coil),no,,no,partly,medium,Bar-to-bar resistance test at overhaul; ripple in armature current
+2.4,DC motor,Electric motors,Speed feedback (tacho / encoder) fault,partly,cat type: Commutation sensor fault (EC only),no,yes,medium,Tacho fault row for the base type
+2.5,Steam turbine,Steam turbines,Blade or shroud loss,yes,blade_loss,yes,yes,high,
+2.5,Steam turbine,Steam turbines,Rotor bow,yes,bowed_rotor,no,yes,medium,
+2.5,Steam turbine,Steam turbines,Rub,yes,rub,no,yes,medium,
+2.5,Steam turbine,Steam turbines,Oil whirl / whip,yes,oil_whirl,no,yes,high,
+2.5,Steam turbine,Steam turbines,Steam path fouling / erosion (low output),yes,fouling; erosion,no,yes,medium,
+2.5,Steam turbine,Steam turbines,Water induction,yes,water_induction,yes,yes,high,
+2.5,Steam turbine,Steam turbines,Governor / valve hunting or sticking,yes,governor,yes,yes,high,
+2.5,Steam turbine,Steam turbines,Lube oil varnish,yes,varnish,no,yes,medium,
+2.5,Steam turbine,Steam turbines,Overspeed trip failure,yes,cat: Overspeed trip failure,yes,partly,high,
+2.5,Steam turbine,Steam turbines,Condenser vacuum loss,yes,cat type,no,yes,medium,
+2.5,Steam turbine,Steam turbines,Axial position / thrust bearing,no,,yes,yes,high,Axial position probes (API 670) with alarm / trip (known A05)
+2.5,Steam turbine,Steam turbines,Differential and casing expansion,no,,no,yes,medium,Expansion rows for start-up (known A05)
+2.5,Steam turbine,Steam turbines,"Lube oil system (pump auto-start, header pressure, filter dp)",partly,via varnish,yes,yes,high,"Lube oil system row: header pressure, auxiliary pump auto-start test"
+2.5,Steam turbine,Steam turbines,Extraction non-return valve failure (overspeed by back-flow),no,,yes,no,high,NRV free-movement test row in the trip test plan
+2.5,Steam turbine,Steam turbines,"External steam leak (flanges, gland)",no,,yes,partly,medium,Gland steam / leak row
+2.6,Gas turbine,Gas turbines,Compressor fouling,yes,comp_fouling,no,yes,medium,
+2.6,Gas turbine,Gas turbines,Inlet filter loading,yes,inlet_filter,no,yes,medium,
+2.6,Gas turbine,Gas turbines,Fuel nozzle / combustor fault,yes,fuel_nozzle,no,yes,medium,
+2.6,Gas turbine,Gas turbines,Hot section degradation,yes,hot_section,no,yes,high,
+2.6,Gas turbine,Gas turbines,Combustion dynamics,yes,combustion_dynamics,no,yes,high,
+2.6,Gas turbine,Gas turbines,Rotor unbalance / blade damage,yes,unbalance,yes,yes,high,
+2.6,Gas turbine,Gas turbines,Bearing distress,yes,bearing_debris,no,yes,high,
+2.6,Gas turbine,Gas turbines,Compressor stall / surge,yes,stall,yes,yes,high,
+2.6,Gas turbine,Gas turbines,Thermocouple / instrument fault,yes,cat: Thermocouple / instrument fault,no,yes,medium,
+2.6,Gas turbine,Gas turbines,Axial position / thrust,no,,yes,yes,high,Axial position (API 670) row (known A05)
+2.6,Gas turbine,Gas turbines,Flame-out / failed ignition (fail to start),no,,yes,yes,high,"Flame detector status + start reliability log (starts, failed starts)"
+2.6,Gas turbine,Gas turbines,Fuel gas leak in enclosure / ventilation loss,no,,yes,yes,high,Enclosure gas detection and ventilation flow row
+2.6,Gas turbine,Gas turbines,Overspeed trip test,no,,yes,no,high,Overspeed trip test record (as 2.5)
+2.6,Gas turbine,Gas turbines,Lube oil system failure,no,,yes,yes,high,Lube oil pressure / temperature / filter dp / auxiliary pump row
+2.7,Engine (gas / diesel),Combustion engines,Misfire,yes,misfire,no,yes,medium,
+2.7,Engine (gas / diesel),Combustion engines,Injector fault,yes,injector,no,yes,medium,
+2.7,Engine (gas / diesel),Combustion engines,Knock (gas engine),yes,knock,yes,yes,high,
+2.7,Engine (gas / diesel),Combustion engines,Valve leakage / burning,yes,cat: Valve leakage / burning,no,yes,medium,
+2.7,Engine (gas / diesel),Combustion engines,Piston ring / liner wear,yes,ring_wear,no,yes,medium,
+2.7,Engine (gas / diesel),Combustion engines,Coolant in oil,yes,coolant_leak,no,yes,high,
+2.7,Engine (gas / diesel),Combustion engines,Bearing wear,yes,bearing_wear,no,yes,high,
+2.7,Engine (gas / diesel),Combustion engines,Turbocharger fouling / damage,yes,turbo,no,yes,medium,
+2.7,Engine (gas / diesel),Combustion engines,Torsional damper failure,yes,damper,no,yes,high,
+2.7,Engine (gas / diesel),Combustion engines,Fuel dilution of oil,yes,cat: Fuel dilution,no,yes,medium,
+2.7,Engine (gas / diesel),Combustion engines,Crankcase oil mist (explosion),no,,yes,yes,high,Oil-mist detector row (known C07)
+2.7,Engine (gas / diesel),Combustion engines,"Cooling system (pump, thermostat, radiator)",no,,no,yes,medium,Coolant temperature / flow row (known C07)
+2.7,Engine (gas / diesel),Combustion engines,"Fail to start (emergency genset: start battery, starting air)",no,,yes,partly,high,Start battery / starting-air pressure + weekly start-test log
+2.7,Engine (gas / diesel),Combustion engines,Overspeed trip test,no,,yes,no,high,Overspeed trip test record
+2.7,Engine (gas / diesel),Combustion engines,Fuel / exhaust leak on hot surfaces (fire),no,,yes,partly,medium,Fuel leak and exhaust lagging inspection row
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Internal leakage (piston / barrel wear),yes,internal_leakage,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Port plate scoring,yes,port_plate,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Single piston / bore damage,yes,piston_damage,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Bearing damage,yes,bearing,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Mechanical friction up,yes,friction,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Cavitation,yes,cavitation,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Case drain restricted (shaft seal burst),yes,case_drain_restricted,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Oil contamination / water,yes,contamination; water,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Shaft seal leak (external),yes,cat: Shaft seal leak,no,yes,medium,
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Holding brake failure (winch / crane drives),no,,yes,partly,high,Brake release pressure and holding test row
+2.8,Hydraulic motor,no ISO 14224 class (nearest: part of hydraulic system),Runaway on overrunning load (counterbalance valve fault),no,,yes,partly,medium,Counterbalance valve test / speed vs command row
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Outer race spall,yes,outer_race,no,yes,high,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Inner race spall,yes,inner_race,no,yes,high,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Ball / roller defect,yes,ball,no,yes,medium,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Cage damage,yes,cage,no,yes,high,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Poor lubrication,yes,lubrication,no,yes,high,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Electrical fluting,yes,fluting,no,yes,medium,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Loose fit / ring creep,yes,loose_fit,no,yes,medium,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Contamination / wear,yes,cat: Contamination / wear,no,yes,medium,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Brinelling / false brinelling,yes,cat row,no,partly,low,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Roller skidding / smearing,yes,cat type,no,partly,medium,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Preload / end-play change,yes,cat type,no,partly,medium,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Low-speed bearing damage,yes,cat type,no,partly,medium,
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),"Overheating / seizure (over-greasing, overload)",partly,via lubrication,no,yes,medium,Bearing temperature row with over-greasing note
+3.1,Rolling-element bearing,no own class (maintainable item in every rotating class),Seal failure (grease loss / ingress),partly,via contamination,no,partly,low,Seal condition note in the relubrication round
+3.2,Plain (journal) bearing,no own class (maintainable item),Oil whirl / whip,yes,oil_whirl,no,yes,high,
+3.2,Plain (journal) bearing,no own class (maintainable item),Rub,yes,rub,no,yes,medium,
+3.2,Plain (journal) bearing,no own class (maintainable item),Wear,yes,wear,no,yes,medium,
+3.2,Plain (journal) bearing,no own class (maintainable item),Wiping / overheating,yes,overheat,no,yes,high,
+3.2,Plain (journal) bearing,no own class (maintainable item),Oil supply loss,yes,oil_supply,no,yes,high,
+3.2,Plain (journal) bearing,no own class (maintainable item),Misalignment / load shift,yes,misalignment,no,yes,medium,
+3.2,Plain (journal) bearing,no own class (maintainable item),Unbalance,yes,unbalance,no,yes,medium,
+3.2,Plain (journal) bearing,no own class (maintainable item),Oil contamination / varnish,yes,contamination,no,yes,medium,
+3.2,Plain (journal) bearing,no own class (maintainable item),Electrical erosion,yes,cat: Electrical erosion,no,partly,medium,
+3.2,Plain (journal) bearing,no own class (maintainable item),Pad temperature spread (tilting pad),yes,cat type,no,yes,medium,
+3.2,Plain (journal) bearing,no own class (maintainable item),Thrust collar / pad wear,yes,cat type,no,yes,high,
+3.2,Plain (journal) bearing,no own class (maintainable item),Babbitt fatigue cracking,partly,via wear,no,partly,medium,"Babbitt fatigue note (load cycling, pad temperature)"
+3.2,Plain (journal) bearing,no own class (maintainable item),Oil ring stuck (ring-oiled bearings),no,,no,yes,medium,Oil ring / ring-oiled type row
+3.2,Plain (journal) bearing,no own class (maintainable item),Jacking oil failure (large rotors at start),no,,no,yes,medium,Jacking oil pressure row before start
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Pitting,yes,pitting,no,yes,medium,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Eccentricity / runout,yes,pinion_ecc; wheel_ecc,no,yes,medium,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Misalignment,yes,misalignment,no,yes,medium,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Uniform wear,yes,wear,no,yes,medium,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Broken / chipped tooth,yes,broken_tooth,no,yes,high,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Scuffing,yes,cat: Scuffing,no,yes,medium,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Bearing damage,yes,bearing,no,yes,high,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Oil debris,yes,oil_debris,no,yes,medium,
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Tooth root crack before breakage,partly,via broken_tooth,no,partly,high,"Early crack sign (TSA residual, sidebands) as own row"
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Oil leak / low level,no,,no,yes,medium,Oil level / leak row
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Lube pump failure (pressure-lubricated gearboxes),no,,no,yes,medium,Oil pressure / flow row with auxiliary pump test
+3.3,Parallel-shaft gearbox,Gearboxes (power transmission; verify class in the edition used),Oil overheating,partly,via scuffing / debris,no,yes,medium,Oil sump temperature row
+3.4,Planetary gearbox,Gearboxes (verify class),Sun / planet / ring tooth damage,yes,sun_tooth; planet_tooth; ring_tooth,no,yes,high,
+3.4,Planetary gearbox,Gearboxes (verify class),Uneven load sharing,yes,load_sharing,no,yes,medium,
+3.4,Planetary gearbox,Gearboxes (verify class),Planet bearing damage,yes,cat: Planet bearing damage,no,partly,high,
+3.4,Planetary gearbox,Gearboxes (verify class),Micropitting / distributed wear,yes,wear,no,yes,medium,
+3.4,Planetary gearbox,Gearboxes (verify class),Carrier crack,yes,cat: Carrier crack,no,partly,high,
+3.4,Planetary gearbox,Gearboxes (verify class),Lubrication,yes,cat: Lubrication,no,yes,medium,
+3.4,Planetary gearbox,Gearboxes (verify class),Oil debris,yes,oil_debris,no,yes,medium,
+3.4,Planetary gearbox,Gearboxes (verify class),Planet pin / bore creep,no,,no,partly,medium,Planet pin creep row (debris + temperature)
+3.4,Planetary gearbox,Gearboxes (verify class),Oil temperature / cooling loss,no,,no,yes,medium,Oil temperature and cooler row
+3.4,Planetary gearbox,Gearboxes (verify class),Torque arm / mounting damage,no,,no,partly,low,Torque arm and elastomer mount inspection row
+3.5,Worm gearbox,Gearboxes (verify class),Bronze wheel wear,yes,wheel_wear,no,yes,medium,
+3.5,Worm gearbox,Gearboxes (verify class),Wheel flank pitting,yes,wheel_pitting,no,yes,medium,
+3.5,Worm gearbox,Gearboxes (verify class),Lubrication problem / overheating,yes,lubrication,no,yes,medium,
+3.5,Worm gearbox,Gearboxes (verify class),Worm thrust bearing damage,yes,worm_bearing,no,yes,medium,
+3.5,Worm gearbox,Gearboxes (verify class),Misalignment / centre distance,yes,misalignment,no,yes,medium,
+3.5,Worm gearbox,Gearboxes (verify class),Worm flank scoring,yes,worm_scoring,no,yes,medium,
+3.5,Worm gearbox,Gearboxes (verify class),Oil contamination,yes,contamination,no,yes,medium,
+3.5,Worm gearbox,Gearboxes (verify class),Oil leak,yes,oil_leak,no,yes,low,
+3.5,Worm gearbox,Gearboxes (verify class),Wheel tooth breakage,yes,cat: Wheel tooth breakage,yes,partly,high,
+3.5,Worm gearbox,Gearboxes (verify class),Back-driving (not self-locking) on hoists,yes,cat: Back-driving,yes,partly,high,
+3.5,Worm gearbox,Gearboxes (verify class),Output shaft bearing damage,no,,no,yes,medium,Output bearing row
+3.6,Coupling,no own class (maintainable item),Angular / parallel misalignment,yes,angular_mis; parallel_mis,no,yes,medium,
+3.6,Coupling,no own class (maintainable item),Coupling unbalance,yes,unbalance,no,yes,medium,
+3.6,Coupling,no own class (maintainable item),Worn elastomer insert,yes,insert_wear,no,yes,medium,
+3.6,Coupling,no own class (maintainable item),Loose hub / key,yes,hub_loose,no,yes,medium,
+3.6,Coupling,no own class (maintainable item),Gear coupling wear / lock-up,yes,cat rows,no,yes,medium,
+3.6,Coupling,no own class (maintainable item),Disc pack cracking,yes,cat rows,no,partly,high,
+3.6,Coupling,no own class (maintainable item),Thermal misalignment,yes,cat: Thermal misalignment,no,yes,medium,
+3.6,Coupling,no own class (maintainable item),Fluid coupling slip / overheating,yes,cat type: Fluid coupling slip,no,yes,medium,
+3.6,Coupling,no own class (maintainable item),Torque limiter / shear pin trip,no,,no,partly,low,Torque limiter trip log
+3.6,Coupling,no own class (maintainable item),Coupling guard missing or damaged,no,,yes,no,low,Guard check in the inspection round
+3.7,Belt drive,no own class (maintainable item),Low tension / slip,yes,low_tension,no,yes,medium,
+3.7,Belt drive,no own class (maintainable item),Over-tension,yes,over_tension,no,yes,medium,
+3.7,Belt drive,no own class (maintainable item),Belt wear / cracks,yes,belt_wear,no,yes,medium,
+3.7,Belt drive,no own class (maintainable item),Pulley misalignment,yes,misalignment,no,yes,medium,
+3.7,Belt drive,no own class (maintainable item),Eccentric / bent pulley,yes,eccentric_pulley,no,yes,medium,
+3.7,Belt drive,no own class (maintainable item),Worn pulley grooves,yes,cat row,no,partly,medium,
+3.7,Belt drive,no own class (maintainable item),Belt resonance,yes,cat row,no,yes,low,
+3.7,Belt drive,no own class (maintainable item),Mixed belt set,yes,cat row,no,no,low,
+3.7,Belt drive,no own class (maintainable item),Timing belt tooth wear,yes,cat type,no,yes,medium,
+3.7,Belt drive,no own class (maintainable item),Belt breakage (sudden stop),partly,via belt_wear,no,partly,medium,Speed sensor on driven shaft (underspeed / zero-speed)
+3.7,Belt drive,no own class (maintainable item),Antistatic belt conductivity (ATEX),no,,yes,no,low,Belt resistance test in the inspection plan for ATEX areas
+3.8,Chain drive,no own class (maintainable item),Chain wear (elongation),yes,chain_wear,no,yes,medium,
+3.8,Chain drive,no own class (maintainable item),Slack chain,yes,slack,no,yes,medium,
+3.8,Chain drive,no own class (maintainable item),Sprocket tooth wear,yes,sprocket_wear,no,yes,medium,
+3.8,Chain drive,no own class (maintainable item),Sprocket misalignment,yes,misalignment,no,yes,medium,
+3.8,Chain drive,no own class (maintainable item),Poor lubrication,yes,lubrication,no,yes,medium,
+3.8,Chain drive,no own class (maintainable item),Stiff / damaged link,yes,stiff_link,no,yes,medium,
+3.8,Chain drive,no own class (maintainable item),Broken roller or pin,yes,cat row,no,partly,medium,
+3.8,Chain drive,no own class (maintainable item),Guide / tensioner wear,yes,cat row,no,partly,low,
+3.8,Chain drive,no own class (maintainable item),Chain pull rising,yes,cat type,no,yes,medium,
+3.8,Chain drive,no own class (maintainable item),Chain break,partly,via chain_wear / stiff_link,yes,partly,medium,Zero-speed / chain break detector row
+3.8,Chain drive,no own class (maintainable item),Corrosion,no,,no,no,low,Inspection item
+3.9,Machine tool spindle,no ISO 14224 class,Bearing damage,yes,bearing_damage,no,yes,high,
+3.9,Machine tool spindle,no ISO 14224 class,Lubrication / preload loss,yes,lubrication,no,yes,high,
+3.9,Machine tool spindle,no ISO 14224 class,Tool / holder unbalance,yes,unbalance,no,yes,medium,
+3.9,Machine tool spindle,no ISO 14224 class,Clamping fault (drawbar / taper),yes,clamping,yes,yes,high,
+3.9,Machine tool spindle,no ISO 14224 class,Crash damage,yes,crash,no,yes,high,
+3.9,Machine tool spindle,no ISO 14224 class,Chatter,yes,chatter,no,yes,medium,
+3.9,Machine tool spindle,no ISO 14224 class,Thermal growth,yes,cat: Thermal growth too large,no,yes,medium,
+3.9,Machine tool spindle,no ISO 14224 class,Motor / drive fault,yes,cat: Motor or drive fault,no,yes,medium,
+3.9,Machine tool spindle,no ISO 14224 class,Coolant ingress,yes,cat: Coolant ingress,no,partly,medium,
+3.9,Machine tool spindle,no ISO 14224 class,Driven toolholder wear,yes,cat row,no,yes,medium,
+3.9,Machine tool spindle,no ISO 14224 class,Sealing air loss,partly,via coolant ingress,no,yes,medium,Sealing air pressure / flow row
+3.9,Machine tool spindle,no ISO 14224 class,Speed sensor / encoder fault,no,,no,yes,low,Encoder signal check row
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Tube-side / shell-side fouling,yes,tube_fouling; shell_fouling,no,yes,medium,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Tube leak (internal leakage),yes,tube_leak,yes,yes,high,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Tube blockage,yes,blockage,no,yes,medium,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Shell bypass (baffle damage),yes,bypass,no,yes,medium,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Flow-induced tube vibration,yes,tube_vibration,no,partly,medium,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Sensor drift,yes,sensor_drift,no,yes,low,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Tube corrosion / erosion,yes,cat row,no,partly,medium,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Air / gas binding,yes,cat row,no,yes,low,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,External leakage: gasket / tubesheet joint,yes,cat row,yes,yes,medium,
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Tube rupture: overpressure of low-pressure side,partly,via tube_leak,yes,partly,high,Tube-rupture case row: low-pressure side relief (link 6.4)
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Tubesheet thermal fatigue,no,,no,partly,medium,Cycle count of thermal shocks + inspection
+4.1,Shell-and-tube heat exchanger,Heat exchangers,Anode depletion / cathodic protection (sea or cooling water),no,,no,no,low,Inspection item
+4.2,Plate heat exchanger,Heat exchangers,Hot / cold side fouling,yes,hot_fouling; cold_fouling,no,yes,medium,
+4.2,Plate heat exchanger,Heat exchangers,Internal leak (cracked plate),yes,internal_leak,yes,yes,high,
+4.2,Plate heat exchanger,Heat exchangers,External gasket leak,yes,gasket_leak,yes,yes,medium,
+4.2,Plate heat exchanger,Heat exchangers,Debris at inlet port,yes,debris,no,yes,medium,
+4.2,Plate heat exchanger,Heat exchangers,Sensor drift,yes,sensor_drift,no,yes,low,
+4.2,Plate heat exchanger,Heat exchangers,Gasket ageing,yes,cat row,no,partly,medium,
+4.2,Plate heat exchanger,Heat exchangers,Plate pack loosening,yes,cat row,no,partly,medium,
+4.2,Plate heat exchanger,Heat exchangers,Plate corrosion,yes,cat row,no,partly,medium,
+4.2,Plate heat exchanger,Heat exchangers,Freezing / pressure shock,yes,cat row,no,partly,medium,
+4.2,Plate heat exchanger,Heat exchangers,"Cross-contamination check (food / pharma, pressure difference reversed)",partly,via internal_leak,yes,partly,medium,Pressure difference direction check row
+4.3,Air cooler (fin-fan),Heat exchangers,Air-side fin fouling,yes,fin_fouling,no,yes,medium,
+4.3,Air cooler (fin-fan),Heat exchangers,Tube-side fouling,yes,tube_fouling,no,yes,medium,
+4.3,Air cooler (fin-fan),Heat exchangers,Blade pitch loss,yes,pitch_loss,no,yes,medium,
+4.3,Air cooler (fin-fan),Heat exchangers,Belt slip,yes,belt_slip,no,yes,medium,
+4.3,Air cooler (fin-fan),Heat exchangers,Fan unbalance,yes,unbalance,no,yes,medium,
+4.3,Air cooler (fin-fan),Heat exchangers,Fan bearing damage,yes,bearing,no,yes,medium,
+4.3,Air cooler (fin-fan),Heat exchangers,Hot-air recirculation,yes,recirculation,no,yes,medium,
+4.3,Air cooler (fin-fan),Heat exchangers,Louver stuck,yes,cat row,no,yes,low,
+4.3,Air cooler (fin-fan),Heat exchangers,Tube / header plug leak,yes,cat row,yes,yes,high,
+4.3,Air cooler (fin-fan),Heat exchangers,Fin damage / corrosion,yes,cat row,no,partly,low,
+4.3,Air cooler (fin-fan),Heat exchangers,Fan blade release,partly,via unbalance / pitch,yes,partly,medium,Blade root inspection + vibration trip
+4.3,Air cooler (fin-fan),Heat exchangers,Vibration cut-out switch not working,no,,yes,no,medium,Function test in the inspection plan
+4.3,Air cooler (fin-fan),Heat exchangers,"Tube freezing (winter, light ends)",no,,no,yes,medium,Outlet temperature low + louver control row
+4.3,Air cooler (fin-fan),Heat exchangers,Right-angle gearbox (gear-driven fans),no,,no,yes,medium,Point to 3.3 / 1.4 for gear-driven fans
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Fill fouling,yes,fill_fouling,no,yes,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Clogged nozzles,yes,nozzle_clog,no,yes,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Low air flow,yes,low_airflow,no,yes,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Blowdown failure,yes,blowdown_failure,no,yes,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Biological growth / Legionella,yes,bio_growth,yes,partly,high,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Basin leak / overflow,yes,basin_leak,no,yes,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Drift eliminator damage,yes,cat row,yes,partly,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Structure / fill damage,yes,cat row,no,no,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Corrosion,yes,cat row,no,partly,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Fan / gearbox vibration,yes,1.4 axial fan (cooling tower base),no,yes,medium,
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Make-up water loss / low basin level,no,,no,yes,medium,Basin level and make-up flow row
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),"Chemical dosing failure (biocide, inhibitor)",partly,via bio_growth,yes,yes,medium,Dosing pump run and residual biocide row
+4.4,Cooling tower,no ISO 14224 class (nearest: Heat exchangers),Fill fire during shutdown / hot work,no,,yes,no,low,Hot-work permit note in the inspection plan
+4.5,Steam boiler,Heaters and boilers,Fire-side fouling,yes,soot,no,yes,medium,
+4.5,Steam boiler,Heaters and boilers,Water-side scale,yes,scale,no,yes,high,
+4.5,Steam boiler,Heaters and boilers,Excess air drift,yes,excess_air,no,yes,medium,
+4.5,Steam boiler,Heaters and boilers,Incomplete combustion (CO),yes,incomplete_combustion,yes,yes,high,
+4.5,Steam boiler,Heaters and boilers,Tube leak / rupture,yes,tube_leak,yes,yes,high,
+4.5,Steam boiler,Heaters and boilers,Blowdown failure,yes,blowdown_failure,no,yes,medium,
+4.5,Steam boiler,Heaters and boilers,Softener breakthrough,yes,softener,no,yes,medium,
+4.5,Steam boiler,Heaters and boilers,Low water / level control fault,yes,cat: Low water / level control fault,yes,yes,high,
+4.5,Steam boiler,Heaters and boilers,Oxygen corrosion,yes,cat row,no,partly,medium,
+4.5,Steam boiler,Heaters and boilers,Refractory / casing damage,yes,cat row,no,partly,medium,
+4.5,Steam boiler,Heaters and boilers,Flame failure / purge / fuel valve proving (burner management),no,,yes,yes,high,BMS field device rows (known A07)
+4.5,Steam boiler,Heaters and boilers,Low-water cut-out device not working (proof test),partly,via level fault row,yes,no,high,Low-water cut-out function test record (blowdown test of the float / probe)
+4.5,Steam boiler,Heaters and boilers,Boiler safety valve,no,6.4 not linked,yes,no,high,Link the boiler safety valves to 6.4 and its test interval
+4.5,Steam boiler,Heaters and boilers,Carry-over / priming (steam purity),no,,no,yes,medium,Steam conductivity / TDS row
+4.5,Steam boiler,Heaters and boilers,Economiser / stack acid dew-point corrosion,no,,no,yes,medium,Flue gas exit temperature vs acid dew point row
+4.6,Fired heater,Heaters and boilers,Coking,yes,coking,no,yes,high,
+4.6,Fired heater,Heaters and boilers,Pass flow imbalance,yes,pass_imbalance,yes,yes,high,
+4.6,Fired heater,Heaters and boilers,Flame impingement,yes,impingement,yes,yes,high,
+4.6,Fired heater,Heaters and boilers,Excess air drift,yes,excess_air,no,yes,medium,
+4.6,Fired heater,Heaters and boilers,Incomplete combustion,yes,incomplete_combustion,yes,yes,high,
+4.6,Fired heater,Heaters and boilers,Loss of draft,yes,low_draft,yes,yes,high,
+4.6,Fired heater,Heaters and boilers,Convection fouling,yes,convection_fouling,no,yes,medium,
+4.6,Fired heater,Heaters and boilers,Tube creep,yes,cat row,yes,partly,high,
+4.6,Fired heater,Heaters and boilers,Refractory damage,yes,cat row,no,partly,medium,
+4.6,Fired heater,Heaters and boilers,Tube rupture,yes,cat row,yes,partly,high,
+4.6,Fired heater,Heaters and boilers,Flame failure / purge / fuel valve proving (burner management),no,,yes,yes,high,BMS field device rows (known A07)
+4.6,Fired heater,Heaters and boilers,Low pass-flow trip not working,partly,via pass_imbalance,yes,no,high,Low-flow trip function test record per pass
+4.6,Fired heater,Heaters and boilers,Tube-skin thermocouple failure,no,,no,yes,medium,Skin thermocouple validity check (compare with IR scan)
+4.6,Fired heater,Heaters and boilers,Stack damper stuck,no,,yes,partly,medium,Damper position feedback row
+4.6,Fired heater,Heaters and boilers,Burner tip plugging,partly,via impingement,no,yes,medium,Burner tip inspection / fuel pressure per burner row
+5.1,Pressure vessel,Pressure vessels,General corrosion / pitting,yes,general_corrosion; pitting,yes,partly,high,
+5.1,Pressure vessel,Pressure vessels,"Cracking (SCC, HIC, fatigue)",yes,cracking,yes,partly,high,
+5.1,Pressure vessel,Pressure vessels,Corrosion under insulation,yes,cui,yes,partly,high,
+5.1,Pressure vessel,Pressure vessels,Pressure cycling fatigue,yes,fatigue_cycling,yes,yes,medium,
+5.1,Pressure vessel,Pressure vessels,Relief device leak,yes,relief_leak,yes,yes,medium,
+5.1,Pressure vessel,Pressure vessels,Flange / nozzle leak,yes,flange_leak,yes,yes,medium,
+5.1,Pressure vessel,Pressure vessels,Overpressure / overtemperature event,yes,cat row,yes,yes,high,
+5.1,Pressure vessel,Pressure vessels,Erosion at nozzles,yes,cat row,no,partly,medium,
+5.1,Pressure vessel,Pressure vessels,Support / foundation damage,yes,cat row,no,no,low,
+5.1,Pressure vessel,Pressure vessels,HTHA / liner breach / closure fault,yes,cat types,yes,partly,high,
+5.1,Pressure vessel,Pressure vessels,Brittle fracture at low temperature (auto-refrigeration below MDMT),no,,yes,partly,high,Minimum metal temperature vs MDMT row during depressurisation
+5.1,Pressure vessel,Pressure vessels,Level instrument fault (overfill / carry-over),no,10.1 not linked,yes,yes,medium,Link level transmitters to 10.1 and 10.3
+5.1,Pressure vessel,Pressure vessels,"Internals damage (demister, vortex breaker)",no,,no,partly,low,Inspection item + dp across demister
+5.2,Storage tank,Storage tanks,Floor / shell corrosion,yes,floor_corrosion; shell_corrosion,yes,partly,high,
+5.2,Storage tank,Storage tanks,Bottom leak,yes,bottom_leak,yes,partly,high,
+5.2,Storage tank,Storage tanks,Level gauge drift,yes,gauge_drift,yes,yes,high,
+5.2,Storage tank,Storage tanks,Overfill,yes,cat row,yes,yes,high,
+5.2,Storage tank,Storage tanks,Vent blocked (vacuum collapse),yes,vent_blocked,yes,partly,high,
+5.2,Storage tank,Storage tanks,Rim seal damage,yes,seal_damage,yes,partly,medium,
+5.2,Storage tank,Storage tanks,Settlement,yes,settlement,no,partly,medium,
+5.2,Storage tank,Storage tanks,Roof damage / water ingress,yes,cat row,no,partly,medium,
+5.2,Storage tank,Storage tanks,Bund damage,yes,cat row,yes,no,medium,
+5.2,Storage tank,Storage tanks,Independent high-level switch not working (overfill protection proof test),partly,via overfill row,yes,no,high,High-level switch proof test record (separate from the gauge)
+5.2,Storage tank,Storage tanks,Rim seal fire / lightning (floating roof),no,,yes,no,medium,Shunt and rim-seal fire detection inspection row
+5.2,Storage tank,Storage tanks,Heating coil leak,no,,no,yes,medium,Condensate contamination row
+5.2,Storage tank,Storage tanks,Tank valve / nozzle leak,no,,yes,partly,medium,Shell valve leak row
+5.3,Column and reactor,Pressure vessels (column / reactor types),Tray flooding,yes,tray_flooding,no,yes,medium,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Tray / packing fouling,yes,tray_fouling,no,yes,medium,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Tray damage,yes,tray_damage,no,yes,medium,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Reboiler fouling,yes,reboiler_fouling,no,yes,medium,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Catalyst deactivation,yes,catalyst_deactivation,no,yes,medium,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Bed plugging / coking,yes,bed_plugging,no,yes,medium,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Maldistribution / hot spots,yes,maldistribution,yes,yes,high,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Cooling loss (runaway),yes,cooling_loss,yes,yes,high,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Shell / internals corrosion,yes,cat row,yes,partly,medium,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Relief / rupture disc event,yes,cat row,yes,yes,high,
+5.3,Column and reactor,Pressure vessels (column / reactor types),Reactor temperature sensor failure (hot spot missed),no,,yes,yes,high,"Thermocouple validity check (redundant points, 10.1 link)"
+5.3,Column and reactor,Pressure vessels (column / reactor types),Loss of agitation (stirred reactor),partly,1.9 agitator (no safety link),yes,yes,high,Same as 1.9 agitation-lost row
+5.3,Column and reactor,Pressure vessels (column / reactor types),Foaming / weeping,partly,via flooding,no,yes,low,"Column dp pattern note (foaming = dp swings, weeping = low dp)"
+5.4,Filter and strainer,Filters and strainers (verify class),Element clogging,yes,element_clogging,no,yes,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Debris slug,yes,debris_slug,no,yes,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Element rupture,yes,element_rupture,no,yes,high,
+5.4,Filter and strainer,Filters and strainers (verify class),Seal / changeover bypass,yes,seal_bypass,no,yes,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Backwash failure,yes,backwash_failure,no,yes,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),dp sensor stuck,yes,sensor_stuck,no,yes,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Bypass opened,yes,cat row,no,yes,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Water in oil,yes,cat row,no,yes,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Housing leak / corrosion,yes,cat row,yes,partly,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Wrong element,yes,cat row,no,partly,medium,
+5.4,Filter and strainer,Filters and strainers (verify class),Static discharge (fuel / solvent filters),no,,yes,no,low,Earthing check in the inspection plan
+6.1,Process piping,Piping,General corrosion,yes,general_corrosion,yes,partly,high,
+6.1,Process piping,Piping,Erosion / flow-accelerated corrosion,yes,erosion,yes,partly,high,
+6.1,Process piping,Piping,Vibration fatigue (small-bore),yes,vibration_fatigue,yes,yes,high,
+6.1,Process piping,Piping,Water hammer,yes,water_hammer,yes,yes,medium,
+6.1,Process piping,Piping,Support / hanger failure,yes,support_failure,no,partly,medium,
+6.1,Process piping,Piping,Corrosion under insulation,yes,cui,yes,partly,high,
+6.1,Process piping,Piping,"Leak (flange, pinhole)",yes,leak,yes,yes,high,
+6.1,Process piping,Piping,Dead-leg corrosion,yes,cat row,no,partly,medium,
+6.1,Process piping,Piping,Thermal fatigue,yes,cat row,no,partly,medium,
+6.1,Process piping,Piping,Injection point / soil-to-air corrosion,yes,cat row,no,partly,medium,
+6.1,Process piping,Piping,SCC / HIC / CP loss / liner breach (types),yes,EXTRA types,yes,partly,high,
+6.1,Process piping,Piping,Expansion joint / bellows failure,no,,yes,partly,high,"Bellows row (movement, squirm, inspection, cycle count)"
+6.1,Process piping,Piping,"Heat-tracing / insulation failure (freezing, solidification)",no,,no,yes,medium,Trace temperature / current row
+6.1,Process piping,Piping,Thermal expansion of blocked-in liquid,no,,yes,no,medium,Thermal relief inspection row
+6.2,Control valve,Valves (control),Stiction,yes,stiction,no,yes,medium,
+6.2,Control valve,Valves (control),Packing leak (fugitive emission),yes,packing_leak,yes,yes,medium,
+6.2,Control valve,Valves (control),Actuator air leak,yes,actuator_leak,no,yes,medium,
+6.2,Control valve,Valves (control),Positioner drift,yes,positioner_drift,no,yes,medium,
+6.2,Control valve,Valves (control),Seat leakage,yes,seat_leak,no,yes,medium,
+6.2,Control valve,Valves (control),Trim erosion,yes,trim_erosion,no,yes,medium,
+6.2,Control valve,Valves (control),Cavitation / flashing,yes,cavitation; cat: Flashing,no,yes,medium,
+6.2,Control valve,Valves (control),Spring / diaphragm failure,yes,cat row,no,yes,medium,
+6.2,Control valve,Valves (control),Body / bonnet erosion,yes,cat row,yes,partly,medium,
+6.2,Control valve,Valves (control),Fail-safe action on air loss not reached (fail to close / open),partly,via spring / diaphragm row,yes,partly,high,"Fail-safe stroke test record (air off, time to safe position)"
+6.2,Control valve,Valves (control),Plugged trim / cage (debris),no,,no,yes,medium,Flow vs travel deviation row
+6.2,Control valve,Valves (control),Slow response (booster / volume tank),partly,via actuator / positioner,no,yes,medium,Step response time row
+6.2,Control valve,Valves (control),Spurious operation (solenoid trip),no,,no,partly,low,Trip event log
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Seat passing,yes,seat_passing,yes,yes,high,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Packing leak,yes,packing_leak,yes,yes,medium,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Slow stroke,yes,slow_stroke,yes,yes,high,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Sticking,yes,sticking,yes,yes,high,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Limit switch fault,yes,limit_switch,no,yes,medium,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Actuator air leak,yes,actuator_air,no,yes,medium,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",ESD function not on demand,yes,cat row,yes,partly,high,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Body cavity overpressure,yes,EXTRA type,yes,partly,medium,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Disc flutter / slam (check valves),yes,EXTRA type,no,yes,medium,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Coil degradation / gear wear / seized,yes,EXTRA types,no,yes,medium,
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Spurious closure,no,,no,partly,medium,Unplanned trip log with cause
+6.3,On/off and isolation valve,"Valves (on/off, ESD)",Body / bonnet external leak,no,,yes,partly,medium,Body gasket leak row (LDAR)
+6.4,Safety relief valve,Valves (PSV),Set pressure high,yes,set_high,yes,partly,high,
+6.4,Safety relief valve,Valves (PSV),Set pressure low,yes,set_low,yes,partly,medium,
+6.4,Safety relief valve,Valves (PSV),Seat leak / simmer,yes,seat_leak,no,yes,medium,
+6.4,Safety relief valve,Valves (PSV),Chatter,yes,chatter,yes,yes,high,
+6.4,Safety relief valve,Valves (PSV),Back pressure high,yes,back_pressure,yes,yes,medium,
+6.4,Safety relief valve,Valves (PSV),Bellows / pilot / disc faults (types),yes,EXTRA types,yes,partly,medium,
+6.4,Safety relief valve,Valves (PSV),Isolation valve closed / not car-sealed,no,,yes,no,high,Car-seal register check (known C08)
+6.4,Safety relief valve,Valves (PSV),"Blocked inlet or outlet (fouling, polymer, ice)",partly,via set_high,yes,partly,high,Inlet line pressure drop / heat trace row for plugging services
+6.4,Safety relief valve,Valves (PSV),Fails to reseat after lift (stuck open),no,,yes,yes,medium,Acoustic / temperature monitor after a lift event
+6.4,Safety relief valve,Valves (PSV),Discharge pipe drain blocked / rain cap missing,no,,yes,no,medium,Discharge line inspection row
+6.4,Safety relief valve,Valves (PSV),Inlet pressure loss over 3 % (installation),no,,yes,no,medium,Design check item
+6.5,Steam trap,Valves (steam trap type),Blow-through,yes,blow_through,no,yes,medium,
+6.5,Steam trap,Valves (steam trap type),Leaking,yes,leaking,no,yes,medium,
+6.5,Steam trap,Valves (steam trap type),Blocked,yes,blocked,yes,yes,medium,
+6.5,Steam trap,Valves (steam trap type),Back pressure high,yes,back_pressure,no,yes,medium,
+6.5,Steam trap,Valves (steam trap type),Undersized / overloaded,yes,undersized,no,yes,low,
+6.5,Steam trap,Valves (steam trap type),Air vent failure / not cycling (types),yes,EXTRA types,no,yes,low,
+6.5,Steam trap,Valves (steam trap type),Freezing (outdoor traps),no,,no,yes,medium,Trap body temperature vs ambient row in winter
+6.5,Steam trap,Valves (steam trap type),Water hammer from flooded line,partly,via blocked; 6.1,yes,yes,medium,Link blocked-trap alert to 6.1 water hammer
+6.6,Compressed-air network,no single class (Piping + Compressors system),Leaks,yes,leaks,no,yes,medium,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Restriction,yes,restriction,no,yes,medium,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Dryer fault (dew point high),yes,dryer_fault,no,yes,medium,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Drain failure,yes,drain_failure,no,yes,medium,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Poor control,yes,poor_control,no,yes,medium,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Pressure set too high,yes,pressure_high,no,yes,low,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Oil carry-over,yes,oil_carryover,no,yes,medium,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Carbon monoxide (breathing air),yes,EXTRA type,yes,yes,high,
+6.6,Compressed-air network,no single class (Piping + Compressors system),Receiver vessel corrosion / safety valve,partly,5.1 / 6.4 not linked,yes,no,medium,Link receivers to 5.1 and 6.4 inspection
+6.6,Compressed-air network,no single class (Piping + Compressors system),"Particle / microbial contamination (food, breathing air)",partly,via oil carry-over,yes,yes,medium,Particle class (ISO 8573-1) check row
+7.1,Belt conveyor,no ISO 14224 class,Idler bearing failure,yes,idler_bearing,no,yes,medium,
+7.1,Belt conveyor,no ISO 14224 class,Mistracking,yes,mistracking,no,yes,medium,
+7.1,Belt conveyor,no ISO 14224 class,Lagging wear,yes,lagging_wear,no,yes,medium,
+7.1,Belt conveyor,no ISO 14224 class,Tension loss,yes,tension_loss,no,yes,medium,
+7.1,Belt conveyor,no ISO 14224 class,"Belt damage (cord, splice, rip)",yes,belt_damage,no,yes,high,
+7.1,Belt conveyor,no ISO 14224 class,High running resistance,yes,high_resistance,no,yes,medium,
+7.1,Belt conveyor,no ISO 14224 class,Holdback / brake fault (inclined),yes,EXTRA type,yes,partly,high,
+7.1,Belt conveyor,no ISO 14224 class,Pulley bearing damage,no,,no,yes,high,Pulley bearing row (known C06)
+7.1,Belt conveyor,no ISO 14224 class,"Safety switches not working (pull-cord, sway, speed)",no,,yes,no,high,Function test record (known C06)
+7.1,Belt conveyor,no ISO 14224 class,"Belt fire (seized idler, friction at drive)",partly,CO row only for the underground type,yes,yes,high,Fire detection (linear heat / IR / CO) row for all types
+7.1,Belt conveyor,no ISO 14224 class,Blocked transfer chute / spillage,no,,no,yes,medium,Chute level / blockage switch row
+7.1,Belt conveyor,no ISO 14224 class,Drive gearbox / motor,partly,3.3 / 2.1,no,yes,medium,Point to 3.3 / 2.1
+7.1,Belt conveyor,no ISO 14224 class,Belt cleaner / scraper wear,no,,no,partly,low,Carry-back inspection row
+7.2,Screw conveyor,no ISO 14224 class,Flight wear,yes,flight_wear,no,yes,medium,
+7.2,Screw conveyor,no ISO 14224 class,Build-up,yes,buildup,no,yes,medium,
+7.2,Screw conveyor,no ISO 14224 class,Plugging,yes,plugging,no,yes,medium,
+7.2,Screw conveyor,no ISO 14224 class,Hanger bearing wear,yes,hanger_wear,no,yes,medium,
+7.2,Screw conveyor,no ISO 14224 class,Bent shaft,yes,shaft_bent,no,yes,medium,
+7.2,Screw conveyor,no ISO 14224 class,End seal leak,yes,seal_leak,no,yes,low,
+7.2,Screw conveyor,no ISO 14224 class,Trough liner wear / metering error / thrust bearing (types),yes,EXTRA types,no,yes,medium,
+7.2,Screw conveyor,no ISO 14224 class,Drive overload / shear pin,partly,via plugging,no,yes,medium,Torque / current trend row
+7.2,Screw conveyor,no ISO 14224 class,Hot surface / dust explosion (ATEX),no,,yes,partly,medium,Bearing temperature row for ATEX dust service
+7.3,Bucket elevator,no ISO 14224 class,Belt slip,yes,belt_slip,yes,yes,high,
+7.3,Bucket elevator,no ISO 14224 class,Belt misalignment (rubbing),yes,misalign,yes,yes,high,
+7.3,Bucket elevator,no ISO 14224 class,Bucket damage / loss,yes,bucket_damage,no,yes,medium,
+7.3,Bucket elevator,no ISO 14224 class,Head / boot bearing wear (hot bearing),yes,bearing_wear,yes,yes,high,
+7.3,Bucket elevator,no ISO 14224 class,Boot choke,yes,boot_choke,no,yes,medium,
+7.3,Bucket elevator,no ISO 14224 class,Back-legging,yes,backlegging,no,yes,medium,
+7.3,Bucket elevator,no ISO 14224 class,Belt stretch,yes,belt_stretch,no,yes,medium,
+7.3,Bucket elevator,no ISO 14224 class,Chain elongation / belt overheating / dust leak (types),yes,EXTRA types,yes,yes,medium,
+7.3,Bucket elevator,no ISO 14224 class,Underspeed / alignment switch not working,no,,yes,no,medium,Function test record of the ATEX monitoring switches
+7.3,Bucket elevator,no ISO 14224 class,Head pulley lagging wear,no,,no,partly,medium,Lagging inspection row
+7.3,Bucket elevator,no ISO 14224 class,Backstop failure,partly,via backlegging,yes,partly,medium,Backstop inspection row
+7.4,Overhead crane and hoist,Cranes,Rope wear,yes,rope_wear,yes,partly,high,
+7.4,Overhead crane and hoist,Cranes,Brake wear,yes,brake_wear,yes,yes,high,
+7.4,Overhead crane and hoist,Cranes,Hook deformation,yes,hook_deform,yes,no,high,
+7.4,Overhead crane and hoist,Cranes,Hoist gear wear,yes,gear_wear,no,yes,medium,
+7.4,Overhead crane and hoist,Cranes,Skewing,yes,skewing,no,yes,medium,
+7.4,Overhead crane and hoist,Cranes,Overload use,yes,overload,yes,yes,high,
+7.4,Overhead crane and hoist,Cranes,Limit switch fault,yes,limit_fault,yes,yes,high,
+7.4,Overhead crane and hoist,Cranes,Safe working period used up,yes,cat row,yes,yes,high,
+7.4,Overhead crane and hoist,Cranes,Wheel / rail wear,no,,no,partly,medium,Wheel flange and rail wear row (known C05)
+7.4,Overhead crane and hoist,Cranes,Girder / end carriage fatigue crack,no,,yes,no,high,Weld crack inspection row (known C05)
+7.4,Overhead crane and hoist,Cranes,Overload limiter (load cell) not working,partly,via overload row,yes,no,high,Overload limiter function test record
+7.4,Overhead crane and hoist,Cranes,Rope drum / sheave groove wear,no,,yes,no,medium,Groove gauge inspection row
+7.4,Overhead crane and hoist,Cranes,Collector / festoon electrical fault,no,,no,yes,medium,Supply voltage drop / collector temperature row
+7.4,Overhead crane and hoist,Cranes,Emergency stop / radio remote failure,no,,yes,no,medium,E-stop function test record
+7.5a,Industrial robot arm,no ISO 14224 class,Reducer wear,yes,reducer_wear,no,yes,medium,
+7.5a,Industrial robot arm,no ISO 14224 class,Grease degradation,yes,grease_aged,no,yes,medium,
+7.5a,Industrial robot arm,no ISO 14224 class,Bearing / reducer damage,yes,bearing_damage,no,yes,high,
+7.5a,Industrial robot arm,no ISO 14224 class,Brake wear,yes,brake_wear,yes,yes,high,
+7.5a,Industrial robot arm,no ISO 14224 class,Cable wear,yes,cable_wear,no,yes,medium,
+7.5a,Industrial robot arm,no ISO 14224 class,Calibration drift,yes,calib_drift,no,yes,medium,
+7.5a,Industrial robot arm,no ISO 14224 class,Collisions,yes,collisions,no,yes,medium,
+7.5a,Industrial robot arm,no ISO 14224 class,Balancer / torque sensor / ball joint (types),yes,EXTRA types,yes,yes,medium,
+7.5a,Industrial robot arm,no ISO 14224 class,Absolute encoder backup battery low (position loss),no,,no,yes,medium,Encoder battery voltage / alarm row
+7.5a,Industrial robot arm,no ISO 14224 class,Servo motor / drive overheating,no,,no,yes,medium,Motor temperature and drive fault log row
+7.5a,Industrial robot arm,no ISO 14224 class,"Safety functions (safe speed / zone, protective stop, light curtain)",no,,yes,no,high,Safety function test record (ISO 10218-2)
+7.5a,Industrial robot arm,no ISO 14224 class,"Gripper / end effector fault (vacuum, pneumatic)",no,,no,yes,medium,Vacuum level / grip confirm time row
+7.5b,Inspection robot,no ISO 14224 class,Thermal camera drift,yes,thermal_drift,no,yes,medium,
+7.5b,Inspection robot,no ISO 14224 class,Gas sensor drift,yes,gas_drift,yes,yes,high,
+7.5b,Inspection robot,no ISO 14224 class,Dirty / failed camera,yes,camera_dirty,no,yes,medium,
+7.5b,Inspection robot,no ISO 14224 class,Localisation drift,yes,loc_drift,no,yes,medium,
+7.5b,Inspection robot,no ISO 14224 class,Docking fault,yes,docking_fault,no,yes,low,
+7.5b,Inspection robot,no ISO 14224 class,Battery fade,yes,battery_fade,no,yes,medium,
+7.5b,Inspection robot,no ISO 14224 class,Drive wear,yes,drive_wear,no,yes,medium,
+7.5b,Inspection robot,no ISO 14224 class,Water ingress / purge loss / rail wear (types),yes,EXTRA types,yes,yes,medium,
+7.5b,Inspection robot,no ISO 14224 class,"Obstacle detection sensor fault (lidar, bumper)",no,,yes,partly,high,Daily lidar / bumper self-test row
+7.5b,Inspection robot,no ISO 14224 class,Wireless link loss / data dropout,no,,no,yes,medium,Data completeness per round row
+7.5b,Inspection robot,no ISO 14224 class,Li-ion battery thermal event,no,,yes,yes,medium,Cell temperature spread row (as 9.5)
+7.5b,Inspection robot,no ISO 14224 class,Emergency stop function,no,,yes,no,medium,E-stop test record
+7.6,Forklift and AGV,no ISO 14224 class,Battery fade,yes,battery_fade,no,yes,medium,
+7.6,Forklift and AGV,no ISO 14224 class,Lift-chain wear,yes,chain_wear,yes,no,high,
+7.6,Forklift and AGV,no ISO 14224 class,Hydraulic drift,yes,hyd_drift,yes,yes,high,
+7.6,Forklift and AGV,no ISO 14224 class,Fork wear,yes,fork_wear,yes,no,high,
+7.6,Forklift and AGV,no ISO 14224 class,Brake wear,yes,brake_wear,yes,yes,high,
+7.6,Forklift and AGV,no ISO 14224 class,Tyre wear,yes,tyre_wear,yes,partly,medium,
+7.6,Forklift and AGV,no ISO 14224 class,Impacts,yes,impacts,yes,yes,medium,
+7.6,Forklift and AGV,no ISO 14224 class,DPF / mast roller / wire guidance / navigation (types),yes,EXTRA types,no,yes,medium,
+7.6,Forklift and AGV,no ISO 14224 class,AGV personnel-detection scanner fault,no,,yes,partly,high,Safety scanner self-test and field check row
+7.6,Forklift and AGV,no ISO 14224 class,Steering fault,no,,yes,partly,medium,Steering angle vs command row
+7.6,Forklift and AGV,no ISO 14224 class,Battery charging hydrogen (lead-acid),no,,yes,yes,medium,Charging area ventilation row (link 9.5)
+7.6,Forklift and AGV,no ISO 14224 class,LPG / fuel leak (engine trucks),no,,yes,partly,low,Pre-use check item
+8.1,CNC machine tool,no ISO 14224 class,Spindle bearing damage,yes,spindle_bearing,no,yes,high,
+8.1,CNC machine tool,no ISO 14224 class,Holder / taper runout,yes,holder_runout,no,yes,medium,
+8.1,CNC machine tool,no ISO 14224 class,Ball-screw wear,yes,screw_wear,no,yes,medium,
+8.1,CNC machine tool,no ISO 14224 class,Guide lubrication loss,yes,guide_lube,no,yes,medium,
+8.1,CNC machine tool,no ISO 14224 class,Thermal drift,yes,thermal_drift,no,yes,medium,
+8.1,CNC machine tool,no ISO 14224 class,Tool changer fault,yes,changer_fault,no,yes,medium,
+8.1,CNC machine tool,no ISO 14224 class,Tool wear / breakage,yes,tool_wear; tool_break,no,yes,medium,
+8.1,CNC machine tool,no ISO 14224 class,Coolant degradation,yes,cat row,no,yes,medium,
+8.1,CNC machine tool,no ISO 14224 class,Chuck clamping force loss,yes,EXTRA type,yes,yes,high,
+8.1,CNC machine tool,no ISO 14224 class,Guard door interlock not working,no,,yes,no,medium,Interlock function test record
+8.1,CNC machine tool,no ISO 14224 class,Axis servo / encoder fault,no,,no,yes,medium,Following-error trend row
+8.1,CNC machine tool,no ISO 14224 class,Fire in oil-cooled machines (oil mist),no,,yes,partly,medium,Oil mist extraction / fire detection row
+8.2,Press,no ISO 14224 class,Die wear,yes,die_wear,no,yes,medium,
+8.2,Press,no ISO 14224 class,Brake wear (stopping time),yes,brake_wear,yes,yes,high,
+8.2,Press,no ISO 14224 class,Gib wear,yes,gib_wear,no,yes,medium,
+8.2,Press,no ISO 14224 class,Main bearing wear,yes,bearing_wear,no,yes,medium,
+8.2,Press,no ISO 14224 class,Drive belt slip,yes,belt_slip,no,yes,medium,
+8.2,Press,no ISO 14224 class,Misfeeds,yes,misfeed,no,yes,medium,
+8.2,Press,no ISO 14224 class,Cylinder seal leak / servo / crowning / transfer (types),yes,EXTRA types,no,yes,medium,
+8.2,Press,no ISO 14224 class,Clutch wear,no,,no,yes,medium,Clutch engagement time row (known D16)
+8.2,Press,no ISO 14224 class,Dual safety valve monitoring fault,no,,yes,partly,high,Safety valve crossover / monitoring fault log row
+8.2,Press,no ISO 14224 class,Tonnage overload,partly,via die wear,yes,yes,medium,Tonnage monitor row
+8.2,Press,no ISO 14224 class,Frame crack,no,,yes,no,medium,Frame inspection row
+8.2,Press,no ISO 14224 class,Lubrication system failure,no,,no,yes,medium,Lube pressure / cycle row
+8.3,Injection moulding machine,no ISO 14224 class,Check ring wear,yes,check_ring,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Heater band failure,yes,heater_band,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Oil overheating,yes,oil_overheat,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Toggle wear,yes,toggle_wear,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Mould cooling problem,yes,mould_cooling,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Hot-runner zone fault,yes,hotrunner_zone,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Nozzle leak,yes,nozzle_leak,yes,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Ejector sticking,yes,ejector_stick,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Injection drive / tie-bar / platen / shuttle (types),yes,EXTRA types,no,yes,medium,
+8.3,Injection moulding machine,no ISO 14224 class,Hydraulic pump wear,partly,8.6 not linked,no,yes,medium,Point to 8.6
+8.3,Injection moulding machine,no ISO 14224 class,Safety gate interlock not working,no,,yes,no,medium,Interlock test record
+8.3,Injection moulding machine,no ISO 14224 class,Tie-bar crack / strain imbalance,partly,via tie-bar lock type,yes,partly,medium,Tie-bar strain balance row
+8.4,Extruder,no ISO 14224 class,Screen clogging,yes,screen_clog,no,yes,medium,
+8.4,Extruder,no ISO 14224 class,Surging,yes,surging,no,yes,medium,
+8.4,Extruder,no ISO 14224 class,Screw and barrel wear,yes,screw_wear,no,yes,medium,
+8.4,Extruder,no ISO 14224 class,Heater band failure,yes,heater_band,no,yes,medium,
+8.4,Extruder,no ISO 14224 class,Thrust bearing wear,yes,thrust_bearing,no,yes,medium,
+8.4,Extruder,no ISO 14224 class,Melt overheating,yes,melt_overheat,yes,yes,medium,
+8.4,Extruder,no ISO 14224 class,Feed throat cooling failure,yes,feed_cooling,no,yes,medium,
+8.4,Extruder,no ISO 14224 class,Vacuum vent / bubble / calibration / scorch (types),yes,EXTRA types,no,yes,medium,
+8.4,Extruder,no ISO 14224 class,Melt overpressure / rupture disc burst,no,,yes,yes,high,Melt pressure high trip test + rupture disc row
+8.4,Extruder,no ISO 14224 class,Gearbox failure (high torque),partly,3.3 not linked,no,yes,medium,Point to 3.3; gearbox oil analysis
+8.4,Extruder,no ISO 14224 class,Screw breakage (torque overload),no,,no,yes,medium,Torque limit trend row
+8.5,Paper and printing rolls,no ISO 14224 class,Roll bearing damage,yes,bearing_damage,no,yes,high,
+8.5,Paper and printing rolls,no ISO 14224 class,Unbalance / bow,yes,unbalance_bow,no,yes,medium,
+8.5,Paper and printing rolls,no ISO 14224 class,Cover wear (barring),yes,cover_wear,no,yes,medium,
+8.5,Paper and printing rolls,no ISO 14224 class,Nip imbalance,yes,nip_imbalance,no,yes,medium,
+8.5,Paper and printing rolls,no ISO 14224 class,Siphon fault,yes,siphon_fault,no,yes,medium,
+8.5,Paper and printing rolls,no ISO 14224 class,Doctor blade wear,yes,doctor_blade,no,yes,medium,
+8.5,Paper and printing rolls,no ISO 14224 class,Felt filling,yes,felt_filling,no,yes,medium,
+8.5,Paper and printing rolls,no ISO 14224 class,Yankee shell thinning / suction seal / register / flute (types),yes,EXTRA types,yes,partly,high,
+8.5,Paper and printing rolls,no ISO 14224 class,Roll shell / journal crack,no,,yes,no,medium,NDT interval row for roll shells and journals
+8.5,Paper and printing rolls,no ISO 14224 class,Dryer can (pressure vessel) inspection,partly,Yankee type only,yes,no,high,Link steam-heated dryer cans to 5.1
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Pump wear,yes,pump_wear,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Filter clogging,yes,filter_clog,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Cooler fouling,yes,cooler_fouling,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Particle contamination,yes,contamination,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Water ingress,yes,water_ingress,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Accumulator precharge loss,yes,precharge_loss,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Suction restriction,yes,suction_restriction,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Relief valve fault,yes,relief_fault,yes,yes,high,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Hose ageing,yes,cat row (inspection),yes,no,high,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Oil oxidation / servo / charge / decompression (types),yes,EXTRA types,no,yes,medium,
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),External leakage / low tank level,no,,yes,yes,high,Tank level and top-up rate row (fire and environment)
+8.6,Hydraulic power unit,no ISO 14224 class (nearest: Pumps),Accumulator shell inspection (pressure vessel),no,,yes,no,medium,Link to 5.1
+9.1,Power transformer,Power transformers,Partial discharge,yes,partial_discharge,yes,yes,high,
+9.1,Power transformer,Power transformers,Arcing,yes,arcing,yes,yes,high,
+9.1,Power transformer,Power transformers,Thermal fault in oil,yes,thermal_oil,no,yes,high,
+9.1,Power transformer,Power transformers,Paper overheating,yes,paper_overheat,no,yes,high,
+9.1,Power transformer,Power transformers,Moisture,yes,moisture,no,yes,medium,
+9.1,Power transformer,Power transformers,Cooling fault,yes,cooling_fault,no,yes,medium,
+9.1,Power transformer,Power transformers,Bushing fault,yes,bushing_fault,yes,yes,high,
+9.1,Power transformer,Power transformers,Tap changer wear,yes,tapchanger_wear,no,yes,high,
+9.1,Power transformer,Power transformers,Paper ageing (furan / DP),partly,cat: Insulation ageing (inspection),no,yes,medium,Furan test row (known C02)
+9.1,Power transformer,Power transformers,Winding movement after through-fault (FRA),no,,no,no,medium,FRA after short circuits (known C02)
+9.1,Power transformer,Power transformers,Buchholz gas / trip event,no,,yes,yes,high,Buchholz row (known C02)
+9.1,Power transformer,Power transformers,External oil leak,no,,yes,yes,medium,"Oil level / leak row (fire, environment)"
+9.1,Power transformer,Power transformers,Core earth fault / circulating current,no,,no,yes,medium,Core earth current row (DGA hot metal gases link)
+9.1,Power transformer,Power transformers,Surge arrester failure,no,,yes,partly,medium,Arrester leakage current row
+9.2,Switchgear and circuit breaker,Switchgear,Contact wear,yes,contact_wear,no,yes,medium,
+9.2,Switchgear and circuit breaker,Switchgear,High contact resistance,yes,res_high,no,yes,medium,
+9.2,Switchgear and circuit breaker,Switchgear,Joint hot spot,yes,joint_hotspot,yes,yes,high,
+9.2,Switchgear and circuit breaker,Switchgear,Slow mechanism,yes,mech_slow,yes,yes,high,
+9.2,Switchgear and circuit breaker,Switchgear,Trip coil fault,yes,coil_fault,yes,yes,high,
+9.2,Switchgear and circuit breaker,Switchgear,Spring charging motor fault,yes,spring_motor,no,yes,medium,
+9.2,Switchgear and circuit breaker,Switchgear,Partial discharge,yes,partial_discharge,yes,yes,high,
+9.2,Switchgear and circuit breaker,Switchgear,Moisture / tracking,yes,moisture_tracking,yes,yes,medium,
+9.2,Switchgear and circuit breaker,Switchgear,SF6 / vacuum / oil / hydraulic (types),yes,EXTRA types,yes,yes,medium,
+9.2,Switchgear and circuit breaker,Switchgear,Internal arc (arc flash) protection not working,no,,yes,no,high,Arc detection relay test record
+9.2,Switchgear and circuit breaker,Switchgear,Protection relay fail to trip (trip circuit),partly,via coil_fault,yes,partly,high,Trip circuit supervision alarm row
+9.2,Switchgear and circuit breaker,Switchgear,Earthing switch / interlock failure,no,,yes,no,medium,Interlock function test record
+9.2,Switchgear and circuit breaker,Switchgear,Fail to close,no,,no,partly,medium,Close time / close coil row
+9.3,Variable-frequency drive,Frequency converters,Capacitor ageing,yes,capacitor_ageing,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,IGBT ageing,yes,igbt_ageing,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Fan fault,yes,fan_fault,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Heatsink fouling,yes,heatsink_fouling,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Input phase loss,yes,input_phase_loss,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Earth leakage,yes,earth_leakage,yes,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Output imbalance,yes,output_imbalance,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Pre-charge fault,yes,precharge_fault,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Coolant / encoder / brake chopper (types),yes,EXTRA types,no,yes,medium,
+9.3,Variable-frequency drive,Frequency converters,Control board / firmware fault (spurious trip),no,,no,partly,medium,Trip code log row
+9.3,Variable-frequency drive,Frequency converters,Safe torque off (STO) function,no,,yes,no,medium,STO test record
+9.3,Variable-frequency drive,Frequency converters,Harmonic distortion to the grid,no,,no,yes,low,THD row
+9.4,Cables and busbars,Power cables and terminations,Joint / termination hot spot,yes,joint_hotspot,yes,yes,high,
+9.4,Cables and busbars,Power cables and terminations,Partial discharge,yes,partial_discharge,yes,yes,high,
+9.4,Cables and busbars,Power cables and terminations,Water treeing,yes,water_treeing,no,partly,medium,
+9.4,Cables and busbars,Power cables and terminations,Sheath damage,yes,sheath_damage,no,yes,medium,
+9.4,Cables and busbars,Power cables and terminations,Sheath bonding fault,yes,sheath_bonding,no,yes,medium,
+9.4,Cables and busbars,Power cables and terminations,Thermal overload / soil dry-out,yes,thermal_overload,no,yes,medium,
+9.4,Cables and busbars,Power cables and terminations,Insulation ageing,yes,cat row (inspection),no,partly,medium,
+9.4,Cables and busbars,Power cables and terminations,LV IR / oil pressure / busbar joints / shield current (types),yes,EXTRA types,no,yes,medium,
+9.4,Cables and busbars,Power cables and terminations,Fire stop / cable fire damage,no,,yes,no,medium,Fire-stop inspection row
+9.4,Cables and busbars,Power cables and terminations,"Mechanical damage (dig-in, crushing)",no,,no,partly,medium,Route patrol / sheath test row
+9.5,UPS and battery bank,UPS,Battery ageing,yes,battery_ageing,no,yes,high,
+9.5,UPS and battery bank,UPS,Weak cell,yes,weak_cell,no,yes,high,
+9.5,UPS and battery bank,UPS,Loose connector,yes,loose_connector,yes,yes,high,
+9.5,UPS and battery bank,UPS,Thermal runaway,yes,thermal_runaway,yes,yes,high,
+9.5,UPS and battery bank,UPS,Room overtemperature,yes,room_overtemp,no,yes,medium,
+9.5,UPS and battery bank,UPS,Capacitor ageing,yes,capacitor_ageing,no,yes,medium,
+9.5,UPS and battery bank,UPS,Fan fault,yes,fan_fault,no,yes,medium,
+9.5,UPS and battery bank,UPS,Slow bypass transfer,yes,bypass_slow,yes,yes,high,
+9.5,UPS and battery bank,UPS,Li temp spread / electrolyte / DC earth / flywheel (types),yes,EXTRA types,yes,yes,medium,
+9.5,UPS and battery bank,UPS,Hydrogen / ventilation loss,no,,yes,yes,medium,H2 detector or airflow row (known C09)
+9.5,UPS and battery bank,UPS,Inverter does not take load on mains loss,partly,via capacitor / fan / bypass,yes,partly,high,Periodic load-transfer test record
+9.5,UPS and battery bank,UPS,Charger float voltage wrong (over / under charge),no,,no,yes,medium,Float voltage and charge current row
+9.5,UPS and battery bank,UPS,Battery breaker open (string isolated),no,,yes,yes,medium,Breaker position / string current row
+10.1,Sensors and transmitters,Input devices,Calibration drift,yes,calibration_drift,yes,yes,high,
+10.1,Sensors and transmitters,Input devices,Stuck signal,yes,stuck_signal,yes,yes,high,
+10.1,Sensors and transmitters,Input devices,Noisy signal,yes,noisy_signal,no,yes,medium,
+10.1,Sensors and transmitters,Input devices,Wiring fault,yes,wiring_fault,no,yes,medium,
+10.1,Sensors and transmitters,Input devices,Impulse line plugging,yes,impulse_plugging,yes,yes,medium,
+10.1,Sensors and transmitters,Input devices,Electronics fault,yes,electronics_fault,no,yes,medium,
+10.1,Sensors and transmitters,Input devices,Housing overtemperature,yes,housing_overtemp,no,yes,low,
+10.1,Sensors and transmitters,Input devices,Intermittent contact,yes,intermittent_contact,no,yes,medium,
+10.1,Sensors and transmitters,Input devices,Insulation / coating / build-up / bias (types),yes,EXTRA types,no,yes,medium,
+10.1,Sensors and transmitters,Input devices,Fail to respond on demand (dangerous undetected),partly,10.3 proof test,yes,no,high,Flag each 10.1 transmitter that feeds a 10.3 safety function
+10.1,Sensors and transmitters,Input devices,Impulse line freezing (heat tracing failure),no,,yes,yes,medium,Heat-trace row (link 6.1)
+10.1,Sensors and transmitters,Input devices,Vibration sensor loose mounting / cable fault on machines,partly,bias_shift type only,no,yes,medium,Mounting resonance / cable check row (known C11)
+10.2,PLC and DCS hardware,Control logic units,Power supply ageing,yes,psu_ageing,no,yes,medium,
+10.2,PLC and DCS hardware,Control logic units,Cabinet overtemperature,yes,cabinet_overtemp,no,yes,medium,
+10.2,PLC and DCS hardware,Control logic units,I/O channel failure,yes,io_channel,no,yes,medium,
+10.2,PLC and DCS hardware,Control logic units,Communication errors,yes,comm_errors,no,yes,medium,
+10.2,PLC and DCS hardware,Control logic units,Cycle time overload,yes,cycle_overload,no,yes,medium,
+10.2,PLC and DCS hardware,Control logic units,Backup battery low,yes,backup_battery,no,yes,low,
+10.2,PLC and DCS hardware,Control logic units,Clock drift,yes,clock_drift,no,yes,low,
+10.2,PLC and DCS hardware,Control logic units,Humidity / corrosion,yes,humidity_corrosion,no,yes,medium,
+10.2,PLC and DCS hardware,Control logic units,Redundancy / latency / relay / storage (types),yes,EXTRA types,no,yes,medium,
+10.2,PLC and DCS hardware,Control logic units,CPU / controller hard failure,partly,via diagnostics only,no,partly,medium,Controller diagnostic and failover log row
+10.2,PLC and DCS hardware,Control logic units,Unauthorised program change / cyber intrusion,no,,yes,partly,medium,"Program checksum / change log row (IEC 62443, known D17)"
+10.2,PLC and DCS hardware,Control logic units,HMI / operator station failure,no,,no,yes,medium,Operator station health row
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Proof test overdue,yes,proof_test_overdue,yes,no,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Final element sticking,yes,final_element_sticking,yes,yes,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Sensor deviation,yes,sensor_deviation,yes,yes,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Solenoid fault,yes,solenoid_fault,yes,yes,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Logic solver fault,yes,logic_solver_fault,yes,yes,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Spurious trips,yes,spurious_trips,no,yes,medium,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Bypass overuse,yes,bypass_overuse,yes,yes,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Demand rate high,yes,demand_rate_high,yes,yes,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Flame scanner / HIPPS / safety relay / gas detector (types),yes,EXTRA types,yes,yes,high,
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Common-cause failure (same fault in all channels),no,,yes,partly,high,Common-cause check: same-time drift in redundant sensors / same test failures
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),"Fire detector faults (flame, heat, smoke)",no,only gas detector,yes,partly,medium,Fire detector type row
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Deluge / fire-water activation failure,no,,yes,no,high,Fire-fighting system test record (no class in project)
+10.3,Safety instrumented system,Control logic units + Input devices + Valves (safety system),Unauthorised set-point / logic change,no,,yes,no,medium,Management of change record check
