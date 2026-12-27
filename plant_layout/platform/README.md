@@ -5,8 +5,8 @@ Written 27 Dec 2026. One HTML file (`index.html`, about 390 KB). It runs offline
 ## The story in short
 
 - **Task:** use the plant layout as the base of condition monitoring (CM) planning. Draw where machines sit and how they connect, then plan sensors, cables, inspection walks and criticality from that drawing.
-- **Problem:** SimuLacrum Community Edition (see `../layout-tool-assessment.md`) has good ideas: function blocks and operator screens with live values. But it is an unknown binary with no licence, and it is not a layout tool.
-- **Solution:** our own page. It uses the 4-table layout data from the assessment and links every machine to one of the 64 machine-guide chapters. SimuLacrum's ideas were copied as ideas only: an operator display (mimic) and small function-block rules. All code was written from scratch. Its installer was never downloaded or run.
+- **Problem:** SimuLacrum Community Edition, a DCS simulator, has good ideas (function blocks and operator screens with live values) but is a control-system tool, not a layout tool (see `../layout-planning.md` for the data model).
+- **Solution:** our own page. It uses the 4-table layout data from `../layout-planning.md` and links every machine to one of the 64 machine-guide chapters. SimuLacrum's ideas were copied as ideas only: an operator display (mimic) and small function-block rules. All code was written from scratch. Its installer was never downloaded or run.
 
 ## How to use
 
