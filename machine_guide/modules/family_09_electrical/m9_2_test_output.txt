@@ -1,0 +1,21 @@
+true condition       sev  health  worst  detected
+healthy                1    0.92  trip   none
+contact_wear         0.3    0.49  wear   contact wear (erosion +17 % of contact life above plan): plan contact or interrupter exchange
+contact_wear         1.0     0.0  wear   contact wear (erosion +59 % of contact life above plan): plan contact or interrupter exchange
+res_high             0.3    0.46  res    high contact resistance (main contacts +18 micro-ohm): clean and check contact pressure, measure again
+res_high             1.0     0.0  res    high contact resistance (main contacts +60 micro-ohm): clean and check contact pressure, measure again
+joint_hotspot        0.3    0.32  temp   joint hot spot (+11 K above the other phases, breaker resistance normal): retighten or remake the joint / termination
+joint_hotspot        1.0     0.0  temp   joint hot spot (+39 K above the other phases, breaker resistance normal): retighten or remake the joint / termination
+mech_slow            0.3    0.56  trip   slow operating mechanism (opening time +4.4 ms): lubricate and check the linkage, retest timing (near the alert: repeat the timing test at once to confirm)
+mech_slow            1.0     0.0  trip   slow operating mechanism (opening time +12.8 ms): lubricate and check the linkage, retest timing
+coil_fault           0.3    0.74  coil   none
+coil_fault           1.0     0.0  coil   trip coil fault (coil current curve +31 % off): check coil, armature and auxiliary supply
+spring_motor         0.3    0.56  charge spring charging motor fault (charging time +2.2 s): check motor, brushes, gear and limit switch
+spring_motor         1.0     0.0  charge spring charging motor fault (charging time +6.4 s): check motor, brushes, gear and limit switch
+partial_discharge    0.3    0.63  pd     partial discharge (level +7 dB): locate with TEV/UHF, plan an outage - insulation can fail with an arc flash (near the alert: repeat the PD measurement at once to confirm)
+partial_discharge    1.0     0.0  pd     partial discharge (level +25 dB): locate with TEV/UHF, plan an outage - insulation can fail with an arc flash
+moisture_tracking    0.3    0.79  ir     none
+moisture_tracking    1.0    0.16  ir     moisture / tracking (insulation resistance 84 % lower): check panel heater, humidity and seals, clean insulators
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

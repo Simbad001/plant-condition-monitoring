@@ -1,0 +1,21 @@
+true condition   sev  health  worst   detected
+healthy            1    0.85  thermal none
+spindle_bearing  0.3    0.75  spvib   none
+spindle_bearing  1.0    0.12  spvib   spindle bearing damage (spindle vibration +12 dB at the reference speed): see 3.9, plan spindle repair
+holder_runout    0.3    0.67  runout  holder / taper runout (reference tool +3 um): clean the spindle taper and holder, check holder balance and clamping force
+holder_runout    1.0     0.0  runout  holder / taper runout (reference tool +12 um): clean the spindle taper and holder, check holder balance and clamping force
+screw_wear       0.3    0.69  backl   ball-screw wear (reversal error +5 um): check screw preload and nut, compensate only as a stopgap
+screw_wear       1.0     0.0  backl   ball-screw wear (reversal error +19 um): check screw preload and nut, compensate only as a stopgap
+guide_lube       0.3    0.67  follow  guide lubrication loss (following error / drive current +9 %, reversal normal): check central lubrication and guide wipers
+guide_lube       1.0    0.15  follow  guide lubrication loss (following error / drive current +23 %, reversal normal): check central lubrication and guide wipers
+thermal_drift    0.3    0.83  thermal none
+thermal_drift    1.0    0.08  thermal thermal drift (+21 um after warm-up): check spindle chiller and coolant temperature
+changer_fault    0.3    0.55  tc      tool changer fault (change +0.30 s slower): check gripper, magazine and air pressure
+changer_fault    1.0     0.0  tc      tool changer fault (change +0.86 s slower): check gripper, magazine and air pressure
+tool_wear        0.3    0.74  power   none
+tool_wear        1.0    0.14  power   tool wear (cutting power +20 % above earlier runs of the program): change the tool, check tool-life setting
+tool_break       0.3     0.7  spike   tool breakage (2 power spikes / drops per shift): stop, check the tool and the part, review feeds
+tool_break       1.0     0.0  spike   tool breakage (5 power spikes / drops per shift): stop, check the tool and the part, review feeds
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

@@ -1,0 +1,10 @@
+   WRONG machining_centre tool_wear sev 0.42 -> thermal drift (-7 um after warm-up): check spindle chiller and coolant temperature
+machining_centre main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 17 green 30 unclear 0 wrong 1
+lathe          main 19/19 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+grinder        main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+five_axis      main 19/19 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+seven_axis     main 19/19 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+mill_turn      main 19/19 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+edm            main 11/11 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+
+All 7 types: main 119/119; fresh named 325/336, green 11, unclear 0; mild named 140/336; wrong (all) 1

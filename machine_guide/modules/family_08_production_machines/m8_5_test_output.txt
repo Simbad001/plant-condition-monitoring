@@ -1,0 +1,19 @@
+true condition   sev  health  worst  detected
+healthy            1     0.9  nip    none
+bearing_damage   0.3    0.75  brg    none
+bearing_damage   1.0    0.12  brg    roll bearing damage (envelope +12 dB): confirm the defect frequency (3.1), plan the roll change
+unbalance_bow    0.3    0.73  x1     none
+unbalance_bow    1.0     0.1  x1     unbalance or bow (1x vibration +3.0 mm/s): check roll balance and straightness, look for a loose cover
+cover_wear       0.3    0.77  bar    none
+cover_wear       1.0    0.14  bar    cover wear, barring (barring frequency +12 dB): regrind or recover the roll before marks show in the sheet
+nip_imbalance    0.3    0.67  nip    nip imbalance (front/back load +4 % points apart): check loading cylinders, crown and roll alignment
+nip_imbalance    1.0    0.15  nip    nip imbalance (front/back load +11 % points apart): check loading cylinders, crown and roll alignment
+siphon_fault     0.3     0.8  shellT none
+siphon_fault     1.0    0.01  shellT siphon fault, condensate flooding (shell +13 K colder): check siphon, differential pressure and steam trap (6.5)
+doctor_blade     0.3    0.63  doctor doctor blade wear (2 chatter or streak events per shift): change the blade, check loading and oscillation
+doctor_blade     1.0     0.0  doctor doctor blade wear (6 chatter or streak events per shift): change the blade, check loading and oscillation
+felt_filling     0.3     0.7  felt   none
+felt_filling     1.0     0.0  felt   felt filling (felt permeability +20 % lower): increase felt cleaning, plan felt change
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

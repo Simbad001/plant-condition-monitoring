@@ -1,0 +1,19 @@
+true condition   sev  health  worst  detected
+healthy            1    0.87  amps   none
+belt_slip        0.3    0.67  slip   belt slip (+1.3 % head-to-tail speed difference): check take-up tension and pulley lagging
+belt_slip        1.0     0.0  slip   belt slip (+4.8 % head-to-tail speed difference): check take-up tension and pulley lagging
+misalign         0.3    0.69  rub    belt misalignment, rubbing (+8 K at the alignment sensor): re-track at head and tail pulley - rubbing is an ignition source
+misalign         1.0     0.0  rub    belt misalignment, rubbing (+29 K at the alignment sensor): re-track at head and tail pulley - rubbing is an ignition source
+bucket_damage    0.3    0.68  miss   bucket damage or loss (3 missing buckets per 1000): inspect buckets and bolts - a loose bucket can jam the boot
+bucket_damage    1.0     0.0  miss   bucket damage or loss (10 missing buckets per 1000): inspect buckets and bolts - a loose bucket can jam the boot
+bearing_wear     0.3    0.69  brg    bearing wear (head/boot bearing +8 K): regrease, check vibration (3.1) - hot bearings ignite dust
+bearing_wear     1.0     0.0  brg    bearing wear (head/boot bearing +29 K): regrease, check vibration (3.1) - hot bearings ignite dust
+boot_choke       0.3    0.67  boot   boot choke (2 boot high-level trips per hour, current +2 %): cut feed, clear the boot - chokes cause belt slip and fires
+boot_choke       1.0     0.0  boot   boot choke (6 boot high-level trips per hour, current +16 %): cut feed, clear the boot - chokes cause belt slip and fires
+backlegging      0.3    0.85  thru   none
+backlegging      1.0    0.22  thru   back-legging (throughput -13 %, current +8 %): material falls back down - check belt speed, discharge throat and head pulley lagging
+belt_stretch     0.3    0.78  takeup none
+belt_stretch     1.0    0.08  takeup belt stretch (take-up +46 mm): plan belt shortening / re-splice before the take-up runs out
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

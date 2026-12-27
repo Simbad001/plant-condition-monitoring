@@ -1,0 +1,23 @@
+true condition       sev  health  worst   detected
+healthy                1    0.91  battT   none
+battery_ageing       0.3    0.49  capf    battery ageing (capacity 9 % down, internal resistance +5 %): plan string replacement - autonomy is shrinking
+battery_ageing       1.0     0.0  capf    battery ageing (capacity 30 % down, internal resistance +15 %): plan string replacement - autonomy is shrinking
+weak_cell            0.3    0.59  vspread weak cell (block float voltage spread +41 mV, worst block resistance +8 %): exchange the block
+weak_cell            1.0     0.0  vspread weak cell (block float voltage spread +146 mV, worst block resistance +25 %): exchange the block
+loose_connector      0.3    0.57  conn    loose connector (intercell connector +29 micro-ohm): retighten to maker torque, check for corrosion - fire risk (near the alert: repeat the measurement at once to confirm)
+loose_connector      1.0     0.0  conn    loose connector (intercell connector +99 micro-ohm): retighten to maker torque, check for corrosion - fire risk
+thermal_runaway      0.3    0.49  fcur    thermal runaway starting (float current +51 %, battery +1.8 K): reduce float voltage or disconnect the string, ventilate - do not leave unattended
+thermal_runaway      1.0     0.0  fcur    thermal runaway starting (float current +191 %, battery +3.9 K): reduce float voltage or disconnect the string, ventilate - do not leave unattended
+room_overtemp        0.3    0.61  battT   room overtemperature (battery +3.9 K above set point, float current normal): fix the room cooling - every 10 K halves VRLA life
+room_overtemp        1.0     0.0  battT   room overtemperature (battery +10.9 K above set point, float current normal): fix the room cooling - every 10 K halves VRLA life
+capacitor_ageing     0.3    0.64  dccap   capacitor ageing (UPS DC capacitance 6 % down, battery ripple +5 %): plan capacitor exchange - ripple also ages the battery
+capacitor_ageing     1.0     0.0  dccap   capacitor ageing (UPS DC capacitance 20 % down, battery ripple +23 %): plan capacitor exchange - ripple also ages the battery
+fan_fault            0.3    0.67  fan     fan fault (UPS fan speed 11 % down): exchange the fan before the UPS derates
+fan_fault            1.0     0.0  fan     fan fault (UPS fan speed 39 % down): exchange the fan before the UPS derates
+bypass_slow          0.3    0.65  xfer    slow bypass transfer (transfer time +2.3 ms): test the static switch and its control - the load can drop out (near the alert: repeat the transfer test at once to confirm)
+bypass_slow          1.0     0.0  xfer    slow bypass transfer (transfer time +7.9 ms): test the static switch and its control - the load can drop out
+open_string          0.3    0.39  openc   open string (battery test current 31 % short): find the break - string fuse, breaker or a broken connector - the load is NOT backed up at the next mains loss
+open_string          1.0     0.0  openc   open string (battery test current 101 % short): find the break - string fuse, breaker or a broken connector - the load is NOT backed up at the next mains loss
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

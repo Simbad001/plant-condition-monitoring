@@ -1,0 +1,7 @@
+single_screw   main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
+twin_screw     main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+blown_film     main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+pipe_profile   main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+rubber         main 15/15 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+
+All 5 types: main 81/81; fresh named 233/240, green 7, unclear 0; mild named 109/240; wrong (all) 0

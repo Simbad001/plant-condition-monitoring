@@ -1,0 +1,21 @@
+true condition   sev  health  worst  detected
+healthy            1     0.9  tie    none
+check_ring       0.3    0.67  shot   check ring wear (shot weight +1.1 % lower, cushion drifting): replace check ring, check screw tip and barrel
+check_ring       1.0     0.0  shot   check ring wear (shot weight +3.9 % lower, cushion drifting): replace check ring, check screw tip and barrel
+heater_band      0.3    0.73  heat   none
+heater_band      1.0     0.1  heat   heater band failure (barrel zone +15 K off setpoint): check heater band current and thermocouple
+oil_overheat     0.3     0.7  oilT   oil overheating (hydraulic oil +4 K): check the oil cooler water and pump internal leakage
+oil_overheat     1.0     0.0  oilT   oil overheating (hydraulic oil +15 K): check the oil cooler water and pump internal leakage
+toggle_wear      0.3    0.63  tie    toggle wear (tie-bar strain +5 % points apart): check toggle pins and bushes, platen parallelism
+toggle_wear      1.0     0.0  tie    toggle wear (tie-bar strain +13 % points apart): check toggle pins and bushes, platen parallelism
+mould_cooling    0.3    0.84  mouldT none
+mould_cooling    1.0    0.17  mouldT mould cooling problem (mould +6.9 K above setpoint): check temperature unit, flow and scale in the channels
+hotrunner_zone   0.3    0.54  hrun   hot-runner zone fault (zone +8 K off setpoint): check the zone heater and thermocouple
+hotrunner_zone   1.0     0.0  hrun   hot-runner zone fault (zone +22 K off setpoint): check the zone heater and thermocouple
+nozzle_leak      0.3    0.73  drool  none
+nozzle_leak      1.0    0.03  drool  nozzle leak (5 drool / leak events per shift): check nozzle seat, nozzle contact force and nozzle temperature
+ejector_stick    0.3     0.8  eject  none
+ejector_stick    1.0    0.14  eject  ejector sticking (ejector force +23 %): check ejector pins, draft and release agent
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

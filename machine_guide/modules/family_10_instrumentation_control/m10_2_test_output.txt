@@ -1,0 +1,21 @@
+true condition       sev  health  worst  detected
+healthy                1    0.95  batt   none
+psu_ageing           0.3    0.57  psu    power supply ageing (24 V ripple +43 mV): plan power supply exchange, check its temperature and load
+psu_ageing           1.0     0.0  psu    power supply ageing (24 V ripple +148 mV): plan power supply exchange, check its temperature and load
+cabinet_overtemp     0.3    0.66  cabT   cabinet overtemperature (+5 K above the model): clean or change the fan filter, check the fan and door cooling
+cabinet_overtemp     1.0     0.0  cabT   cabinet overtemperature (+15 K above the model): clean or change the fan filter, check the fan and door cooling
+io_channel           0.3    0.58  io     I/O channel failure (+4 channel diagnostic events per day): check field wiring and the card, plan card exchange
+io_channel           1.0     0.0  io     I/O channel failure (+15 channel diagnostic events per day): check field wiring and the card, plan card exchange
+comm_errors          0.3    0.48  comm   communication errors (+9 errors per hour): check cables, connectors, shield earthing and switch ports
+comm_errors          1.0     0.0  comm   communication errors (+30 errors per hour): check cables, connectors, shield earthing and switch ports
+cycle_overload       0.3    0.62  scan   cycle time overload (scan time +10 %): review program changes and task load - watchdog trips follow
+cycle_overload       1.0     0.0  scan   cycle time overload (scan time +38 %): review program changes and task load - watchdog trips follow
+backup_battery       0.3     0.5  batt   backup battery low (buffer voltage 13 % down): exchange the battery with power on, back up the program first
+backup_battery       1.0     0.0  batt   backup battery low (buffer voltage 41 % down): exchange the battery with power on, back up the program first
+clock_drift          0.3    0.49  clock  clock drift (+0.8 s per day): restore time sync (NTP / PTP) - event sequences get the wrong order
+clock_drift          1.0     0.0  clock  clock drift (+2.9 s per day): restore time sync (NTP / PTP) - event sequences get the wrong order
+humidity_corrosion   0.3    0.75  hum    none
+humidity_corrosion   1.0    0.01  hum    humidity / corrosion (cabinet humidity +33 % points): check door seals, cabinet heater and cable entries, look for corroded contacts
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

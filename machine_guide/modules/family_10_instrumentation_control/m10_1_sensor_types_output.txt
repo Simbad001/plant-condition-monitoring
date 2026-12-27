@@ -1,0 +1,7 @@
+pressure_dp    main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 29 green 19 unclear 0 wrong 0
+temperature    main 17/17 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+flow_mag       main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 29 green 19 unclear 0 wrong 0
+radar_level    main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
+vibration_sensor main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+
+All 5 types: main 83/83; fresh named 225/240, green 15, unclear 0; mild named 138/240; wrong (all) 0

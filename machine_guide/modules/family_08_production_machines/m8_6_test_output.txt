@@ -1,0 +1,21 @@
+true condition       sev  health  worst  detected
+healthy                1     0.9  acc    none
+pump_wear            0.3    0.67  drain  pump wear (case drain +1.1 % points of rated flow): plan pump exchange, check oil cleanliness
+pump_wear            1.0     0.0  drain  pump wear (case drain +3.9 % points of rated flow): plan pump exchange, check oil cleanliness
+filter_clog          0.3    0.64  dpf    filter clogging (filter differential pressure +0.6 bar): change the filter element before it bypasses
+filter_clog          1.0     0.0  dpf    filter clogging (filter differential pressure +2.0 bar): change the filter element before it bypasses
+cooler_fouling       0.3     0.7  oilT   cooler fouling (oil +4 K, case drain normal): clean the cooler, check cooling water flow and temperature
+cooler_fouling       1.0     0.0  oilT   cooler fouling (oil +15 K, case drain normal): clean the cooler, check cooling water flow and temperature
+contamination        0.3    0.74  iso    none
+contamination        1.0    0.32  iso    particle contamination (ISO 4406 code +3.4 steps): find the source, filter the oil, check filter bypass
+water_ingress        0.3    0.76  water  none
+water_ingress        1.0     0.0  water  water ingress (saturation +45 % points): check cooler for leaks and reservoir breather, dry or change oil
+precharge_loss       0.3    0.56  acc    accumulator precharge loss (pump on-load time +12 % per cycle): check and refill the gas precharge (nitrogen only)
+precharge_loss       1.0     0.0  acc    accumulator precharge loss (pump on-load time +33 % per cycle): check and refill the gas precharge (nitrogen only)
+suction_restriction  0.3     0.7  vac    none
+suction_restriction  1.0     0.0  vac    suction restriction (inlet vacuum +0.29 bar): clean the suction strainer, check oil level and viscosity - the pump cavitates
+relief_fault         0.3     0.8  relief none
+relief_fault         1.0    0.14  relief relief valve fault (system 23 bar below setpoint at the relief test): check the relief valve seat and setting - retest after repair
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

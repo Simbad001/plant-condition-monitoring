@@ -1,0 +1,6 @@
+indoor         main 15/15 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 12 green 36 unclear 0 wrong 0
+outdoor        main 17/17 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
+rail           main 15/15 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 11 green 37 unclear 0 wrong 0
+atex           main 17/17 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
+
+All 4 types: main 64/64; fresh named 174/192, green 18, unclear 0; mild named 52/192; wrong (all) 0

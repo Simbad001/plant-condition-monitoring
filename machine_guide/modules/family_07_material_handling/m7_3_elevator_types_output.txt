@@ -1,0 +1,10 @@
+centrifugal    main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 19 green 26 unclear 3 wrong 0
+   WRONG continuous boot_choke sev 0.14 -> back-legging (throughput -6 %, current +2 %): material falls back down - check belt speed, discharge throat and head pulley lagging
+continuous     main 17/17 | fresh: named 46 green  0 unclear 2 wrong 0 | mild: named 17 green 30 unclear 0 wrong 1
+chain          main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 21 green 26 unclear 1 wrong 0
+   WRONG high_temp boot_choke sev 0.14 -> back-legging (throughput -6 %, current +2 %): material falls back down - check belt speed, discharge throat and head pulley lagging
+high_temp      main 17/17 | fresh: named 46 green  0 unclear 2 wrong 0 | mild: named 20 green 27 unclear 0 wrong 1
+   WRONG atex_grain boot_choke sev 0.14 -> back-legging (throughput -6 %, current +2 %): material falls back down - check belt speed, discharge throat and head pulley lagging
+atex_grain     main 17/17 | fresh: named 46 green  0 unclear 2 wrong 0 | mild: named 20 green 27 unclear 0 wrong 1
+
+All 5 types: main 79/79; fresh named 232/240, green 2, unclear 6; mild named 97/240; wrong (all) 3

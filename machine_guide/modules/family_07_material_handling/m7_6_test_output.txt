@@ -1,0 +1,19 @@
+true condition   sev  health  worst  detected
+healthy            1    0.94  tyre   none
+battery_fade     0.3    0.75  batt   none
+battery_fade     1.0    0.12  batt   battery fade (capacity +15 % vs new): check cell voltages and water level, plan pack replacement
+chain_wear       0.3    0.64  chain  lift-chain wear (elongation +0.7 %): measure over a set length, replace chains at about 2-3 % (maker limit)
+chain_wear       1.0     0.0  chain  lift-chain wear (elongation +2.5 %): measure over a set length, replace chains at about 2-3 % (maker limit)
+hyd_drift        0.3    0.68  drift  hydraulic drift (mast lowers +16 mm per 10 min with load): check lift cylinder seals and the lowering valve
+hyd_drift        1.0     0.0  drift  hydraulic drift (mast lowers +58 mm per 10 min with load): check lift cylinder seals and the lowering valve
+fork_wear        0.3    0.66  fork   fork wear (heel 3 % thinner): withdraw the fork pair at 10 % wear (ISO 5057)
+fork_wear        1.0     0.0  fork   fork wear (heel 10 % thinner): withdraw the fork pair at 10 % wear (ISO 5057)
+brake_wear       0.3    0.85  brake  none
+brake_wear       1.0     0.2  brake  brake wear (braking distance +21 %): adjust or reline brakes - take the truck out of use if over the limit
+tyre_wear        0.3    0.58  tyre   tyre wear (4 mm worn): replace tyres in pairs - worn tyres lower stability and braking
+tyre_wear        1.0     0.0  tyre   tyre wear (13 mm worn): replace tyres in pairs - worn tyres lower stability and braking
+impacts          0.3    0.73  impact none
+impacts          1.0    0.03  impact impacts (5 hard impacts per shift): talk to the driver, check racking and forks for damage
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

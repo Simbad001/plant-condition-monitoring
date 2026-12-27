@@ -1,0 +1,10 @@
+eot_bridge     main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+   WRONG gantry gear_wear sev 0.68 -> brake wear (stopping distance +10 mm): adjust or reline the hoist brake, test with rated load (near the alert: repeat the brake test at once to confirm)
+gantry         main 17/17 | fresh: named 47 green  0 unclear 0 wrong 1 | mild: named 25 green 23 unclear 0 wrong 0
+jib            main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+   WRONG chain_hoist gear_wear sev 0.68 -> brake wear (stopping distance +10 mm): adjust or reline the hoist brake, test with rated load (near the alert: repeat the brake test at once to confirm)
+chain_hoist    main 13/13 | fresh: named 47 green  0 unclear 0 wrong 1 | mild: named 21 green 27 unclear 0 wrong 0
+   WRONG atex_hoist gear_wear sev 0.68 -> brake wear (stopping distance +10 mm): adjust or reline the hoist brake, test with rated load (near the alert: repeat the brake test at once to confirm)
+atex_hoist     main 17/17 | fresh: named 47 green  0 unclear 0 wrong 1 | mild: named 24 green 24 unclear 0 wrong 0
+
+All 5 types: main 77/77; fresh named 235/240, green 2, unclear 0; mild named 113/240; wrong (all) 3

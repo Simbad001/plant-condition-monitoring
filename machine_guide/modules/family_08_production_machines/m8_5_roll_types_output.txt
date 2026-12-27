@@ -1,0 +1,7 @@
+press_dryer    main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
+calender_suction main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
+printing       main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+corrugator     main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
+yankee         main 17/17 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
+
+All 5 types: main 75/75; fresh named 232/240, green 8, unclear 0; mild named 76/240; wrong (all) 0

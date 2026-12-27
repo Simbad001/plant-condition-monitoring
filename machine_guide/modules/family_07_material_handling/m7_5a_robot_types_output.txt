@@ -1,0 +1,7 @@
+articulated    main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+scara          main 17/17 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+delta          main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+cobot          main 17/17 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+palletiser     main 17/17 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
+
+All 5 types: main 81/81; fresh named 232/240, green 8, unclear 0; mild named 95/240; wrong (all) 0

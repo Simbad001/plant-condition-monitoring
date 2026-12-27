@@ -1,0 +1,7 @@
+open_circuit   main 17/17 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+servo          main 19/19 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+mobile         main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+press_unit     main 19/19 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+lube_unit      main 15/15 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+
+All 5 types: main 87/87; fresh named 219/240, green 21, unclear 0; mild named 94/240; wrong (all) 0

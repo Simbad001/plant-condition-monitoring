@@ -1,0 +1,7 @@
+oil_onan       main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 32 green 16 unclear 0 wrong 0
+gsu_ofaf       main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 29 green 19 unclear 0 wrong 0
+rectifier      main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 30 green 18 unclear 0 wrong 0
+sealed         main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 31 green 17 unclear 0 wrong 0
+dry_type       main  5/5  | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 30 green 18 unclear 0 wrong 0
+
+All 5 types: main 75/75; fresh named 235/240, green 5, unclear 0; mild named 152/240; wrong (all) 0

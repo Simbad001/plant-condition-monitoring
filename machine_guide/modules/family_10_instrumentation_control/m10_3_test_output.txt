@@ -1,0 +1,23 @@
+true condition           sev  health  worst  detected
+healthy                    1    0.91  spur   none
+proof_test_overdue       0.3    0.11  ptage  proof test overdue (+30 % past the planned interval): the PFD is above its design value - schedule the proof test now
+proof_test_overdue       1.0     0.0  ptage  proof test overdue (+100 % past the planned interval): the PFD is above its design value - schedule the proof test now
+final_element_sticking   0.3    0.46  pst    final element sticking (partial stroke +18 % slower): full stroke test, service the actuator and seat
+final_element_sticking   1.0     0.0  pst    final element sticking (partial stroke +60 % slower): full stroke test, service the actuator and seat
+sensor_deviation         0.3     0.5  dev    sensor deviation (redundant transmitters +0.8 % of span apart): calibrate the odd one out (10.1) - voting is degraded
+sensor_deviation         1.0     0.0  dev    sensor deviation (redundant transmitters +2.9 % of span apart): calibrate the odd one out (10.1) - voting is degraded
+solenoid_fault           0.3    0.56  sol    solenoid fault (solenoid response +15 % off, partial stroke +2 %): exchange the solenoid, then full stroke test (near the alert: repeat the check at once to confirm)
+solenoid_fault           1.0     0.0  sol    solenoid fault (solenoid response +43 % off, partial stroke +5 %): exchange the solenoid, then full stroke test
+logic_solver_fault       0.3    0.48  diag   logic solver fault (+2.6 diagnostic alarms per month): read the safety PLC diagnostics, exchange the module per maker - check the safe state
+logic_solver_fault       1.0     0.0  diag   logic solver fault (+8.2 diagnostic alarms per month): read the safety PLC diagnostics, exchange the module per maker - check the safe state
+spurious_trips           0.3    0.46  spur   spurious trips (+1.1 trips per year above normal): find the cause (sensor, solenoid, wiring) - spurious trips tempt people to bypass
+spurious_trips           1.0     0.0  spur   spurious trips (+3.2 trips per year above normal): find the cause (sensor, solenoid, wiring) - spurious trips tempt people to bypass
+bypass_overuse           0.3    0.31  byp    bypass overuse (+11 h per month above the allowed bypass time): remove the bypass or apply compensating measures and permit review
+bypass_overuse           1.0     0.0  byp    bypass overuse (+39 h per month above the allowed bypass time): remove the bypass or apply compensating measures and permit review
+demand_rate_high         0.3    0.46  dem    demand rate high (+0.9 demands per year above design): the SIL calculation is no longer valid - review the hazard study and process control
+demand_rate_high         1.0     0.0  dem    demand rate high (+3.0 demands per year above design): the SIL calculation is no longer valid - review the hazard study and process control
+seat_leakage             0.3    0.31  leak   seat leakage (tight shut-off test +46 % of the allowed leak rate): the final element may not isolate - repair or exchange the seat, repeat the tight shut-off test
+seat_leakage             1.0     0.0  leak   seat leakage (tight shut-off test +151 % of the allowed leak rate): the final element may not isolate - repair or exchange the seat, repeat the tight shut-off test
+
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

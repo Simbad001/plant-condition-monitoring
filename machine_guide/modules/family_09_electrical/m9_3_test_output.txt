@@ -1,0 +1,21 @@
+true condition       sev  health  worst  detected
+healthy                1    0.92  fan    none
+capacitor_ageing     0.3    0.66  cap    capacitor ageing (DC link capacitance 6 % down, ripple +0.5 % points): plan capacitor exchange
+capacitor_ageing     1.0     0.0  cap    capacitor ageing (DC link capacitance 20 % down, ripple +1.5 % points): plan capacitor exchange
+igbt_ageing          0.3    0.73  vce    none
+igbt_ageing          1.0     0.0  vce    IGBT ageing (on-state voltage +11.1 %): power-cycling wear - plan module exchange, check load cycles
+fan_fault            0.3    0.56  fan    fan fault (fan speed 15 % down, heatsink +3 K): exchange the fan before the drive derates or trips
+fan_fault            1.0     0.0  fan    fan fault (fan speed 43 % down, heatsink +12 K): exchange the fan before the drive derates or trips
+heatsink_fouling     0.3    0.81  sink   none
+heatsink_fouling     1.0    0.31  sink   heatsink fouling (heatsink +12 K above the load model, fan normal): clean the heatsink and cabinet filters
+input_phase_loss     0.3     0.6  imbal  input phase loss (input current imbalance +13 %, DC ripple +1.8 % points): check input fuses, supply and rectifier
+input_phase_loss     1.0     0.0  imbal  input phase loss (input current imbalance +41 %, DC ripple +6.0 % points): check input fuses, supply and rectifier
+earth_leakage        0.3    0.49  leak   earth leakage (+17 mA): test motor cable and motor insulation (9.4, 2.1)
+earth_leakage        1.0     0.0  leak   earth leakage (+59 mA): test motor cable and motor insulation (9.4, 2.1)
+output_imbalance     0.3    0.55  outimb output imbalance (output current imbalance +5 %): check output terminals, motor cable and motor winding
+output_imbalance     1.0     0.0  outimb output imbalance (output current imbalance +15 %): check output terminals, motor cable and motor winding
+precharge_fault      0.3    0.58  chg    pre-charge fault (DC link charge time +0.42 s): check the pre-charge resistor and contactor
+precharge_fault      1.0     0.0  chg    pre-charge fault (DC link charge time +1.47 s): check the pre-charge resistor and contactor
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

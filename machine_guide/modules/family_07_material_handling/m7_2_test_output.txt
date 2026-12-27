@@ -1,0 +1,17 @@
+true condition   sev  health  worst  detected
+healthy            1     0.9  dust   none
+flight_wear      0.3    0.52  thru   flight wear (throughput -8 % per turn, torque not up): measure flight diameter, hard-face or replace
+flight_wear      1.0     0.0  thru   flight wear (throughput -25 % per turn, torque not up): measure flight diameter, hard-face or replace
+buildup          0.3    0.77  torque none
+buildup          1.0    0.25  torque build-up on the flights (throughput -10 %, torque +20 %): clean flights, check moisture
+plugging         0.3    0.68  plug   plugging or choke (2 torque spikes / high-level trips per hour): clear discharge, check feed rate - chokes twist shafts
+plugging         1.0     0.0  plug   plugging or choke (6 torque spikes / high-level trips per hour): clear discharge, check feed rate - chokes twist shafts
+hanger_wear      0.3    0.69  hang   hanger bearing wear (hanger +8 K above trough): replace hanger bushing before the flight hits the trough
+hanger_wear      1.0     0.0  hang   hanger bearing wear (hanger +29 K above trough): replace hanger bushing before the flight hits the trough
+shaft_bent       0.3    0.86  vib    none
+shaft_bent       1.0    0.23  vib    bent shaft (1x vibration +10 dB): check runout and section coupling bolts
+seal_leak        0.3    0.67  dust   end seal leak (dust +7 dB at the seal): repack or replace end seal
+seal_leak        1.0    0.15  dust   end seal leak (dust +17 dB at the seal): repack or replace end seal
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

@@ -1,0 +1,7 @@
+process_sis    main 19/19 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 39 green  9 unclear 0 wrong 0
+bms            main 21/21 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 37 green 11 unclear 0 wrong 0
+hipps          main 21/21 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 38 green 10 unclear 0 wrong 0
+machinery      main 17/17 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 39 green  9 unclear 0 wrong 0
+fire_gas       main 17/17 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 37 green 11 unclear 0 wrong 0
+
+All 5 types: main 95/95; fresh named 240/240, green 0, unclear 0; mild named 190/240; wrong (all) 0

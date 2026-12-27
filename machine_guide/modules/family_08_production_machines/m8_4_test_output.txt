@@ -1,0 +1,19 @@
+true condition   sev  health  worst  detected
+healthy            1    0.92  heat   none
+screen_clog      0.3    0.65  dps    screen clogging (pressure drop across the screen +14 bar): change the screen pack, check melt cleanliness
+screen_clog      1.0     0.0  dps    screen clogging (pressure drop across the screen +49 bar): change the screen pack, check melt cleanliness
+surging          0.3    0.72  surge  none
+surging          1.0    0.02  surge  surging (melt pressure swings +4.9 % of mean): check hopper flow, feed zone temperatures and screw speed
+screw_wear       0.3    0.63  outrpm screw and barrel wear (output per turn -5 %, melt +2 K): measure flight clearance, plan screw / barrel repair
+screw_wear       1.0     0.0  outrpm screw and barrel wear (output per turn -15 %, melt +4 K): measure flight clearance, plan screw / barrel repair
+heater_band      0.3    0.56  heat   heater band failure (barrel zone +7 K off setpoint): check heater current and thermocouple
+heater_band      1.0     0.0  heat   heater band failure (barrel zone +21 K off setpoint): check heater current and thermocouple
+thrust_bearing   0.3    0.61  thrust thrust bearing wear (thrust bearing +10 K): check lubrication, plan bearing change (3.1 / 3.3)
+thrust_bearing   1.0     0.0  thrust thrust bearing wear (thrust bearing +31 K): check lubrication, plan bearing change (3.1 / 3.3)
+melt_overheat    0.3    0.65  meltT  melt overheating (melt +6 K at the die): lower screw speed or barrel setpoints - polymer can degrade
+melt_overheat    1.0    0.02  meltT  melt overheating (melt +16 K at the die): lower screw speed or barrel setpoints - polymer can degrade
+feed_cooling     0.3    0.64  feedT  feed throat cooling failure (feed throat +6 K): check cooling water flow - pellets stick and bridge
+feed_cooling     1.0     0.0  feedT  feed throat cooling failure (feed throat +20 K): check cooling water flow - pellets stick and bridge
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

@@ -1,0 +1,17 @@
+true condition   sev  health  worst  detected
+healthy            1    0.93  spike  none
+die_wear         0.3    0.76  tonn   none
+die_wear         1.0    0.13  tonn   die wear (tonnage +15 % on the same die): sharpen the cutting edges, check die clearance
+brake_wear       0.3     0.7  stop   brake wear (stopping time +12 ms; hydraulic presses: stop circuit): repair now - the light-curtain safety distance no longer fits (near the alert: repeat the stop test at once to confirm)
+brake_wear       1.0     0.0  stop   brake wear (stopping time +40 ms; hydraulic presses: stop circuit): repair now - the light-curtain safety distance no longer fits
+gib_wear         0.3    0.81  imbal  none
+gib_wear         1.0    0.29  imbal  gib wear (left/right tonnage +10 % points apart): adjust gibs, check die is centred
+bearing_wear     0.3    0.69  brg    main bearing wear (crank bearing +8 K): check lubrication and bearing clearance
+bearing_wear     1.0     0.0  brg    main bearing wear (crank bearing +29 K): check lubrication and bearing clearance
+belt_slip        0.3    0.83  slow   none
+belt_slip        1.0    0.13  slow   drive belt slip (flywheel slows +3.5 % points more per stroke): tension or replace the belts
+misfeed          0.3    0.63  spike  misfeeds (2 tonnage spikes per shift): check strip feed, pilots and slug removal - double blanks overload the press
+misfeed          1.0     0.0  spike  misfeeds (6 tonnage spikes per shift): check strip feed, pilots and slug removal - double blanks overload the press
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

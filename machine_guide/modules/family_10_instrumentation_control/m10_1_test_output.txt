@@ -1,0 +1,21 @@
+true condition         sev  health  worst  detected
+healthy                  1    0.93  hart   none
+calibration_drift      0.3    0.48  drift  calibration drift (+0.9 % of span against the redundant sensor or model): calibrate - check which of the pair has drifted
+calibration_drift      1.0     0.0  drift  calibration drift (+3.0 % of span against the redundant sensor or model): calibrate - check which of the pair has drifted
+stuck_signal           0.3    0.82  stuck  none
+stuck_signal           1.0     0.4  stuck  stuck signal (normal variation 100 % lower): the reading is frozen - check the sensor, the input card and any forced value
+noisy_signal           0.3    0.59  noise  noisy signal (noise +0.14 % of span): check shield grounding at one end, cable routing near power cables
+noisy_signal           1.0     0.0  noise  noisy signal (noise +0.49 % of span): check shield grounding at one end, cable routing near power cables
+wiring_fault           0.3    0.56  loop   wiring fault (+3 out-of-range events per day): check loop wiring, terminals and the barrier for open or short circuit
+wiring_fault           1.0     0.0  loop   wiring fault (+10 out-of-range events per day): check loop wiring, terminals and the barrier for open or short circuit
+impulse_plugging       0.3    0.57  resp   impulse line plugging (response time +0.7 s slower): blow down the impulse lines, check heat tracing
+impulse_plugging       1.0     0.0  resp   impulse line plugging (response time +2.8 s slower): blow down the impulse lines, check heat tracing
+electronics_fault      0.3    0.39  hart   electronics fault (+2 device diagnostic flags per day): read the device status, plan exchange of the transmitter electronics
+electronics_fault      1.0     0.0  hart   electronics fault (+6 device diagnostic flags per day): read the device status, plan exchange of the transmitter electronics
+housing_overtemp       0.3    0.64  temp   housing overtemperature (electronics +6 K hotter): add a sun shield, check heat tracing and distance from hot process
+housing_overtemp       1.0     0.0  temp   housing overtemperature (electronics +20 K hotter): add a sun shield, check heat tracing and distance from hot process
+intermittent_contact   0.3     0.4  spikes intermittent contact (+6 spikes per hour): check terminals and junction boxes for looseness and water
+intermittent_contact   1.0     0.0  spikes intermittent contact (+20 spikes per hour): check terminals and junction boxes for looseness and water
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

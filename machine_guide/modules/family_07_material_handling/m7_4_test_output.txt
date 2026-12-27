@@ -1,0 +1,19 @@
+true condition   sev  health  worst  detected
+healthy            1    0.87  skew   none
+rope_wear        0.3    0.69  rope   rope wear (metallic area loss +1.6 %): count broken wires and measure diameter against ISO 4309 discard limits
+rope_wear        1.0     0.0  rope   rope wear (metallic area loss +5.8 %): count broken wires and measure diameter against ISO 4309 discard limits
+brake_wear       0.3    0.64  stop   brake wear (stopping distance +12 mm): adjust or reline the hoist brake, test with rated load (near the alert: repeat the brake test at once to confirm)
+brake_wear       1.0     0.0  stop   brake wear (stopping distance +40 mm): adjust or reline the hoist brake, test with rated load
+hook_deform      0.3     0.6  hook   hook deformation (throat opening +1.6 %): take the hook out of service, check for overload history
+hook_deform      1.0     0.0  hook   hook deformation (throat opening +5.8 %): take the hook out of service, check for overload history
+gear_wear        0.3    0.63  gbx    hoist gear wear (gearbox vibration +5 dB): oil analysis and gear inspection (3.3)
+gear_wear        1.0     0.0  gbx    hoist gear wear (gearbox vibration +13 dB): oil analysis and gear inspection (3.3)
+skewing          0.3    0.85  skew   none
+skewing          1.0     0.2  skew   skewing, crabbing (end-carriage current difference +21 %): check rail alignment, wheel flanges and drive sync
+overload         0.3    0.63  over   overload use (2 overload events per shift): check load handling and overload cut-out; inspect hook, rope and brake
+overload         1.0     0.0  over   overload use (6 overload events per shift): check load handling and overload cut-out; inspect hook, rope and brake
+limit_fault      0.3    0.66  limit  limit switch fault (upper limit trips +0.13 s late at the daily test): do not use the hoist until repaired - risk of two-blocking
+limit_fault      1.0     0.0  limit  limit switch fault (upper limit trips +0.48 s late at the daily test): do not use the hoist until repaired - risk of two-blocking
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

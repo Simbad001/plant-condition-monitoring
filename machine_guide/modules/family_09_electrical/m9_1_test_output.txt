@@ -1,0 +1,21 @@
+true condition       sev  health  worst  detected
+healthy                1    0.92  topT   none
+partial_discharge    0.3    0.48  h2     partial discharge (hydrogen +87 ppm, little other gas): resample, plan an electrical PD test
+partial_discharge    1.0     0.0  h2     partial discharge (hydrogen +297 ppm, little other gas): resample, plan an electrical PD test
+arcing               0.3    0.34  c2h2   arcing (acetylene +4.4 ppm): high-energy discharge - resample at once, check the Buchholz relay, plan an outage
+arcing               1.0     0.0  c2h2   arcing (acetylene +14.9 ppm): high-energy discharge - resample at once, check the Buchholz relay, plan an outage
+thermal_oil          0.3    0.48  c2h4   thermal fault in oil (ethylene +35 ppm): hot metal or bad joint - check the Duval triangle zone, resample within a week
+thermal_oil          1.0     0.0  c2h4   thermal fault in oil (ethylene +119 ppm): hot metal or bad joint - check the Duval triangle zone, resample within a week
+paper_overheat       0.3    0.45  co     paper overheating (carbon monoxide +275 ppm): check the CO2/CO ratio and furans, check load and cooling
+paper_overheat       1.0     0.0  co     paper overheating (carbon monoxide +835 ppm): check the CO2/CO ratio and furans, check load and cooling
+moisture             0.3    0.66  moist  moisture (water in oil +6 ppm): check breather silica gel and gaskets, plan oil drying
+moisture             1.0     0.0  moist  moisture (water in oil +23 ppm): check breather silica gel and gaskets, plan oil drying
+cooling_fault        0.3     0.6  topT   cooling fault (top oil +7 K above the load model): check fans, pumps and radiator valves
+cooling_fault        1.0     0.0  topT   cooling fault (top oil +19 K above the load model): check fans, pumps and radiator valves
+bushing_fault        0.3    0.52  tand   bushing fault (tan delta +0.24 % points): moisture or partial breakdown in the bushing - offline test, plan exchange
+bushing_fault        1.0     0.0  tand   bushing fault (tan delta +0.80 % points): moisture or partial breakdown in the bushing - offline test, plan exchange
+tapchanger_wear      0.3    0.74  oltc   none
+tapchanger_wear      1.0     0.0  oltc   tap changer wear (drive signature +28 %): inspect OLTC contacts and mechanism, check the diverter oil
+
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

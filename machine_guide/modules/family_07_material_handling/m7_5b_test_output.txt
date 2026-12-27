@@ -1,0 +1,19 @@
+true condition   sev  health  worst  detected
+healthy            1    0.87  irT    none
+battery_fade     0.3    0.75  batt   none
+battery_fade     1.0    0.12  batt   battery fade (capacity +15 % vs new): shorten patrols or replace the battery pack
+drive_wear       0.3     0.8  drive  none
+drive_wear       1.0    0.33  drive  drive wear (wheel-drive current +20 % on the reference route): check wheels, tyres and gearmotors
+loc_drift        0.3    0.75  loc    none
+loc_drift        1.0    0.05  loc    localisation drift (+9 cm at the landmark): clean the lidar, update the map if the plant layout changed
+camera_dirty     0.3    0.61  img    dirty or failed camera (sharpness 10 % down on the test chart): clean the window, check focus
+camera_dirty     1.0     0.0  img    dirty or failed camera (sharpness 28 % down on the test chart): clean the window, check focus
+thermal_drift    0.3    0.83  irT    none
+thermal_drift    1.0    0.13  irT    thermal camera drift (+3.5 K at the black body): recalibrate - mark this robot's temperature readings since the last good check
+gas_drift        0.3    0.67  gas    gas sensor drift (+9 % at the bump test): calibrate or replace the cell - gas alarms are not reliable
+gas_drift        1.0    0.15  gas    gas sensor drift (+23 % at the bump test): calibrate or replace the cell - gas alarms are not reliable
+docking_fault    0.3    0.73  dock   none
+docking_fault    1.0    0.03  dock   docking fault (5 failed dockings per day, position normal): clean charge contacts, check the dock alignment
+
+15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none

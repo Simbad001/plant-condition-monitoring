@@ -1,0 +1,17 @@
+true condition       sev  health  worst  detected
+healthy                1     0.9  condT  none
+joint_hotspot        0.3    0.57  jointT joint / termination hot spot (+7 K above the other phases): bad connector crimp or bolt - plan repair, fire risk (near the alert: repeat the measurement at once to confirm)
+joint_hotspot        1.0     0.0  jointT joint / termination hot spot (+25 K above the other phases): bad connector crimp or bolt - plan repair, fire risk
+partial_discharge    0.3    0.62  pd     partial discharge (level +8 dB at a joint or termination): locate with HFCT time-of-flight, plan an outage - risk of breakdown (near the alert: repeat the PD measurement at once to confirm)
+partial_discharge    1.0     0.0  pd     partial discharge (level +25 dB at a joint or termination): locate with HFCT time-of-flight, plan an outage - risk of breakdown
+water_treeing        0.3    0.49  tand   water treeing (VLF tan delta +1.7 x1e-3): plan further tests (tan delta stability, PD) and section replacement
+water_treeing        1.0     0.0  tand   water treeing (VLF tan delta +5.9 x1e-3): plan further tests (tan delta stability, PD) and section replacement
+sheath_damage        0.3    0.68  sheath sheath damage (sheath insulation resistance 32 % lower): locate the fault (sheath fault location), seal it before water reaches the screen
+sheath_damage        1.0    0.12  sheath sheath damage (sheath insulation resistance 88 % lower): locate the fault (sheath fault location), seal it before water reaches the screen
+sheath_bonding       0.3    0.66  circ   sheath bonding fault (circulating sheath current +6 % points of load): check cross-bonding links and sheath voltage limiters
+sheath_bonding       1.0     0.0  circ   sheath bonding fault (circulating sheath current +23 % points of load): check cross-bonding links and sheath voltage limiters
+thermal_overload     0.3    0.54  condT  thermal overload (conductor +8 K above the model): check load, soil dry-out and new heat sources nearby - derate
+thermal_overload     1.0     0.0  condT  thermal overload (conductor +22 K above the model): check load, soil dry-out and new heat sources nearby - derate
+
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)
+type names missing from their messages: none
