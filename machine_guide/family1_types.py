@@ -29,7 +29,7 @@ def build(only=""):
     M = {}
     if "1.1".startswith(only) or only == "":
         W1 = {"healthy": "none", "unbalance": "unbalance", "misalignment": "misalignment", "looseness": "looseness",
-              "outer_race": "outer race", "inner_race": "inner race", "cavitation": "cavitation"}
+              "outer_race": "outer race", "inner_race": "inner race", "rolling_element": "rolling element", "cavitation": "cavitation"}
         B1 = base_of([a.features(a.simulate("healthy", seed=x)[1], 25600) for x in range(5)])
         M["1.1 centrifugal pump"] = Machine(lambda f, s, sd: a.detect(a.simulate(f, s, seed=sd)[1], 25600, B1), W1, {
             "end_suction": dict(),

@@ -9,7 +9,7 @@ def base_of(feats):
     return {k: np.mean([r[k] for r in feats], axis=0) for k in feats[0]}
 
 W1 = {"healthy": "none", "unbalance": "unbalance", "misalignment": "misalignment", "looseness": "looseness",
-      "outer_race": "outer race", "inner_race": "inner race", "cavitation": "cavitation"}
+      "outer_race": "outer race", "inner_race": "inner race", "rolling_element": "rolling element", "cavitation": "cavitation"}
 B1 = base_of([a.features(a.simulate("healthy", seed=x)[1], 25600) for x in range(5)])
 W2 = {"healthy": "none", "suction_valve": "suction valve", "discharge_valve": "discharge valve",
       "packing_wear": "uniform flow loss", "cavitation": "cavitation", "knock": "knock"}

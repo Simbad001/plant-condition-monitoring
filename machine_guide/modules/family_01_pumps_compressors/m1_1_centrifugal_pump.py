@@ -25,7 +25,7 @@ def frequencies(c=CFG):
 
 
 def simulate(fault="healthy", sev=1.0, fs=25600, T=2.0, seed=1, c=CFG):
-    """Acceleration in g. fault: healthy, unbalance, misalignment, outer_race, inner_race, cavitation, looseness."""
+    """Acceleration in g. fault: healthy, unbalance, misalignment, outer_race, inner_race, rolling_element, cavitation, looseness."""
     rng = np.random.default_rng(seed)
     f = frequencies(c)
     t = np.arange(int(fs * T)) / fs
@@ -53,6 +53,18 @@ def simulate(fault="healthy", sev=1.0, fs=25600, T=2.0, seed=1, c=CFG):
                     amp = 0.5 * (1 + np.cos(w * tk))
                 imp[i] = amp
             tk += (1 / rate) * (1 + 0.01 * rng.standard_normal())
+        tr = np.arange(int(0.004 * fs)) / fs
+        ring = np.exp(-900 * tr) * np.sin(2 * np.pi * 3500 * tr)
+        x += 0.8 * sev * np.convolve(imp, ring)[: t.size]
+    elif fault == "rolling_element":
+        # a damaged ball hits both races once per spin turn: bursts at 2 x BSF, strength modulated by the cage (FTF)
+        imp = np.zeros_like(t)
+        tk = 0.0
+        while tk < T:
+            i = int(tk * fs)
+            if i < t.size:
+                imp[i] = 0.5 * (1 + np.cos(2 * np.pi * f["ftf"] * tk))
+            tk += (1 / (2 * f["bsf"])) * (1 + 0.01 * rng.standard_normal())
         tr = np.arange(int(0.004 * fs)) / fs
         ring = np.exp(-900 * tr) * np.sin(2 * np.pi * 3500 * tr)
         x += 0.8 * sev * np.convolve(imp, ring)[: t.size]
@@ -96,6 +108,7 @@ def features(x, fs, c=CFG):
         harm=sum(amp_at(fq, A, k * f["fr"]) for k in range(3, 9)),
         bpfo=sum(amp_at(fq, E, k * f["bpfo"]) for k in (1, 2, 3)) / floor,
         bpfi=sum(amp_at(fq, E, k * f["bpfi"]) for k in (1, 2, 3)) / floor,
+        bsf=sum(amp_at(fq, E, k * 2 * f["bsf"]) for k in (1, 2, 3)) / floor,   # rolling element: envelope lines at 2 x BSF
         hf_rms=float(np.sqrt(np.mean(hf ** 2))),
     )
 
@@ -105,7 +118,7 @@ def detect(x, fs, base, c=CFG):
     ft = features(x, fs, c)
     ratio = {k: ft[k] / max(base[k], 1e-9) for k in ft}
     # health of each feature: 1 at baseline, 0 at the alarm ratio (example: x4 velocity, x8 envelope)
-    alarm = dict(v_rms=4, a1x=4, a2x=4, harm=4, bpfo=8, bpfi=8, hf_rms=4, kurt=2)
+    alarm = dict(v_rms=4, a1x=4, a2x=4, harm=4, bpfo=8, bpfi=8, bsf=8, hf_rms=4, kurt=2)
     h = {k: float(np.clip(1 - (ratio[k] - 1) / (alarm[k] - 1), 0, 1)) for k in alarm}
     health = min(h.values())
     fault = "none"
@@ -116,7 +129,11 @@ def detect(x, fs, base, c=CFG):
             fault = "outer race bearing defect"
         elif ratio["bpfi"] > 3:
             fault = "inner race bearing defect"
-        elif ratio["hf_rms"] > 1.9 and ratio["bpfo"] < 3:
+        elif ratio["bsf"] > 3:
+            fault = "rolling element bearing defect (ball or roller; envelope at 2 x BSF)"
+        elif ratio["hf_rms"] > 1.9 and ratio["bpfo"] < 3 and ratio["bpfi"] < 3 and ratio["bsf"] < 3:
+            # cavitation is random broadband noise: only when no bearing defect tone is present (27 Dec fix:
+            # ball damage used to be read as cavitation because no BSF check existed)
             fault = "cavitation (check suction pressure)"
         elif ratio["harm"] > 1.9 and ratio["harm"] > ratio["a1x"]:
             fault = "mechanical looseness"
@@ -141,13 +158,14 @@ if __name__ == "__main__":
     # baseline = average of 5 healthy runs
     runs = [features(simulate("healthy", seed=s)[1], fs) for s in range(5)]
     base = {k: float(np.mean([r[k] for r in runs])) for k in runs[0]}
-    cases = [("healthy", 1)] + [(fl, s) for fl in ("unbalance", "misalignment", "looseness", "outer_race", "inner_race", "cavitation") for s in (0.3, 1.0)]
+    cases = [("healthy", 1)] + [(fl, s) for fl in ("unbalance", "misalignment", "looseness", "outer_race", "inner_race", "rolling_element", "cavitation") for s in (0.3, 1.0)]
     ok = 0
     print(f"\n{'true condition':<22}{'sev':>5}  {'health':>6}  {'zone':>4}  {'v mm/s':>7}  detected")
     for fl, s in cases:
         r = detect(simulate(fl, s, seed=99)[1], fs, base)
         print(f"{fl:<22}{s:>5}  {r['health']:>6}  {r['iso_zone_example']:>4}  {r['v_rms']:>7}  {r['fault']}")
         want = {"healthy": "none", "unbalance": "unbalance", "misalignment": "misalignment", "looseness": "looseness",
-                "outer_race": "outer race", "inner_race": "inner race", "cavitation": "cavitation"}[fl]
+                "outer_race": "outer race", "inner_race": "inner race", "rolling_element": "rolling element",
+                "cavitation": "cavitation"}[fl]
         ok += want in r["fault"] or (s < 0.5 and r["fault"] == "none")
     print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy also counts as correct)")

@@ -12,7 +12,9 @@ outer_race              0.3     0.0     A     1.16  outer race bearing defect
 outer_race              1.0     0.0     A     1.16  outer race bearing defect
 inner_race              0.3     0.0     A     1.16  inner race bearing defect
 inner_race              1.0     0.0     A     1.16  inner race bearing defect
+rolling_element         0.3     0.0     A     1.16  rolling element bearing defect (ball or roller; envelope at 2 x BSF)
+rolling_element         1.0     0.0     A     1.18  rolling element bearing defect (ball or roller; envelope at 2 x BSF)
 cavitation              0.3     0.0     A     1.17  cavitation (check suction pressure)
 cavitation              1.0     0.0     A     1.28  cavitation (check suction pressure)
 
-13/13 cases named correctly (a mild fault still rated healthy also counts as correct)
+15/15 cases named correctly (a mild fault still rated healthy also counts as correct)
