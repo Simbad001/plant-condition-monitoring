@@ -1,0 +1,136 @@
+1.1 centrifugal pump         fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+1.1 centrifugal pump         mild 0.12-0.45  named 40  still green  8  unclear 0  wrong 0
+1.2 PD pump                  fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+1.2 PD pump                  mild 0.12-0.45  named 30  still green 18  unclear 0  wrong 0
+1.3 fan                      fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+1.3 fan                      mild 0.12-0.45  named 40  still green  8  unclear 0  wrong 0
+1.4 axial fan                fresh 0.3-1.0   named 45  still green  3  unclear 0  wrong 0
+1.4 axial fan                mild 0.12-0.45  named 39  still green  9  unclear 0  wrong 0
+1.5 centrifugal compressor   fresh 0.3-1.0   named 46  still green  2  unclear 0  wrong 0
+1.5 centrifugal compressor   mild 0.12-0.45  named 32  still green 16  unclear 0  wrong 0
+1.6 screw compressor         fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+1.6 screw compressor         mild 0.12-0.45  named 21  still green 27  unclear 0  wrong 0
+1.7 recip compressor         fresh 0.3-1.0   named 44  still green  4  unclear 0  wrong 0
+1.7 recip compressor         mild 0.12-0.45  named 13  still green 35  unclear 0  wrong 0
+1.8 vacuum pump              fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+1.8 vacuum pump              mild 0.12-0.45  named 25  still green 23  unclear 0  wrong 0
+1.9 agitator                 fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+1.9 agitator                 mild 0.12-0.45  named 29  still green 19  unclear 0  wrong 0
+1.10 decanter centrifuge     fresh 0.3-1.0   named 44  still green  4  unclear 0  wrong 0
+1.10 decanter centrifuge     mild 0.12-0.45  named 21  still green 27  unclear 0  wrong 0
+2.1 induction motor          fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+2.1 induction motor          mild 0.12-0.45  named 29  still green 19  unclear 0  wrong 0
+2.2 MV motor                 fresh 0.3-1.0   named 44  still green  4  unclear 0  wrong 0
+2.2 MV motor                 mild 0.12-0.45  named 20  still green 28  unclear 0  wrong 0
+2.3 synchronous motor        fresh 0.3-1.0   named 42  still green  6  unclear 0  wrong 0
+2.3 synchronous motor        mild 0.12-0.45  named 11  still green 37  unclear 0  wrong 0
+2.4 DC motor                 fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+2.4 DC motor                 mild 0.12-0.45  named 26  still green 22  unclear 0  wrong 0
+2.5 steam turbine            fresh 0.3-1.0   named 46  still green  2  unclear 0  wrong 0
+2.5 steam turbine            mild 0.12-0.45  named 24  still green 24  unclear 0  wrong 0
+2.6 gas turbine              fresh 0.3-1.0   named 40  still green  8  unclear 0  wrong 0
+2.6 gas turbine              mild 0.12-0.45  named  4  still green 44  unclear 0  wrong 0
+2.7 engine                   fresh 0.3-1.0   named 41  still green  7  unclear 0  wrong 0
+2.7 engine                   mild 0.12-0.45  named 12  still green 36  unclear 0  wrong 0
+2.8 hydraulic motor          fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+2.8 hydraulic motor          mild 0.12-0.45  named 28  still green 20  unclear 0  wrong 0
+3.1 rolling bearing          fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+3.1 rolling bearing          mild 0.12-0.45  named 25  still green 23  unclear 0  wrong 0
+3.2 plain bearing            fresh 0.3-1.0   named 44  still green  4  unclear 0  wrong 0
+3.2 plain bearing            mild 0.12-0.45  named 22  still green 26  unclear 0  wrong 0
+3.3 gearbox                  fresh 0.3-1.0   named 43  still green  5  unclear 0  wrong 0
+3.3 gearbox                  mild 0.12-0.45  named 24  still green 24  unclear 0  wrong 0
+3.4 planetary gearbox        fresh 0.3-1.0   named 46  still green  2  unclear 0  wrong 0
+   WRONG 3.4 planetary gearbox oil_debris sev 0.18 plunger 3 -> uneven load sharing / carrier eccentricity (carrier-order sidebands up): check planet pins, carrier and float
+3.4 planetary gearbox        mild 0.12-0.45  named 26  still green 21  unclear 0  wrong 1
+3.5 worm gearbox             fresh 0.3-1.0   named 44  still green  4  unclear 0  wrong 0
+3.5 worm gearbox             mild 0.12-0.45  named 16  still green 32  unclear 0  wrong 0
+3.6 coupling                 fresh 0.3-1.0   named 45  still green  3  unclear 0  wrong 0
+3.6 coupling                 mild 0.12-0.45  named 16  still green 32  unclear 0  wrong 0
+3.7 belt drive               fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+3.7 belt drive               mild 0.12-0.45  named 12  still green 36  unclear 0  wrong 0
+3.8 chain drive              fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+3.8 chain drive              mild 0.12-0.45  named 18  still green 30  unclear 0  wrong 0
+3.9 spindle                  fresh 0.3-1.0   named 45  still green  3  unclear 0  wrong 0
+3.9 spindle                  mild 0.12-0.45  named 18  still green 30  unclear 0  wrong 0
+4.1 shell-and-tube HX        fresh 0.3-1.0   named 42  still green  6  unclear 0  wrong 0
+4.1 shell-and-tube HX        mild 0.12-0.45  named 15  still green 33  unclear 0  wrong 0
+4.2 plate HX                 fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+4.2 plate HX                 mild 0.12-0.45  named 22  still green 26  unclear 0  wrong 0
+4.3 air cooler               fresh 0.3-1.0   named 43  still green  5  unclear 0  wrong 0
+4.3 air cooler               mild 0.12-0.45  named 12  still green 36  unclear 0  wrong 0
+4.4 cooling tower            fresh 0.3-1.0   named 40  still green  8  unclear 0  wrong 0
+4.4 cooling tower            mild 0.12-0.45  named  9  still green 39  unclear 0  wrong 0
+4.5 boiler                   fresh 0.3-1.0   named 42  still green  6  unclear 0  wrong 0
+4.5 boiler                   mild 0.12-0.45  named 14  still green 34  unclear 0  wrong 0
+4.5 boiler                   fresh 0.3-1.0   named 43  still green  5  unclear 0  wrong 0
+4.5 boiler                   mild 0.12-0.45  named 17  still green 31  unclear 0  wrong 0
+4.6 fired heater             fresh 0.3-1.0   named 45  still green  3  unclear 0  wrong 0
+4.6 fired heater             mild 0.12-0.45  named 16  still green 32  unclear 0  wrong 0
+5.1 pressure vessel          fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+5.1 pressure vessel          mild 0.12-0.45  named 15  still green 33  unclear 0  wrong 0
+5.2 storage tank             fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+5.2 storage tank             mild 0.12-0.45  named 19  still green 29  unclear 0  wrong 0
+5.3 column and reactor       fresh 0.3-1.0   named 43  still green  5  unclear 0  wrong 0
+5.3 column and reactor       mild 0.12-0.45  named 15  still green 33  unclear 0  wrong 0
+5.4 filter and strainer      fresh 0.3-1.0   named 43  still green  5  unclear 0  wrong 0
+5.4 filter and strainer      mild 0.12-0.45  named 15  still green 33  unclear 0  wrong 0
+6.1 process piping           fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+6.1 process piping           mild 0.12-0.45  named 21  still green 27  unclear 0  wrong 0
+6.2 control valve            fresh 0.3-1.0   named 46  still green  2  unclear 0  wrong 0
+6.2 control valve            mild 0.12-0.45  named 23  still green 25  unclear 0  wrong 0
+6.2 control valve            fresh 0.3-1.0   named 46  still green  2  unclear 0  wrong 0
+6.2 control valve            mild 0.12-0.45  named 23  still green 25  unclear 0  wrong 0
+6.3 on/off valve             fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+6.3 on/off valve             mild 0.12-0.45  named 24  still green 24  unclear 0  wrong 0
+6.4 safety relief valve      fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+6.4 safety relief valve      mild 0.12-0.45  named 21  still green 27  unclear 0  wrong 0
+6.5 steam trap               fresh 0.3-1.0   named 44  still green  4  unclear 0  wrong 0
+6.5 steam trap               mild 0.12-0.45  named 23  still green 25  unclear 0  wrong 0
+6.6 compressed-air network   fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+6.6 compressed-air network   mild 0.12-0.45  named 19  still green 29  unclear 0  wrong 0
+7.1 belt conveyor            fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+7.1 belt conveyor            mild 0.12-0.45  named 22  still green 26  unclear 0  wrong 0
+7.2 screw conveyor           fresh 0.3-1.0   named 46  still green  2  unclear 0  wrong 0
+7.2 screw conveyor           mild 0.12-0.45  named 19  still green 29  unclear 0  wrong 0
+7.3 bucket elevator          fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+7.3 bucket elevator          mild 0.12-0.45  named 19  still green 26  unclear 3  wrong 0
+# 27 Dec: 7.2 re-run after plugging hint (PLUG_HINT 0.7)
+7.2 screw conveyor           fresh 0.3-1.0   named 46  still green  2  unclear 0  wrong 0
+7.2 screw conveyor           mild 0.12-0.45  named 19  still green 29  unclear 0  wrong 0
+7.4 crane and hoist          fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+7.4 crane and hoist          mild 0.12-0.45  named 22  still green 26  unclear 0  wrong 0
+7.5a robot arm               fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+7.5a robot arm               mild 0.12-0.45  named 19  still green 29  unclear 0  wrong 0
+7.5b inspection robot        fresh 0.3-1.0   named 43  still green  5  unclear 0  wrong 0
+7.5b inspection robot        mild 0.12-0.45  named 12  still green 36  unclear 0  wrong 0
+7.6 forklift and AGV         fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+7.6 forklift and AGV         mild 0.12-0.45  named 21  still green 27  unclear 0  wrong 0
+8.1 CNC machine tool         fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+8.1 CNC machine tool         mild 0.12-0.45  named 17  still green 30  unclear 0  wrong 1
+8.2 press                    fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+8.2 press                    mild 0.12-0.45  named 15  still green 33  unclear 0  wrong 0
+8.3 injection moulding       fresh 0.3-1.0   named 45  still green  3  unclear 0  wrong 0
+8.3 injection moulding       mild 0.12-0.45  named 20  still green 28  unclear 0  wrong 0
+8.4 extruder                 fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+8.4 extruder                 mild 0.12-0.45  named 25  still green 23  unclear 0  wrong 0
+8.5 paper and printing rolls fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+8.5 paper and printing rolls mild 0.12-0.45  named 14  still green 34  unclear 0  wrong 0
+8.6 hydraulic power unit     fresh 0.3-1.0   named 43  still green  5  unclear 0  wrong 0
+8.6 hydraulic power unit     mild 0.12-0.45  named 21  still green 27  unclear 0  wrong 0
+9.1 power transformer        fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+9.1 power transformer        mild 0.12-0.45  named 32  still green 16  unclear 0  wrong 0
+9.2 switchgear and breaker   fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+9.2 switchgear and breaker   mild 0.12-0.45  named 31  still green 17  unclear 0  wrong 0
+9.3 variable-frequency drive fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+9.3 variable-frequency drive mild 0.12-0.45  named 26  still green 22  unclear 0  wrong 0
+9.4 cables and busbars       fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+9.4 cables and busbars       mild 0.12-0.45  named 22  still green 26  unclear 0  wrong 0
+9.5 UPS and battery bank     fresh 0.3-1.0   named 47  still green  1  unclear 0  wrong 0
+9.5 UPS and battery bank     mild 0.12-0.45  named 31  still green 17  unclear 0  wrong 0
+10.1 sensors and transmitters fresh 0.3-1.0   named 45  still green  3  unclear 0  wrong 0
+10.1 sensors and transmitters mild 0.12-0.45  named 29  still green 19  unclear 0  wrong 0
+10.2 PLC and DCS hardware    fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+10.2 PLC and DCS hardware    mild 0.12-0.45  named 28  still green 20  unclear 0  wrong 0
+10.3 safety instrumented system fresh 0.3-1.0   named 48  still green  0  unclear 0  wrong 0
+10.3 safety instrumented system mild 0.12-0.45  named 39  still green  9  unclear 0  wrong 0
