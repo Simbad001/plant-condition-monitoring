@@ -1,0 +1,210 @@
+cm_engine demo - simulated data only, example limits.  One sample = one day (example).
+Seeds per scenario: 10.  Current logic = module detect() on every sample with the module's mean-of-5 baseline.
+Upgrade = validity gate + median/MAD baseline (100 runs) + 3-of-5 persistence, clear at health >= 0.8 for 3 samples + immediate retest for safety features + EWMA/trend warning (alert expected within 30 samples).
+
+====================================================================================================
+9.5 UPS and battery bank  (criticality A example; safety features ['conn', 'fcur', 'xfer'])
+alerts found by probing detect(): capf 5, rint 10, vspread 30, conn 20, fcur 30, battT 3, dccap 5, fan 10, xfer 2, openc 15
+baseline error in alert units vs a 2000-run reference - current mean-of-5 vs 2000-run mean | robust median-of-100 vs 2000-run median:
+   capf +0.13 | +0.05, rint -0.09 | +0.07, vspread -0.02 | -0.01, conn +0.04 | +0.03, fcur +0.00 | -0.03, battT +0.08 | +0.04, dccap -0.09 | +0.01, fan -0.10 | -0.04, xfer +0.07 | -0.01, openc -0.05 | -0.00
+
+-- healthy: healthy noise
+   alarm raises (sum over 10 runs): current 0, upgrade 0 (+ trend warnings 0); current rules + robust baseline 0; safety retests run 0, of which not repeated 0
+
+-- spike: spike on fcur
+   alarm raises (sum over 10 runs): current 10, upgrade 0 (+ trend warnings 0); current rules + robust baseline 10; safety retests run 10, of which not repeated 10
+
+-- ramp: battery_ageing
+   false raises before onset: current 0, upgrade 0, current rules + robust baseline 0
+   delay from onset (mean samples): current first alarm 15.8, current first correct name 15.8; upgrade first warning/alarm with correct name 13.6, confirmed alarm 19.9 (runs never confirmed: 0)
+   raises after onset (chatter, sum): current 30, upgrade 10, current rules + robust baseline 33
+   correct name share of alarmed samples: current 1.0, upgrade 1.0; mean confidence when confirmed 0.95
+   noise-free change crosses the alert at t=47; relative to that day (negative = before): current first alarm -0.87, current rules + robust baseline -4.97, upgrade warning -3.07, upgrade confirmed 3.23
+   safety retests run 0, not repeated 0
+
+-- step: loose_connector
+   false raises before onset: current 0, upgrade 0, current rules + robust baseline 0
+   delay from onset (mean samples): current first alarm 0.0, current first correct name 0.0; upgrade first warning/alarm with correct name 0.0, confirmed alarm 0.0 (runs never confirmed: 0)
+   raises after onset (chatter, sum): current 10, upgrade 10, current rules + robust baseline 10
+   correct name share of alarmed samples: current 1.0, upgrade 1.0; mean confidence when confirmed 0.67
+   safety retests run 10, not repeated 0
+
+-- sensor: vspread sensor stuck
+   samples after the freeze with a machine fault named: current 500 of 500; upgrade machine alarms 0; sensor record opened after 2.0 samples (mean), sensor records 10
+
+   escalation record (step scenario, seed 0):
+     id                R0031
+     machine           9.5 UPS and battery bank
+     kind              machine
+     opened            50
+     name              loose connector
+     status            F (failure)
+     priority          Urgent
+     who               shift manager + safety officer (operator makes the machine safe at once)
+     respond_within_h  0.25
+     next              emergency work order; restart only after a safety retest
+     action            Retighten to maker torque; check corrosion
+     safety_retest     repeat the measurement at once; after repair retest before release
+     confidence        {'value': 1.0, 'band': 'high', 'margin': 1.0, 'persistence': 1.0, 'second': None}
+     time_to_alarm     None
+     related           []
+     closed            None
+     log t=50     opened: loose connector, NE 107 F, priority Urgent
+
+====================================================================================================
+8.6 hydraulic power unit  (criticality B example; safety features ['relief'])
+alerts found by probing detect(): drain 1, dpf 0.5, oilT 4, iso 1.5, water 12, acc 8, vac 0.08, relief 8
+baseline error in alert units vs a 2000-run reference - current mean-of-5 vs 2000-run mean | robust median-of-100 vs 2000-run median:
+   drain +0.13 | +0.05, dpf -0.09 | +0.07, oilT +0.12 | +0.02, iso -0.15 | +0.00, water +0.00 | -0.04, acc +0.09 | +0.04, vac +0.04 | +0.02, relief +0.11 | -0.00
+
+-- healthy: healthy noise
+   alarm raises (sum over 10 runs): current 0, upgrade 0 (+ trend warnings 0); current rules + robust baseline 0; safety retests run 0, of which not repeated 0
+
+-- spike: spike on iso
+   alarm raises (sum over 10 runs): current 10, upgrade 0 (+ trend warnings 0); current rules + robust baseline 10; safety retests run 0, of which not repeated 0
+
+-- ramp: filter_clog
+   false raises before onset: current 0, upgrade 0, current rules + robust baseline 0
+   delay from onset (mean samples): current first alarm 19.0, current first correct name 19.0; upgrade first warning/alarm with correct name 18.3, confirmed alarm 27.8 (runs never confirmed: 0)
+   raises after onset (chatter, sum): current 31, upgrade 10, current rules + robust baseline 38
+   correct name share of alarmed samples: current 1.0, upgrade 1.0; mean confidence when confirmed 0.88
+   noise-free change crosses the alert at t=55; relative to that day (negative = before): current first alarm -6.0, current rules + robust baseline -3.9, upgrade warning -6.7, upgrade confirmed 2.8
+   safety retests run 0, not repeated 0
+
+-- step: water_ingress
+   false raises before onset: current 0, upgrade 0, current rules + robust baseline 0
+   delay from onset (mean samples): current first alarm 0.0, current first correct name 0.0; upgrade first warning/alarm with correct name 1.9, confirmed alarm 2.0 (runs never confirmed: 0)
+   raises after onset (chatter, sum): current 10, upgrade 10, current rules + robust baseline 10
+   correct name share of alarmed samples: current 1.0, upgrade 1.0; mean confidence when confirmed 1.0
+   safety retests run 0, not repeated 0
+
+-- sensor: dpf sensor stuck
+   samples after the freeze with a machine fault named: current 500 of 500; upgrade machine alarms 0; sensor record opened after 2.0 samples (mean), sensor records 10
+
+   escalation record (step scenario, seed 0):
+     id                R0063
+     machine           8.6 hydraulic power unit
+     kind              machine
+     opened            52
+     name              water ingress
+     status            F (failure)
+     priority          High
+     who               CM engineer (condition-monitoring engineer)
+     respond_within_h  4
+     next              maintenance planner raises a work order within 24 h
+     action            Check cooler leaks and breather; dry or change oil
+     safety_retest     
+     confidence        {'value': 1.0, 'band': 'high', 'margin': 1.0, 'persistence': 1.0, 'second': 'relief valve fault'}
+     time_to_alarm     None
+     related           []
+     closed            None
+     log t=52     opened: water ingress, NE 107 F, priority High
+
+====================================================================================================
+7.4 overhead crane and hoist  (criticality A example; safety features ['hook', 'limit', 'over', 'rope', 'stop'])
+alerts found by probing detect(): rope 1.5, stop 10, hook 1.2, gbx 4, skew 8, over 1.5, limit 0.12
+baseline error in alert units vs a 2000-run reference - current mean-of-5 vs 2000-run mean | robust median-of-100 vs 2000-run median:
+   rope -0.03 | -0.02, stop -0.14 | +0.11, hook -0.03 | -0.01, gbx -0.18 | +0.00, skew +0.00 | -0.04, over -0.07 | -0.02, limit +0.04 | +0.02
+
+-- healthy: healthy noise
+   alarm raises (sum over 10 runs): current 5, upgrade 0 (+ trend warnings 0); current rules + robust baseline 0; safety retests run 0, of which not repeated 0
+
+-- spike: spike on stop
+   alarm raises (sum over 10 runs): current 13, upgrade 0 (+ trend warnings 0); current rules + robust baseline 10; safety retests run 10, of which not repeated 10
+
+-- ramp: brake_wear
+   false raises before onset: current 1, upgrade 0, current rules + robust baseline 0
+   delay from onset (mean samples): current first alarm 12.0, current first correct name 12.0; upgrade first warning/alarm with correct name 18.9, confirmed alarm 25.4 (runs never confirmed: 0)
+   raises after onset (chatter, sum): current 44, upgrade 10, current rules + robust baseline 53
+   correct name share of alarmed samples: current 1.0, upgrade 1.0; mean confidence when confirmed 0.86
+   noise-free change crosses the alert at t=55; relative to that day (negative = before): current first alarm -13.0, current rules + robust baseline -6.7, upgrade warning -6.1, upgrade confirmed 0.4
+   safety retests run 30, not repeated 25
+
+-- step: limit_fault
+   false raises before onset: current 2, upgrade 0, current rules + robust baseline 0
+   delay from onset (mean samples): current first alarm 0.0, current first correct name 0.0; upgrade first warning/alarm with correct name 0.0, confirmed alarm 0.0 (runs never confirmed: 0)
+   raises after onset (chatter, sum): current 10, upgrade 10, current rules + robust baseline 10
+   correct name share of alarmed samples: current 1.0, upgrade 1.0; mean confidence when confirmed 0.67
+   safety retests run 10, not repeated 0
+
+-- sensor: gbx sensor stuck
+   samples after the freeze with a machine fault named: current 500 of 500; upgrade machine alarms 0; sensor record opened after 2.0 samples (mean), sensor records 10
+
+   escalation record (step scenario, seed 0):
+     id                R0097
+     machine           7.4 overhead crane and hoist
+     kind              machine
+     opened            50
+     name              limit switch fault
+     status            F (failure)
+     priority          Urgent
+     who               shift manager + safety officer (operator makes the machine safe at once)
+     respond_within_h  0.25
+     next              emergency work order; restart only after a safety retest
+     action            Repair before further use
+     safety_retest     repeat the measurement at once; after repair retest before release
+     confidence        {'value': 1.0, 'band': 'high', 'margin': 1.0, 'persistence': 1.0, 'second': None}
+     time_to_alarm     None
+     related           []
+     closed            None
+     log t=50     opened: limit switch fault, NE 107 F, priority Urgent
+
+   worked trace: 7.4 brake wear ramp, seed 0, t = 40..80 (stop = stopping-distance change in mm)
+     t   sev   stop     r | current logic                          |  EWMA  to alert status  prio    upgrade
+    40  0.10   +5.6  0.56 | none                                   |  0.18         - N       None    normal
+    41  0.11   -0.0 -0.00 | none                                   |  0.15         - N       None    normal
+    42  0.12  +11.4  1.14 | brake wear +retest note                |  0.34         - N       None    normal | safety retest did not repeat the reading: logged, no alarm
+    43  0.13   +6.5  0.65 | none                                   |  0.40         - N       None    normal
+    44  0.14   -1.5 -0.15 | none                                   |  0.29         - N       None    normal
+    45  0.15   +8.4  0.84 | brake wear +retest note                |  0.40         - N       None    normal
+    46  0.16  +12.3  1.23 | brake wear +retest note                |  0.57    4(3-6) M       Medium  brake wear | safety retest did not repeat the reading: logged, no alarm; record R0098 opened
+    47  0.17  +10.7  1.07 | brake wear +retest note                |  0.67    1(1-2) M       Medium  brake wear | safety retest did not repeat the reading: logged, no alarm
+    48  0.18   +1.4  0.14 | none                                   |  0.56    3(2-4) M       Medium  brake wear
+    49  0.19   +8.9  0.89 | brake wear +retest note                |  0.63    2(2-3) M       Medium  brake wear
+    50  0.20   +6.5  0.65 | none                                   |  0.63    3(2-4) M       Medium  brake wear
+    51  0.21   +6.8  0.68 | none                                   |  0.64    2(2-4) M       Medium  brake wear
+    52  0.22  +12.0  1.20 | brake wear +retest note                |  0.75    1(1-1) M       Medium  brake wear | safety retest did not repeat the reading: logged, no alarm
+    53  0.23  +10.4  1.04 | brake wear +retest note                |  0.81         - M       High    brake wear | safety retest repeated the reading: confirmed at once
+    54  0.24   +6.1  0.61 | none                                   |  0.77         - M       High    brake wear
+    55  0.25   +6.4  0.64 | none                                   |  0.74         - M       High    brake wear
+    56  0.26   +7.1  0.71 | none                                   |  0.74         - M       High    brake wear
+    57  0.27  +12.8  1.28 | brake wear                             |  0.85         - M       High    brake wear
+    58  0.28   +8.4  0.84 | brake wear +retest note                |  0.84         - M       High    brake wear
+    59  0.29  +12.2  1.22 | brake wear +retest note                |  0.92         - M       High    brake wear
+    60  0.30  +12.4  1.24 | brake wear +retest note                |  0.98         - M       High    brake wear
+    61  0.31  +11.3  1.13 | brake wear +retest note                |  1.01         - M       High    brake wear
+    62  0.32  +12.4  1.24 | brake wear +retest note                |  1.06         - M       High    brake wear
+    63  0.33  +17.2  1.72 | brake wear                             |  1.19         - M       High    brake wear
+    64  0.34  +13.0  1.30 | brake wear                             |  1.21         - M       High    brake wear
+    65  0.35   +7.6  0.76 | brake wear +retest note                |  1.12         - M       High    brake wear
+    66  0.36  +12.8  1.28 | brake wear                             |  1.15         - M       High    brake wear
+    67  0.37  +12.9  1.29 | brake wear                             |  1.18         - M       High    brake wear
+    68  0.38  +11.6  1.16 | brake wear +retest note                |  1.18         - M       High    brake wear
+    69  0.39  +14.7  1.47 | brake wear                             |  1.24         - M       High    brake wear
+    70  0.40   +9.7  0.97 | brake wear +retest note                |  1.18         - M       High    brake wear
+    71  0.41  +13.6  1.36 | brake wear                             |  1.22         - M       High    brake wear
+    72  0.42  +19.5  1.95 | brake wear                             |  1.36         - M       High    brake wear
+    73  0.43  +18.3  1.83 | brake wear                             |  1.46         - M       High    brake wear
+    74  0.44  +20.5  2.05 | brake wear                             |  1.57         - F       Urgent  brake wear
+    75  0.45  +22.8  2.28 | brake wear                             |  1.72         - F       Urgent  brake wear
+    76  0.46  +12.3  1.23 | brake wear +retest note                |  1.62         - F       Urgent  brake wear
+    77  0.47  +12.0  1.20 | brake wear +retest note                |  1.53         - F       Urgent  brake wear
+    78  0.48   +9.5  0.95 | brake wear +retest note                |  1.42         - F       Urgent  brake wear
+    79  0.49  +15.4  1.54 | brake wear                             |  1.44         - F       Urgent  brake wear
+    80  0.50  +20.1  2.01 | brake wear                             |  1.56         - F       Urgent  brake wear
+
+   records of that run:
+     R0098 machine opened t=46 'brake wear' priority Urgent who: shift manager + safety officer (operator makes the machine safe at once)
+        t=46: opened: brake wear, NE 107 M, priority Medium
+        t=53: trend warning confirmed as alarm
+        t=53: priority up Medium -> High (NE 107 M)
+        t=74: priority up High -> Urgent (NE 107 F)
+
+   escalation without acknowledgement (example record, Medium, opened t=0 h):
+     t=  24 h  overdue -> escalated: False;  priority now Medium, who: CM engineer
+     t=  80 h  overdue -> escalated: True;  priority now High, who: CM engineer (condition-monitoring engineer)
+     t=  90 h  overdue -> escalated: True;  priority now Urgent, who: shift manager + safety officer (operator makes the machine safe at once)
+     t= 200 h  overdue -> escalated: False;  priority now Urgent, who: shift manager + safety officer (operator makes the machine safe at once)
+     acknowledged at 200 h; further escalation: False
+
+ladder (example): Urgent: shift manager + safety officer (operator makes the machine safe at once) within 0.25 h; High: CM engineer (condition-monitoring engineer) within 4 h; Medium: CM engineer within 72 h; Low: CM engineer weekly review list within 168 h

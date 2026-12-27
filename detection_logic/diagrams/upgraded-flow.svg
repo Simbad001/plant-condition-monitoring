@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 606" width="100%" style="max-width:960px;font-family:Segoe UI,Arial,Helvetica,sans-serif" role="img" aria-label="Upgraded detection, evaluation and escalation chain"><title>Upgraded detection, evaluation and escalation chain</title><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs><rect width="960" height="606" fill="#ffffff"/><rect x="30" y="20" width="560" height="62" rx="8" fill="#e8f0fe" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="40" font-size="14" font-weight="600" fill="#1f2933">DA  data acquisition</text>
+<text x="40" y="58" font-size="12" fill="#52606d">module simulate() + features()</text>
+<text x="40" y="74" font-size="12" fill="#52606d">unchanged, imported read-only</text>
+<line x1="310" y1="82" x2="310" y2="100" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="100" width="560" height="94" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="120" font-size="14" font-weight="600" fill="#1f2933">DM  data manipulation</text>
+<text x="40" y="138" font-size="12" fill="#52606d">validity gate: missing, out of range (&gt; 15 x alert),</text>
+<text x="40" y="154" font-size="12" fill="#52606d">flat-line (3 identical), flags from 10.1</text>
+<text x="40" y="170" font-size="12" fill="#52606d">robust baseline: median / MAD of 100 healthy runs</text>
+<text x="40" y="186" font-size="12" fill="#52606d">r = change / alert  (found by probing detect())</text>
+<line x1="310" y1="194" x2="310" y2="212" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="212" width="560" height="78" rx="8" fill="#fef7e0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="232" font-size="14" font-weight="600" fill="#1f2933">SD  state detection</text>
+<text x="40" y="250" font-size="12" fill="#52606d">module detect() on cleaned data - its rules unchanged</text>
+<text x="40" y="266" font-size="12" fill="#52606d">persistence: raise at 3 of 5, clear at health &gt;= 0.8 x 3</text>
+<text x="40" y="282" font-size="12" fill="#52606d">safety feature: retest at once - confirm or discard</text>
+<line x1="310" y1="290" x2="310" y2="308" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="308" width="560" height="78" rx="8" fill="#fce8e6" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="328" font-size="14" font-weight="600" fill="#1f2933">HA  health assessment</text>
+<text x="40" y="346" font-size="12" fill="#52606d">fault name = module rule (majority of last 5)</text>
+<text x="40" y="362" font-size="12" fill="#52606d">confidence = consistency x evidence x margin</text>
+<text x="40" y="378" font-size="12" fill="#52606d">NE 107 status  F / C / S / M / N</text>
+<line x1="310" y1="386" x2="310" y2="404" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="404" width="560" height="78" rx="8" fill="#f3e8fd" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="424" font-size="14" font-weight="600" fill="#1f2933">PA  prognostics</text>
+<text x="40" y="442" font-size="12" fill="#52606d">EWMA of r, CUSUM onset, trend fit (last 20)</text>
+<text x="40" y="458" font-size="12" fill="#52606d">warning when alert expected within 30 days</text>
+<text x="40" y="474" font-size="12" fill="#52606d">time to alert and alarm (2 x alert), 80 % band</text>
+<line x1="310" y1="482" x2="310" y2="500" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="500" width="560" height="78" rx="8" fill="#e0f2f1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="520" font-size="14" font-weight="600" fill="#1f2933">AG  advisory generation</text>
+<text x="40" y="538" font-size="12" fill="#52606d">priority = (criticality + safety) x urgency</text>
+<text x="40" y="554" font-size="12" fill="#52606d">one record per machine: who, by when, action,</text>
+<text x="40" y="570" font-size="12" fill="#52606d">safety retest; ack, shelve, step up if overdue</text>
+<text x="620" y="34" font-size="14" font-weight="600" fill="#1f2933">NAMUR NE 107 status (used here)</text>
+<rect x="620" y="50" width="26" height="20" rx="4" fill="#d93025"/>
+<text x="633" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">F</text>
+<text x="656" y="65" font-size="12" fill="#1f2933">failure: alarm (2 x alert) or stop fault</text>
+<rect x="620" y="78" width="26" height="20" rx="4" fill="#f29900"/>
+<text x="633" y="93" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<text x="656" y="93" font-size="12" fill="#1f2933">check function: sensor invalid / retest</text>
+<rect x="620" y="106" width="26" height="20" rx="4" fill="#f9ab00"/>
+<text x="633" y="121" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">S</text>
+<text x="656" y="121" font-size="12" fill="#1f2933">out of specification: process cause</text>
+<rect x="620" y="134" width="26" height="20" rx="4" fill="#1a73e8"/>
+<text x="633" y="149" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">M</text>
+<text x="656" y="149" font-size="12" fill="#1f2933">maintenance required: alert or trend</text>
+<rect x="620" y="162" width="26" height="20" rx="4" fill="#188038"/>
+<text x="633" y="177" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">N</text>
+<text x="656" y="177" font-size="12" fill="#1f2933">normal</text>
+<rect x="620" y="200" width="320" height="150" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="630" y="220" font-size="14" font-weight="600" fill="#1f2933">Record (escalation output)</text>
+<text x="630" y="238" font-size="12" fill="#52606d">machine, fault, NE 107 status</text>
+<text x="630" y="254" font-size="12" fill="#52606d">priority Urgent / High / Medium / Low</text>
+<text x="630" y="270" font-size="12" fill="#52606d">who + respond within (hours)</text>
+<text x="630" y="286" font-size="12" fill="#52606d">action (from machine-catalogue.csv)</text>
+<text x="630" y="302" font-size="12" fill="#52606d">safety retest, confidence</text>
+<text x="630" y="318" font-size="12" fill="#52606d">time to alarm, related faults</text>
+<rect x="620" y="370" width="320" height="96" rx="8" fill="#fff8e1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="630" y="390" font-size="14" font-weight="600" fill="#1f2933">Sensor record (separate)</text>
+<text x="630" y="408" font-size="12" fill="#52606d">who: I&amp;C technician (see 10.1)</text>
+<text x="630" y="424" font-size="12" fill="#52606d">reading replaced by baseline</text>
+<text x="630" y="440" font-size="12" fill="#52606d">lists the faults that are now blind</text>
+<text x="620" y="490" font-size="12" fill="#52606d">Layers after ISO 13374 / MIMOSA OSA-CBM.</text>
+<text x="620" y="506" font-size="12" fill="#52606d">All limits and roles are example values.</text></svg>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detect, evaluate, escalate - how it works and the upgrade</title><style>
+body{margin:0;background:#f8f9fa;color:#1f2933;font:16px/1.55 'Segoe UI',Arial,Helvetica,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px}
+h1{font-size:28px;margin:8px 0 4px} h2{font-size:21px;margin:36px 0 8px;border-bottom:2px solid #e4e7eb;padding-bottom:4px}
+.lead{font-size:18px;color:#3e4c59} .card{background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff} th,td{border:1px solid #e4e7eb;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f3f4} .chip{display:inline-block;min-width:20px;text-align:center;color:#fff;font-weight:700;border-radius:4px;padding:0 5px}
+.note{font-size:14px;color:#52606d} .steps li{margin:8px 0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}} .tbl-wrap{overflow-x:auto}
+</style></head>
+<body><main>
+<h1>Detect &rarr; evaluate &rarr; escalate</h1>
+<p class="lead">How a machine fault is found, named and passed on in the Plant Condition Monitoring modules today, and what the upgrade adds.
+Simulated data only. Limits, criticality and response times are <b>example</b> values.</p>
+
+<div class="grid">
+<div class="card"><b>Today, in one breath</b><br>Each reading is compared with a healthy average and turned into a 0&ndash;1 health score
+(0.7 = at the alert). The worst score decides. Below 0.7, a fixed rule list picks one fault name and writes the action into the message.
+Then it stops: no alarm level, no priority, no person, no deadline. One noisy sample is enough.</div>
+<div class="card"><b>Upgrade, in one breath</b><br>Check the sensor first. Use a sturdier reference. Believe a fault only after 3 of 5 samples
+(safety readings: retest at once). Watch the trend and say <i>when</i>. Give a confidence. Turn the result into a status, a priority and a
+named person with a deadline, who is reminded if nobody reacts.</div>
+</div>
+
+<h2>1. Current pipeline (inside every module)</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 664" width="100%" style="max-width:960px;font-family:Segoe UI,Arial,Helvetica,sans-serif" role="img" aria-label="Current detection flow in each machine module"><title>Current detection flow in each machine module</title><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs><rect width="960" height="664" fill="#ffffff"/><rect x="30" y="20" width="470" height="58" rx="8" fill="#e8f0fe" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="40" font-size="14" font-weight="600" fill="#1f2933">1  simulate() + features()</text>
+<text x="40" y="58" font-size="12" fill="#52606d">7-10 features per sample (daily or per-shift average, example)</text>
+<line x1="265.0" y1="78" x2="265.0" y2="98" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="98" width="470" height="58" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="118" font-size="14" font-weight="600" fill="#1f2933">2  change = reading - baseline</text>
+<text x="40" y="136" font-size="12" fill="#52606d">baseline = mean of 5 healthy runs, one fixed reference</text>
+<line x1="265.0" y1="156" x2="265.0" y2="176" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="176" width="470" height="58" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="196" font-size="14" font-weight="600" fill="#1f2933">3  health per feature = 1 - 0.3 x change / alert</text>
+<text x="40" y="214" font-size="12" fill="#52606d">clipped 0..1;  at the alert h = 0.7;  h = 0 at 3.3 x alert</text>
+<line x1="265.0" y1="234" x2="265.0" y2="254" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="254" width="470" height="58" rx="8" fill="#fef7e0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="274" font-size="14" font-weight="600" fill="#1f2933">4  overall health = the lowest feature health</text>
+<text x="40" y="292" font-size="12" fill="#52606d">&#x27;worst&#x27; = that feature;  each sample judged on its own</text>
+<line x1="265.0" y1="312" x2="265.0" y2="332" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<polygon points="265.0,332 385.0,366 265.0,400 145.0,366" fill="#fef7e0" stroke="#9aa5b1"/>
+<text x="265.0" y="371" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2933">health &lt; 0.7 ?</text>
+<line x1="145.0" y1="366" x2="70" y2="366" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<text x="76" y="358" font-size="12" fill="#52606d">no</text>
+<rect x="10" y="376" width="120" height="40" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="20" y="396" font-size="13" font-weight="600" fill="#1f2933">&quot;none&quot;</text>
+<text x="20" y="414" font-size="12" fill="#52606d">green</text>
+<line x1="265.0" y1="400" x2="265.0" y2="424" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/><text x="271.0" y="416.0" font-size="12" fill="#52606d">yes</text>
+<rect x="30" y="424" width="470" height="126" rx="8" fill="#fce8e6" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="444" font-size="14" font-weight="600" fill="#1f2933">5  ordered if / elif rule list - first match wins</text>
+<text x="40" y="462" font-size="12" fill="#52606d">a  type check first (EXTRA feature of the machine type)</text>
+<text x="40" y="478" font-size="12" fill="#52606d">b  safety-related checks (e.g. thermal runaway, limit switch)</text>
+<text x="40" y="494" font-size="12" fill="#52606d">c  rank rules: the worse of two readings names it (RANK_)</text>
+<text x="40" y="510" font-size="12" fill="#52606d">d  hints for mild cases (e.g. WEAK_HINT 12 mV)</text>
+<text x="40" y="526" font-size="12" fill="#52606d">e  remaining faults in fixed order</text>
+<text x="40" y="542" font-size="12" fill="#52606d">f  else  &#x27;unclear: analyst review&#x27;</text>
+<line x1="265.0" y1="550" x2="265.0" y2="570" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="570" width="470" height="74" rx="8" fill="#e0f2f1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="590" font-size="14" font-weight="600" fill="#1f2933">6  message = fault name + numbers + action</text>
+<text x="40" y="608" font-size="12" fill="#52606d">+ near-alert note on some safety checks (1.0-1.5 x alert):</text>
+<text x="40" y="624" font-size="12" fill="#52606d">  &#x27;repeat the ... check at once to confirm&#x27;</text>
+<text x="40" y="640" font-size="12" fill="#52606d">return dict(health, fault, worst)</text>
+<rect x="540" y="20" width="400" height="112" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="550" y="40" font-size="14" font-weight="600" fill="#1f2933">machine-catalogue.csv (not read by code)</text>
+<text x="550" y="58" font-size="12" fill="#52606d">alert_limit  - same value as in the code</text>
+<text x="550" y="74" font-size="12" fill="#52606d">alarm_limit  - text only (e.g. &#x27;Maker limit&#x27;)</text>
+<text x="550" y="90" font-size="12" fill="#52606d">action       - also written into the message</text>
+<text x="550" y="106" font-size="12" fill="#52606d">no criticality, priority, role or time</text>
+<rect x="540" y="150" width="400" height="194" rx="8" fill="#fff4f2" stroke="#d93025" stroke-width="1.2"/>
+<text x="550" y="170" font-size="14" font-weight="600" fill="#1f2933">What does not exist (escalation stops here)</text>
+<text x="550" y="188" font-size="12" fill="#52606d">no persistence or debounce - one noisy sample = fault</text>
+<text x="550" y="204" font-size="12" fill="#52606d">no hysteresis - flips on/off near the alert</text>
+<text x="550" y="220" font-size="12" fill="#52606d">no trend or rate of change</text>
+<text x="550" y="236" font-size="12" fill="#52606d">no confidence, no second candidate</text>
+<text x="550" y="252" font-size="12" fill="#52606d">no time to alarm / remaining life</text>
+<text x="550" y="268" font-size="12" fill="#52606d">alarm level not used - alert and alarm look alike</text>
+<text x="550" y="284" font-size="12" fill="#52606d">no priority, no roles, no response time</text>
+<text x="550" y="300" font-size="12" fill="#52606d">no acknowledgement, shelving or escalation</text>
+<text x="550" y="316" font-size="12" fill="#52606d">no sensor-validity check (stuck sensor = fault)</text>
+<text x="550" y="332" font-size="12" fill="#52606d">no plant roll-up (README line only)</text></svg>
+<p class="note">Traced cases: a 9.5 weak cell with a 41 mV spread gives health 0.59 &rarr; "weak cell". At 19 mV it is health 0.81 &rarr; "none",
+and nothing records that it is growing. On 8.6, filter dP health 0.52 and particle code health 0.60: the rank rule names "filter clogging", with no confidence
+given although the margin is only 0.08. Details in current-logic.md.</p>
+
+<h2>2. Upgraded pipeline (cm_engine wraps the module; its rules stay)</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 606" width="100%" style="max-width:960px;font-family:Segoe UI,Arial,Helvetica,sans-serif" role="img" aria-label="Upgraded detection, evaluation and escalation chain"><title>Upgraded detection, evaluation and escalation chain</title><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs><rect width="960" height="606" fill="#ffffff"/><rect x="30" y="20" width="560" height="62" rx="8" fill="#e8f0fe" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="40" font-size="14" font-weight="600" fill="#1f2933">DA  data acquisition</text>
+<text x="40" y="58" font-size="12" fill="#52606d">module simulate() + features()</text>
+<text x="40" y="74" font-size="12" fill="#52606d">unchanged, imported read-only</text>
+<line x1="310" y1="82" x2="310" y2="100" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="100" width="560" height="94" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="120" font-size="14" font-weight="600" fill="#1f2933">DM  data manipulation</text>
+<text x="40" y="138" font-size="12" fill="#52606d">validity gate: missing, out of range (&gt; 15 x alert),</text>
+<text x="40" y="154" font-size="12" fill="#52606d">flat-line (3 identical), flags from 10.1</text>
+<text x="40" y="170" font-size="12" fill="#52606d">robust baseline: median / MAD of 100 healthy runs</text>
+<text x="40" y="186" font-size="12" fill="#52606d">r = change / alert  (found by probing detect())</text>
+<line x1="310" y1="194" x2="310" y2="212" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="212" width="560" height="78" rx="8" fill="#fef7e0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="232" font-size="14" font-weight="600" fill="#1f2933">SD  state detection</text>
+<text x="40" y="250" font-size="12" fill="#52606d">module detect() on cleaned data - its rules unchanged</text>
+<text x="40" y="266" font-size="12" fill="#52606d">persistence: raise at 3 of 5, clear at health &gt;= 0.8 x 3</text>
+<text x="40" y="282" font-size="12" fill="#52606d">safety feature: retest at once - confirm or discard</text>
+<line x1="310" y1="290" x2="310" y2="308" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="308" width="560" height="78" rx="8" fill="#fce8e6" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="328" font-size="14" font-weight="600" fill="#1f2933">HA  health assessment</text>
+<text x="40" y="346" font-size="12" fill="#52606d">fault name = module rule (majority of last 5)</text>
+<text x="40" y="362" font-size="12" fill="#52606d">confidence = consistency x evidence x margin</text>
+<text x="40" y="378" font-size="12" fill="#52606d">NE 107 status  F / C / S / M / N</text>
+<line x1="310" y1="386" x2="310" y2="404" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="404" width="560" height="78" rx="8" fill="#f3e8fd" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="424" font-size="14" font-weight="600" fill="#1f2933">PA  prognostics</text>
+<text x="40" y="442" font-size="12" fill="#52606d">EWMA of r, CUSUM onset, trend fit (last 20)</text>
+<text x="40" y="458" font-size="12" fill="#52606d">warning when alert expected within 30 days</text>
+<text x="40" y="474" font-size="12" fill="#52606d">time to alert and alarm (2 x alert), 80 % band</text>
+<line x1="310" y1="482" x2="310" y2="500" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah2)"/>
+<rect x="30" y="500" width="560" height="78" rx="8" fill="#e0f2f1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="520" font-size="14" font-weight="600" fill="#1f2933">AG  advisory generation</text>
+<text x="40" y="538" font-size="12" fill="#52606d">priority = (criticality + safety) x urgency</text>
+<text x="40" y="554" font-size="12" fill="#52606d">one record per machine: who, by when, action,</text>
+<text x="40" y="570" font-size="12" fill="#52606d">safety retest; ack, shelve, step up if overdue</text>
+<text x="620" y="34" font-size="14" font-weight="600" fill="#1f2933">NAMUR NE 107 status (used here)</text>
+<rect x="620" y="50" width="26" height="20" rx="4" fill="#d93025"/>
+<text x="633" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">F</text>
+<text x="656" y="65" font-size="12" fill="#1f2933">failure: alarm (2 x alert) or stop fault</text>
+<rect x="620" y="78" width="26" height="20" rx="4" fill="#f29900"/>
+<text x="633" y="93" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<text x="656" y="93" font-size="12" fill="#1f2933">check function: sensor invalid / retest</text>
+<rect x="620" y="106" width="26" height="20" rx="4" fill="#f9ab00"/>
+<text x="633" y="121" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">S</text>
+<text x="656" y="121" font-size="12" fill="#1f2933">out of specification: process cause</text>
+<rect x="620" y="134" width="26" height="20" rx="4" fill="#1a73e8"/>
+<text x="633" y="149" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">M</text>
+<text x="656" y="149" font-size="12" fill="#1f2933">maintenance required: alert or trend</text>
+<rect x="620" y="162" width="26" height="20" rx="4" fill="#188038"/>
+<text x="633" y="177" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">N</text>
+<text x="656" y="177" font-size="12" fill="#1f2933">normal</text>
+<rect x="620" y="200" width="320" height="150" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="630" y="220" font-size="14" font-weight="600" fill="#1f2933">Record (escalation output)</text>
+<text x="630" y="238" font-size="12" fill="#52606d">machine, fault, NE 107 status</text>
+<text x="630" y="254" font-size="12" fill="#52606d">priority Urgent / High / Medium / Low</text>
+<text x="630" y="270" font-size="12" fill="#52606d">who + respond within (hours)</text>
+<text x="630" y="286" font-size="12" fill="#52606d">action (from machine-catalogue.csv)</text>
+<text x="630" y="302" font-size="12" fill="#52606d">safety retest, confidence</text>
+<text x="630" y="318" font-size="12" fill="#52606d">time to alarm, related faults</text>
+<rect x="620" y="370" width="320" height="96" rx="8" fill="#fff8e1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="630" y="390" font-size="14" font-weight="600" fill="#1f2933">Sensor record (separate)</text>
+<text x="630" y="408" font-size="12" fill="#52606d">who: I&amp;C technician (see 10.1)</text>
+<text x="630" y="424" font-size="12" fill="#52606d">reading replaced by baseline</text>
+<text x="630" y="440" font-size="12" fill="#52606d">lists the faults that are now blind</text>
+<text x="620" y="490" font-size="12" fill="#52606d">Layers after ISO 13374 / MIMOSA OSA-CBM.</text>
+<text x="620" y="506" font-size="12" fill="#52606d">All limits and roles are example values.</text></svg>
+
+<h2>3. Escalation ladder</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 456" width="100%" style="max-width:900px;font-family:Segoe UI,Arial,Helvetica,sans-serif" role="img" aria-label="Escalation ladder (example)"><title>Escalation ladder (example)</title><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs><rect width="900" height="456" fill="#ffffff"/><rect x="30" y="20" width="120" height="58" rx="8" fill="#d93025"/>
+<text x="90" y="55" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Urgent</text>
+<rect x="160" y="20" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="40" font-size="14" font-weight="600" fill="#1f2933">shift manager + safety officer  -  respond within 15 min</text>
+<text x="170" y="58" font-size="12" fill="#52606d">operator makes safe; emergency work order; restart after safety retest</text>
+<rect x="30" y="94" width="120" height="58" rx="8" fill="#e8710a"/>
+<text x="90" y="129" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">High</text>
+<rect x="160" y="94" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="114" font-size="14" font-weight="600" fill="#1f2933">CM engineer  -  respond within 4 h</text>
+<text x="170" y="132" font-size="12" fill="#52606d">confirm; planner raises work order within 24 h</text>
+<path d="M 740 123 C 780 123, 780 49, 740 49" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#ah3)"/>
+<rect x="30" y="168" width="120" height="58" rx="8" fill="#f9ab00"/>
+<text x="90" y="203" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Medium</text>
+<rect x="160" y="168" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="188" font-size="14" font-weight="600" fill="#1f2933">CM engineer  -  respond within 3 days</text>
+<text x="170" y="206" font-size="12" fill="#52606d">planned into the next stop</text>
+<path d="M 740 197 C 780 197, 780 123, 740 123" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#ah3)"/>
+<rect x="30" y="242" width="120" height="58" rx="8" fill="#1a73e8"/>
+<text x="90" y="277" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Low</text>
+<rect x="160" y="242" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="262" font-size="14" font-weight="600" fill="#1f2933">CM engineer weekly list  -  respond within 1 week</text>
+<text x="170" y="280" font-size="12" fill="#52606d">watch the trend</text>
+<path d="M 740 271 C 780 271, 780 197, 740 197" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#ah3)"/>
+<text x="788" y="140" font-size="12" fill="#52606d">not acknowledged</text>
+<text x="788" y="156" font-size="12" fill="#52606d">in time: one rung up</text>
+<rect x="30" y="322" width="690" height="46" rx="8" fill="#fff8e1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="342" font-size="14" font-weight="600" fill="#1f2933">Sensor invalid (NE 107 C): I&amp;C technician</text>
+<text x="40" y="360" font-size="12" fill="#52606d">priority Low to Medium by machine criticality; High if a safety reading is blind</text>
+<rect x="30" y="380" width="690" height="62" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="400" font-size="14" font-weight="600" fill="#1f2933">Priority = consequence x urgency  (example)</text>
+<text x="40" y="418" font-size="12" fill="#52606d">consequence: criticality A 3 / B 2 / C 1, +1 if safety;  urgency: F 3, alert with safety or alarm &lt;= 14 days 2, else 1</text>
+<text x="40" y="434" font-size="12" fill="#52606d">Urgent &gt;= 9,  High &gt;= 6,  Medium &gt;= 2,  else Low</text></svg>
+
+<h2>4. Worked example: 7.4 crane brake slowly wearing (demo, seed 0)</h2>
+<p>The stopping distance grows from day 30. Without noise it would cross the 10 mm alert on day 55. Each row is one day.
+<i>r</i> = change &divide; alert (1.00 = at the alert). EWMA = smoothed r.</p>
+
+<ol class="steps">
+<li><b>Day 42.</b> One brake test reads <b>+11.4 mm</b> (r = 1.14, past the 10 mm alert).
+ <i>Today:</i> "brake wear" plus a note to repeat the test. <i>Upgrade:</i> brake distance is a safety reading, so the engine retests at once.
+ The retest stays under the alert, so it is logged and no alarm is raised.</li>
+<li><b>Day 46.</b> The smoothed value (EWMA) reaches 0.57 and the 20-day trend is clearly rising.
+ The engine forecasts the alert in about <b>4 days (3&ndash;6)</b>.
+ Status <span class="chip" style="background:#1a73e8">M</span> trend warning, priority <b>Medium</b>: CM engineer within 72 h. Record R0098 opened.</li>
+<li><b>Day 53.</b> Another reading of +10.4 mm, and the retest repeats it: <b>confirmed at once</b>.
+ Same record, now <span class="chip" style="background:#1a73e8">M</span> confirmed, priority <b>High</b> (crane = A, brake = safety): CM engineer within 4 h,
+ work order within 24 h. Action from the catalogue: "Adjust or reline brake; retest with rated load".</li>
+<li><b>Day 74.</b> The change passes 2 &times; alert (20 mm, example alarm). Status <span class="chip" style="background:#d93025">F</span>, priority
+ <b>Urgent</b>: shift manager and safety officer within 15 min. The hoist is made safe.</li>
+<li><b>Meanwhile, today's logic</b> switched its alarm on <b>5 times</b> between day 40 and day 80.
+ It never said how soon, who should act, or that 24 mm is worse than 11 mm.</li>
+</ol>
+<div class="tbl-wrap"><table><thead><tr><th>day</th><th>change mm</th><th>r</th><th>today&#x27;s logic</th><th>EWMA</th><th>alert in (days)</th><th>status</th><th>priority</th><th>upgrade events</th></tr></thead><tbody><tr><td>40</td><td>+5.6</td><td>0.56</td><td>none</td><td>0.18</td><td></td><td><span class="chip" style="background:#188038">N</span></td><td></td><td></td></tr><tr><td>41</td><td>-0.0</td><td>-0.00</td><td>none</td><td>0.15</td><td></td><td><span class="chip" style="background:#188038">N</span></td><td></td><td></td></tr><tr><td>42</td><td>+11.4</td><td>1.14</td><td>brake wear +retest note</td><td>0.34</td><td></td><td><span class="chip" style="background:#188038">N</span></td><td></td><td>safety retest did not repeat the reading: logged, no alarm</td></tr><tr><td>43</td><td>+6.5</td><td>0.65</td><td>none</td><td>0.40</td><td></td><td><span class="chip" style="background:#188038">N</span></td><td></td><td></td></tr><tr><td>44</td><td>-1.5</td><td>-0.15</td><td>none</td><td>0.29</td><td></td><td><span class="chip" style="background:#188038">N</span></td><td></td><td></td></tr><tr><td>45</td><td>+8.4</td><td>0.84</td><td>brake wear +retest note</td><td>0.40</td><td></td><td><span class="chip" style="background:#188038">N</span></td><td></td><td></td></tr><tr><td>46</td><td>+12.3</td><td>1.23</td><td>brake wear +retest note</td><td>0.57</td><td>4 (3-6)</td><td><span class="chip" style="background:#1a73e8">M</span></td><td>Medium</td><td>safety retest did not repeat the reading: logged, no alarm; record R0098 opened</td></tr><tr><td>47</td><td>+10.7</td><td>1.07</td><td>brake wear +retest note</td><td>0.67</td><td>2 (1-2)</td><td><span class="chip" style="background:#1a73e8">M</span></td><td>Medium</td><td>safety retest did not repeat the reading: logged, no alarm</td></tr><tr><td>48</td><td>+1.4</td><td>0.14</td><td>none</td><td>0.56</td><td>3 (2-4)</td><td><span class="chip" style="background:#1a73e8">M</span></td><td>Medium</td><td></td></tr><tr><td>49</td><td>+8.9</td><td>0.89</td><td>brake wear +retest note</td><td>0.63</td><td>2 (2-3)</td><td><span class="chip" style="background:#1a73e8">M</span></td><td>Medium</td><td></td></tr><tr><td>50</td><td>+6.5</td><td>0.65</td><td>none</td><td>0.63</td><td>3 (2-4)</td><td><span class="chip" style="background:#1a73e8">M</span></td><td>Medium</td><td></td></tr><tr><td>51</td><td>+6.8</td><td>0.68</td><td>none</td><td>0.64</td><td>2 (2-4)</td><td><span class="chip" style="background:#1a73e8">M</span></td><td>Medium</td><td></td></tr><tr><td>52</td><td>+12.0</td><td>1.20</td><td>brake wear +retest note</td><td>0.75</td><td>1 (1-1)</td><td><span class="chip" style="background:#1a73e8">M</span></td><td>Medium</td><td>safety retest did not repeat the reading: logged, no alarm</td></tr><tr><td>53</td><td>+10.4</td><td>1.04</td><td>brake wear +retest note</td><td>0.81</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td>safety retest repeated the reading: confirmed at once</td></tr><tr><td>54</td><td>+6.1</td><td>0.61</td><td>none</td><td>0.77</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>55</td><td>+6.4</td><td>0.64</td><td>none</td><td>0.74</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>56</td><td>+7.1</td><td>0.71</td><td>none</td><td>0.74</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>57</td><td>+12.8</td><td>1.28</td><td>brake wear</td><td>0.85</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>58</td><td>+8.4</td><td>0.84</td><td>brake wear +retest note</td><td>0.84</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>59</td><td>+12.2</td><td>1.22</td><td>brake wear +retest note</td><td>0.92</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>60</td><td>+12.4</td><td>1.24</td><td>brake wear +retest note</td><td>0.98</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>61</td><td>+11.3</td><td>1.13</td><td>brake wear +retest note</td><td>1.01</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>62</td><td>+12.4</td><td>1.24</td><td>brake wear +retest note</td><td>1.06</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>63</td><td>+17.2</td><td>1.72</td><td>brake wear</td><td>1.19</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>64</td><td>+13.0</td><td>1.30</td><td>brake wear</td><td>1.21</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>65</td><td>+7.6</td><td>0.76</td><td>brake wear +retest note</td><td>1.12</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>66</td><td>+12.8</td><td>1.28</td><td>brake wear</td><td>1.15</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>67</td><td>+12.9</td><td>1.29</td><td>brake wear</td><td>1.18</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>68</td><td>+11.6</td><td>1.16</td><td>brake wear +retest note</td><td>1.18</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>69</td><td>+14.7</td><td>1.47</td><td>brake wear</td><td>1.24</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>70</td><td>+9.7</td><td>0.97</td><td>brake wear +retest note</td><td>1.18</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>71</td><td>+13.6</td><td>1.36</td><td>brake wear</td><td>1.22</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>72</td><td>+19.5</td><td>1.95</td><td>brake wear</td><td>1.36</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>73</td><td>+18.3</td><td>1.83</td><td>brake wear</td><td>1.46</td><td></td><td><span class="chip" style="background:#1a73e8">M</span></td><td>High</td><td></td></tr><tr><td>74</td><td>+20.5</td><td>2.05</td><td>brake wear</td><td>1.57</td><td></td><td><span class="chip" style="background:#d93025">F</span></td><td>Urgent</td><td></td></tr><tr><td>75</td><td>+22.8</td><td>2.28</td><td>brake wear</td><td>1.72</td><td></td><td><span class="chip" style="background:#d93025">F</span></td><td>Urgent</td><td></td></tr><tr><td>76</td><td>+12.3</td><td>1.23</td><td>brake wear +retest note</td><td>1.62</td><td></td><td><span class="chip" style="background:#d93025">F</span></td><td>Urgent</td><td></td></tr></tbody></table></div>
+
+<h2>5. Comparison over 3 machines &times; 10 runs each</h2>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>9.5 UPS battery</th><th>8.6 hydraulic unit</th><th>7.4 crane</th></tr></thead><tbody><tr><td>Healthy 200 days: false alarms</td><td>0 &rarr; 0</td><td>0 &rarr; 0</td><td>5 &rarr; 0</td></tr><tr><td>One-day spike: false alarms</td><td>10 &rarr; 0</td><td>10 &rarr; 0</td><td>13 &rarr; 0</td></tr><tr><td>Stuck sensor: samples wrongly named a machine fault (of 500)</td><td>500 &rarr; 0</td><td>500 &rarr; 0</td><td>500 &rarr; 0</td></tr><tr><td>Slow fault: alarm switched on (chatter)</td><td>30 &rarr; 10</td><td>31 &rarr; 10</td><td>44 &rarr; 10</td></tr><tr><td>Slow fault: first warning, days vs noise-free alert crossing (current &rarr; upgrade)</td><td>-0.9 &rarr; -3.1</td><td>-6.0 &rarr; -6.7</td><td>-13.0 &rarr; -6.1</td></tr><tr><td>Slow fault: upgrade confirmed alarm, days vs crossing</td><td>+3.2</td><td>+2.8</td><td>+0.4</td></tr><tr><td>Sudden fault: delay current &rarr; upgrade (days)</td><td>0 &rarr; 0 (safety retest)</td><td>0 &rarr; 2 (3 of 5)</td><td>0 &rarr; 0 (safety retest)</td></tr><tr><td>Correct fault name when alarmed</td><td>100 % &rarr; 100 %</td><td>100 % &rarr; 100 %</td><td>100 % &rarr; 100 %</td></tr></tbody></table></div>
+<p class="note">Where it does <b>not</b> help: fault names were already right. Confidence is not yet validated (no wrong names to test it on).
+Non-safety sudden faults are confirmed 2 days later (3 of 5). A stuck <i>safety</i> sensor would pass a retest that uses the same sensor,
+so the retest must be independent. The time to alarm is a straight line, not a full remaining-life model. Much of the crane's
+healthy false alarms came from the 5-run baseline itself. Full story in comparison.md.</p>
+
+<h2>6. Words used</h2>
+<p class="note">CM condition monitoring &middot; EWMA exponentially weighted moving average &middot; CUSUM cumulative sum &middot; MAD median absolute deviation &middot;
+NE 107 NAMUR status signals (F failure, C check function, S out of specification, M maintenance required) &middot; ISA-18.2 / IEC 62682 / EEMUA 191 alarm-management guides &middot;
+ISO 13374 CM data-processing layers &middot; I&amp;C instrument and control &middot; RUL remaining useful life.</p>
+</main></body></html>

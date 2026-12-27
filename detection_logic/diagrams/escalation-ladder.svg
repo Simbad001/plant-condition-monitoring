@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 456" width="100%" style="max-width:900px;font-family:Segoe UI,Arial,Helvetica,sans-serif" role="img" aria-label="Escalation ladder (example)"><title>Escalation ladder (example)</title><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs><rect width="900" height="456" fill="#ffffff"/><rect x="30" y="20" width="120" height="58" rx="8" fill="#d93025"/>
+<text x="90" y="55" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Urgent</text>
+<rect x="160" y="20" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="40" font-size="14" font-weight="600" fill="#1f2933">shift manager + safety officer  -  respond within 15 min</text>
+<text x="170" y="58" font-size="12" fill="#52606d">operator makes safe; emergency work order; restart after safety retest</text>
+<rect x="30" y="94" width="120" height="58" rx="8" fill="#e8710a"/>
+<text x="90" y="129" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">High</text>
+<rect x="160" y="94" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="114" font-size="14" font-weight="600" fill="#1f2933">CM engineer  -  respond within 4 h</text>
+<text x="170" y="132" font-size="12" fill="#52606d">confirm; planner raises work order within 24 h</text>
+<path d="M 740 123 C 780 123, 780 49, 740 49" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#ah3)"/>
+<rect x="30" y="168" width="120" height="58" rx="8" fill="#f9ab00"/>
+<text x="90" y="203" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Medium</text>
+<rect x="160" y="168" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="188" font-size="14" font-weight="600" fill="#1f2933">CM engineer  -  respond within 3 days</text>
+<text x="170" y="206" font-size="12" fill="#52606d">planned into the next stop</text>
+<path d="M 740 197 C 780 197, 780 123, 740 123" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#ah3)"/>
+<rect x="30" y="242" width="120" height="58" rx="8" fill="#1a73e8"/>
+<text x="90" y="277" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Low</text>
+<rect x="160" y="242" width="560" height="58" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="170" y="262" font-size="14" font-weight="600" fill="#1f2933">CM engineer weekly list  -  respond within 1 week</text>
+<text x="170" y="280" font-size="12" fill="#52606d">watch the trend</text>
+<path d="M 740 271 C 780 271, 780 197, 740 197" fill="none" stroke="#1f2933" stroke-width="1.4" marker-end="url(#ah3)"/>
+<text x="788" y="140" font-size="12" fill="#52606d">not acknowledged</text>
+<text x="788" y="156" font-size="12" fill="#52606d">in time: one rung up</text>
+<rect x="30" y="322" width="690" height="46" rx="8" fill="#fff8e1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="342" font-size="14" font-weight="600" fill="#1f2933">Sensor invalid (NE 107 C): I&amp;C technician</text>
+<text x="40" y="360" font-size="12" fill="#52606d">priority Low to Medium by machine criticality; High if a safety reading is blind</text>
+<rect x="30" y="380" width="690" height="62" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="400" font-size="14" font-weight="600" fill="#1f2933">Priority = consequence x urgency  (example)</text>
+<text x="40" y="418" font-size="12" fill="#52606d">consequence: criticality A 3 / B 2 / C 1, +1 if safety;  urgency: F 3, alert with safety or alarm &lt;= 14 days 2, else 1</text>
+<text x="40" y="434" font-size="12" fill="#52606d">Urgent &gt;= 9,  High &gt;= 6,  Medium &gt;= 2,  else Low</text></svg>

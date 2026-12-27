@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 664" width="100%" style="max-width:960px;font-family:Segoe UI,Arial,Helvetica,sans-serif" role="img" aria-label="Current detection flow in each machine module"><title>Current detection flow in each machine module</title><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs><rect width="960" height="664" fill="#ffffff"/><rect x="30" y="20" width="470" height="58" rx="8" fill="#e8f0fe" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="40" font-size="14" font-weight="600" fill="#1f2933">1  simulate() + features()</text>
+<text x="40" y="58" font-size="12" fill="#52606d">7-10 features per sample (daily or per-shift average, example)</text>
+<line x1="265.0" y1="78" x2="265.0" y2="98" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="98" width="470" height="58" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="118" font-size="14" font-weight="600" fill="#1f2933">2  change = reading - baseline</text>
+<text x="40" y="136" font-size="12" fill="#52606d">baseline = mean of 5 healthy runs, one fixed reference</text>
+<line x1="265.0" y1="156" x2="265.0" y2="176" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="176" width="470" height="58" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="196" font-size="14" font-weight="600" fill="#1f2933">3  health per feature = 1 - 0.3 x change / alert</text>
+<text x="40" y="214" font-size="12" fill="#52606d">clipped 0..1;  at the alert h = 0.7;  h = 0 at 3.3 x alert</text>
+<line x1="265.0" y1="234" x2="265.0" y2="254" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="254" width="470" height="58" rx="8" fill="#fef7e0" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="274" font-size="14" font-weight="600" fill="#1f2933">4  overall health = the lowest feature health</text>
+<text x="40" y="292" font-size="12" fill="#52606d">&#x27;worst&#x27; = that feature;  each sample judged on its own</text>
+<line x1="265.0" y1="312" x2="265.0" y2="332" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<polygon points="265.0,332 385.0,366 265.0,400 145.0,366" fill="#fef7e0" stroke="#9aa5b1"/>
+<text x="265.0" y="371" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2933">health &lt; 0.7 ?</text>
+<line x1="145.0" y1="366" x2="70" y2="366" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<text x="76" y="358" font-size="12" fill="#52606d">no</text>
+<rect x="10" y="376" width="120" height="40" rx="8" fill="#e6f4ea" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="20" y="396" font-size="13" font-weight="600" fill="#1f2933">&quot;none&quot;</text>
+<text x="20" y="414" font-size="12" fill="#52606d">green</text>
+<line x1="265.0" y1="400" x2="265.0" y2="424" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/><text x="271.0" y="416.0" font-size="12" fill="#52606d">yes</text>
+<rect x="30" y="424" width="470" height="126" rx="8" fill="#fce8e6" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="444" font-size="14" font-weight="600" fill="#1f2933">5  ordered if / elif rule list - first match wins</text>
+<text x="40" y="462" font-size="12" fill="#52606d">a  type check first (EXTRA feature of the machine type)</text>
+<text x="40" y="478" font-size="12" fill="#52606d">b  safety-related checks (e.g. thermal runaway, limit switch)</text>
+<text x="40" y="494" font-size="12" fill="#52606d">c  rank rules: the worse of two readings names it (RANK_)</text>
+<text x="40" y="510" font-size="12" fill="#52606d">d  hints for mild cases (e.g. WEAK_HINT 12 mV)</text>
+<text x="40" y="526" font-size="12" fill="#52606d">e  remaining faults in fixed order</text>
+<text x="40" y="542" font-size="12" fill="#52606d">f  else  &#x27;unclear: analyst review&#x27;</text>
+<line x1="265.0" y1="550" x2="265.0" y2="570" stroke="#1f2933" stroke-width="1.6" marker-end="url(#ah1)"/>
+<rect x="30" y="570" width="470" height="74" rx="8" fill="#e0f2f1" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="40" y="590" font-size="14" font-weight="600" fill="#1f2933">6  message = fault name + numbers + action</text>
+<text x="40" y="608" font-size="12" fill="#52606d">+ near-alert note on some safety checks (1.0-1.5 x alert):</text>
+<text x="40" y="624" font-size="12" fill="#52606d">  &#x27;repeat the ... check at once to confirm&#x27;</text>
+<text x="40" y="640" font-size="12" fill="#52606d">return dict(health, fault, worst)</text>
+<rect x="540" y="20" width="400" height="112" rx="8" fill="#fff" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="550" y="40" font-size="14" font-weight="600" fill="#1f2933">machine-catalogue.csv (not read by code)</text>
+<text x="550" y="58" font-size="12" fill="#52606d">alert_limit  - same value as in the code</text>
+<text x="550" y="74" font-size="12" fill="#52606d">alarm_limit  - text only (e.g. &#x27;Maker limit&#x27;)</text>
+<text x="550" y="90" font-size="12" fill="#52606d">action       - also written into the message</text>
+<text x="550" y="106" font-size="12" fill="#52606d">no criticality, priority, role or time</text>
+<rect x="540" y="150" width="400" height="194" rx="8" fill="#fff4f2" stroke="#d93025" stroke-width="1.2"/>
+<text x="550" y="170" font-size="14" font-weight="600" fill="#1f2933">What does not exist (escalation stops here)</text>
+<text x="550" y="188" font-size="12" fill="#52606d">no persistence or debounce - one noisy sample = fault</text>
+<text x="550" y="204" font-size="12" fill="#52606d">no hysteresis - flips on/off near the alert</text>
+<text x="550" y="220" font-size="12" fill="#52606d">no trend or rate of change</text>
+<text x="550" y="236" font-size="12" fill="#52606d">no confidence, no second candidate</text>
+<text x="550" y="252" font-size="12" fill="#52606d">no time to alarm / remaining life</text>
+<text x="550" y="268" font-size="12" fill="#52606d">alarm level not used - alert and alarm look alike</text>
+<text x="550" y="284" font-size="12" fill="#52606d">no priority, no roles, no response time</text>
+<text x="550" y="300" font-size="12" fill="#52606d">no acknowledgement, shelving or escalation</text>
+<text x="550" y="316" font-size="12" fill="#52606d">no sensor-validity check (stuck sensor = fault)</text>
+<text x="550" y="332" font-size="12" fill="#52606d">no plant roll-up (README line only)</text></svg>
