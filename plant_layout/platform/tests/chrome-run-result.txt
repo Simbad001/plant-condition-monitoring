@@ -1,0 +1,82 @@
+load: {"assets":31,"lines":16,"inline":29,"loops":6,"title":"Plant layout + condition monitoring planner"}
+pid: {"nodes":31,"inline":21,"lines":23,"checksShown":true,"paneLen":1869}
+run: {"editCount":51,"runCount":103,"tinted":103}
+markup: {"x":421,"y":212.071875,"x2":664}
+markupResult: {"marks":["text Note","line 17.0 m"],"drawn":2,"props":"Plain lineTextx start (east) my start (n"}
+undo: 1
+xlsx: {"version":"0.20.3","rows":[{"Tag":"P-101","Description":"Pump"}]}
+pdf: {"version":"3.11.174","pages":1,"tags":["E-102","V-777","C-101","P-101"]}
+ocr: {"seconds":3.167,"words":["P-101A 91","TT-201 91","100-CW-110-A1 92"],"kept":["P-101A","TT-201","100-CW-110-A1"]}
+{
+ "load": {
+  "assets": 31,
+  "lines": 16,
+  "inline": 29,
+  "loops": 6,
+  "title": "Plant layout + condition monitoring planner"
+ },
+ "pid": {
+  "nodes": 31,
+  "inline": 21,
+  "lines": 23,
+  "checksShown": true,
+  "paneLen": 1869
+ },
+ "run": {
+  "editCount": 51,
+  "runCount": 103,
+  "tinted": 103
+ },
+ "pidClick": {
+  "clicked": "VFD-101A",
+  "pane": "The P&ID is drawn from the same data as the layout: machines, plus lines, valves and instruments on lines and loops. Ope"
+ },
+ "markup": {
+  "x": 421,
+  "y": 212.071875,
+  "x2": 664
+ },
+ "markupResult": {
+  "marks": [
+   "text Note",
+   "line 17.0 m"
+  ],
+  "drawn": 2,
+  "props": "Plain lineTextx start (east) my start (n"
+ },
+ "undo": 1,
+ "xlsx": {
+  "version": "0.20.3",
+  "rows": [
+   {
+    "Tag": "P-101",
+    "Description": "Pump"
+   }
+  ]
+ },
+ "pdf": {
+  "version": "3.11.174",
+  "pages": 1,
+  "tags": [
+   "E-102",
+   "V-777",
+   "C-101",
+   "P-101"
+  ]
+ },
+ "ocr": {
+  "seconds": 3.167,
+  "words": [
+   "P-101A 91",
+   "TT-201 91",
+   "100-CW-110-A1 92"
+  ],
+  "kept": [
+   "P-101A",
+   "TT-201",
+   "100-CW-110-A1"
+  ]
+ },
+ "errors": [],
+ "warnings": []
+}

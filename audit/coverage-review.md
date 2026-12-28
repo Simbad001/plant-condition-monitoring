@@ -29,7 +29,7 @@ Date: 27 Dec 2026. I only read and reported. No project file or guide text was c
 
 ## Important caution about the reference list
 
-ISO 14224 is a paid standard, and I did not read its text. I built the reference list **from general engineering knowledge** of the ISO 14224 / OREDA failure-mode lists and the usual class-specific modes. The equipment-class names in the CSV are my best mapping. I am not sure about some of them: whether gearboxes, filters and vacuum pumps have their own class, and whether the class names are spelled exactly as in the edition you use. **Check the list and the class names against the real ISO 14224 text later.** I suggest adding one line to `Verification list.md` (I did not edit it).
+ISO 14224 is a paid standard, and I did not read its text. I built the reference list **from general engineering knowledge** of the ISO 14224 / OREDA failure-mode lists and the usual class-specific modes. The equipment-class names in the CSV are my best mapping. I am not sure about some of them: whether gearboxes, filters and vacuum pumps have their own class, and whether the class names are spelled exactly as in the edition you use. **Check the list and the class names against the real ISO 14224 text later.** One line should be added to the open-checks list (`docs/open-checks.md`).
 
 The coverage % also depends on how many modes I listed. It is a guide for comparing machines, not a measured value.
 

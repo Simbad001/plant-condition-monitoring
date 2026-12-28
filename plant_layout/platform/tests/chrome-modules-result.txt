@@ -1,0 +1,12 @@
+modules: {"rules":true,"dexpi":true,"assets":31}
+checks: {"heading":"P&ID checks (22 findings, 45 rules)","groups":45,"findings":22}
+dexpi: {"xmlLen":166929,"error":null,"eq":true}
+dexpiMenu: {"imp":true,"exp":true}
+pdfTrace: {"title":"Tags and lines found in the PDF (4 tags, 3 lines)","lines":3,"rows":["NEW-1 | traced line C-101 -> E-102 (confidence 9","NEW-2 | traced line C-101 -> P-101 (confidence 9","NEW-3 | traced line E-102 -> V-777 (confidence 9"]}
+dxfTrace: {"title":"Tags found in the DXF (33)","lines":12,"rows":["NEW-1 | traced line E-101 -> V-101 via FCV-101 (","NEW-2 | traced line E-102 -> P-103 (confidence 7","NEW-3 | traced line E-102 -> TK-103 (confidence ","NEW-4 | traced line K-101 -> C-101 via FCV-102, ","80-CW-101-A1 | traced line P-101 -> E-101 via NRV-101 (","NEW-5 | traced line P-102 -> TK-102 (confidence ","NEW-6 | traced line P-104 -> P-103 (confidence 7","NEW-7 | traced line P-104 -> TK-103 (confidence ","50-PW-201 | traced line TK-101 -> P-101 via HV-101 (","NEW-8 | traced line TK-102 -> (open end) (confid","NEW-9 | traced line V
+dxfApply: {"duplicateLineRows":0,"added":12,"withEnds":11,"cw":["P-101>E-101"]}
+symbols: {"module":true,"nodes":48,"inline":21}
+scanOcr: {"title":"Tags and lines found by OCR (16 tags, 8 to check, 5 lines)","tags":"FE-14 FE-15 FE-16 HV-1 HV-2 HV-6 HV-7 LAHH-91 LC-41 LSH-91 LT-4 LV-41 LY-91 SIG-10 SIG-6 SIG-7 SIG-8 SIG-9 TC-42 TT-42 TV-42","lines":5}
+labels: {"menu":6,"labels":581,"addedFirst":581,"addedSecond":0,"machineSheetCodes":44,"machines":44,"scanMachine":true,"scanPoint":"TR-01","scanPointTab":"plan","renameKeepsId":true,"roundTrip":581}
+live: {"menu":2,"acts":["added","added","added","added","added","older"],"rows":5,"cls":["live-warn","live-alert","live-warn","live-ok","live-none"],"matched":true,"unmatched":"not in this plan","staleRows":1,"trAge":"2.5 h no data","nfcButtons":0,"nfcNote":"Writing NFC tags needs Chrome on Android, with the planner o","escaped":true,"url":"ws://127.0.0.1:9001","state":"not connected","tagRead":{"status":"alert","planner":true,"ref":true,"scanBtn":false},"tagOpens":true}
+errors: []

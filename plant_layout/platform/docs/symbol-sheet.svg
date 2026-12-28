@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="2568" viewBox="0 0 1240 2568" font-family="Arial, sans-serif"><rect width="1240" height="2568" fill="#fff"/><text x="20" y="30" font-size="20" font-weight="700" fill="#0f172a">P&amp;ID symbols, modules/pid-symbols.js (76 symbols)</text><text x="20" y="52" font-size="12" fill="#b91c1c">Simplified, drawn from public descriptions of ISO 10628-2 / ISA 5.1 practice. Verify against the standard (docs/symbols-verify.md). Dashed square = the box the symbol must stay in.</text><text x="20" y="86" font-size="16" font-weight="700" fill="#0f172a">valves</text>
+<rect x="22" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(95,144) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">gate_valve</text>
+<text x="95" y="203" font-size="9" text-anchor="middle" fill="#64748b">Gate valve</text>
+<rect x="172" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(245,150.6) scale(22)"><rect x="-1.3" y="-1.5" width="2.6" height="2.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.3" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.6" y1="-1.3" x2="0.6" y2="-1.3" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">manual_valve</text>
+<text x="245" y="203" font-size="9" text-anchor="middle" fill="#64748b">Manual valve (hand wheel)</text>
+<rect x="322" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(395,144) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="0.32" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="395" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">globe_valve</text>
+<text x="395" y="203" font-size="9" text-anchor="middle" fill="#64748b">Globe valve</text>
+<rect x="472" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(545,144) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="0.45" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="545" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">ball_valve</text>
+<text x="545" y="203" font-size="9" text-anchor="middle" fill="#64748b">Ball valve</text>
+<rect x="622" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(695,144) scale(22)"><rect x="-1.3" y="-1" width="2.6" height="2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1" y1="-0.9" x2="-1" y2="0.9" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="1" y1="-0.9" x2="1" y2="0.9" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.2" y1="0" x2="-1" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="1" y1="0" x2="1.2" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.6" y1="0.75" x2="0.6" y2="-0.75" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="0.18" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="695" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">butterfly_valve</text>
+<text x="695" y="203" font-size="9" text-anchor="middle" fill="#64748b">Butterfly valve</text>
+<rect x="772" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(845,144) scale(22)"><rect x="-1.3" y="-1" width="2.7" height="2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-1.2,-0.8 1.1,0 -1.2,0.8" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="1.2" y1="-0.9" x2="1.2" y2="0.9" fill="none" stroke="#1e293b" stroke-width="0.24"/></g>
+<text x="845" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">check_valve</text>
+<text x="845" y="203" font-size="9" text-anchor="middle" fill="#64748b">Check valve (non-return)</text>
+<rect x="922" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1062" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(995,144) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.3" y="-0.45" width="0.6" height="0.9" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="995" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">plug_valve</text>
+<text x="995" y="203" font-size="9" text-anchor="middle" fill="#64748b">Plug valve</text>
+<rect x="1072" y="98" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1212" y="110" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(1145,151.7) scale(22)"><rect x="-1.3" y="-1.6" width="2.6" height="2.5" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="-1.5" x2="0" y2="-0.3" fill="none" stroke="#1e293b" stroke-width="0.16"/><polygon points="-0.22,-0.55 0.22,-0.55 0,-0.05" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.5" y1="-1.5" x2="0.5" y2="-1.5" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="1145" y="190" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">needle_valve</text>
+<text x="1145" y="203" font-size="9" text-anchor="middle" fill="#64748b">Needle valve</text>
+<rect x="22" y="218" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="230" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(95,259.6) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="2.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polygon points="-0.8,1.2 0.8,1.2 0,0" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="310" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">three_way_valve</text>
+<text x="95" y="323" font-size="9" text-anchor="middle" fill="#64748b">3-way valve</text>
+<rect x="172" y="218" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="230" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(245,259.6) scale(22)"><rect x="-1.3" y="-0.9" width="2.2" height="2.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-1.2,-0.8 0,0 -1.2,0.8" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polygon points="-0.8,1.2 0.8,1.2 0,0" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="310" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">angle_valve</text>
+<text x="245" y="323" font-size="9" text-anchor="middle" fill="#64748b">Angle valve</text>
+<rect x="322" y="218" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="230" font-size="8" text-anchor="end" fill="#94a3b8">x19</text>
+<g transform="translate(395,271.57894736842104) scale(18.947368421052634)"><rect x="-0.9" y="-2.3" width="2.4" height="3.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-0.8,1.4 L0,0 L0.8,1.4 Z M1.4,-0.8 L0,0 L1.4,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polyline points="0,0 0,-0.4 0.5,-0.7 -0.5,-1.1 0.5,-1.5 -0.5,-1.9 0,-2.2" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="395" y="310" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">relief_valve</text>
+<text x="395" y="323" font-size="9" text-anchor="middle" fill="#64748b">Relief valve (spring)</text>
+<rect x="472" y="218" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="230" font-size="8" text-anchor="end" fill="#94a3b8">x17</text>
+<g transform="translate(545,274.2857142857143) scale(17.142857142857142)"><rect x="-0.9" y="-2.7" width="2.4" height="4.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-0.8,1.4 L0,0 L0.8,1.4 Z M1.4,-0.8 L0,0 L1.4,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polyline points="0,0 0,-0.4 0.5,-0.7 -0.5,-1.1 0.5,-1.5 -0.5,-1.9 0,-2.2" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.8" y1="-2.6" x2="0.8" y2="-2.2" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="-2.2" x2="0" y2="-2.45" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="545" y="310" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">safety_valve</text>
+<text x="545" y="323" font-size="9" text-anchor="middle" fill="#64748b">Safety valve (spring, lifting…</text>
+<rect x="622" y="218" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="230" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(695,264) scale(22)"><rect x="-1.3" y="-1" width="2.6" height="2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.2" y1="0" x2="-0.3" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.3" y1="0" x2="1.2" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><path d="M-0.3,-0.9 Q0.5,0 -0.3,0.9" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.3" y1="-0.9" x2="0.3" y2="0.9" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="695" y="310" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">rupture_disc</text>
+<text x="695" y="323" font-size="9" text-anchor="middle" fill="#64748b">Rupture (bursting) disc</text>
+<text x="20" y="366" font-size="16" font-weight="700" fill="#0f172a">control valves</text>
+<rect x="22" y="378" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="390" font-size="8" text-anchor="end" fill="#94a3b8">x18</text>
+<g transform="translate(95,442.4390243902439) scale(17.5609756097561)"><rect x="-1.4" y="-3.1" width="2.8" height="4.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><path d="M-1,-1.6 C-1,-2.95 1,-2.95 1,-1.6 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="470" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">control_valve</text>
+<text x="95" y="483" font-size="9" text-anchor="middle" fill="#64748b">Control valve, diaphragm actu…</text>
+<rect x="172" y="378" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="390" font-size="8" text-anchor="end" fill="#94a3b8">x18</text>
+<g transform="translate(245,442.4390243902439) scale(17.5609756097561)"><rect x="-1.4" y="-3.1" width="2.8" height="4.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.8" y="-2.6" width="1.6" height="1" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.8" y1="-2.1" x2="0.8" y2="-2.1" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="470" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">control_valve_piston</text>
+<text x="245" y="483" font-size="9" text-anchor="middle" fill="#64748b">Control valve, piston actuator</text>
+<rect x="322" y="378" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="390" font-size="8" text-anchor="end" fill="#94a3b8">x18</text>
+<g transform="translate(395,442.4390243902439) scale(17.5609756097561)"><rect x="-1.4" y="-3.1" width="2.8" height="4.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="-2.3" r="0.7" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-2.05" font-size="0.75" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">M</text></g>
+<text x="395" y="470" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">control_valve_motor</text>
+<text x="395" y="483" font-size="9" text-anchor="middle" fill="#64748b">Control valve, electric motor…</text>
+<rect x="472" y="378" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="390" font-size="8" text-anchor="end" fill="#94a3b8">x18</text>
+<g transform="translate(545,442.4390243902439) scale(17.5609756097561)"><rect x="-1.4" y="-3.1" width="2.8" height="4.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.8" y="-2.6" width="1.6" height="1" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-1.82" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">EH</text></g>
+<text x="545" y="470" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">control_valve_eh</text>
+<text x="545" y="483" font-size="9" text-anchor="middle" fill="#64748b">Control valve, electro-hydrau…</text>
+<rect x="622" y="378" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="390" font-size="8" text-anchor="end" fill="#94a3b8">x18</text>
+<g transform="translate(695,442.4390243902439) scale(17.5609756097561)"><rect x="-1.4" y="-3.1" width="2.8" height="4.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="0.32" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><path d="M-1,-1.6 C-1,-2.95 1,-2.95 1,-1.6 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="695" y="470" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">control_valve_globe</text>
+<text x="695" y="483" font-size="9" text-anchor="middle" fill="#64748b">Control valve, globe body, di…</text>
+<rect x="772" y="378" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="390" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(845,439.42857142857144) scale(20.571428571428573)"><rect x="-1.4" y="-2.5" width="2.8" height="3.5" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.8" y="-2.4" width="1.6" height="0.8" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="845" y="470" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">onoff_valve</text>
+<text x="845" y="483" font-size="9" text-anchor="middle" fill="#64748b">On/off valve (actuated)</text>
+<rect x="922" y="378" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1062" y="390" font-size="8" text-anchor="end" fill="#94a3b8">x18</text>
+<g transform="translate(995,442.4390243902439) scale(17.5609756097561)"><rect x="-1.4" y="-3.1" width="2.8" height="4.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L0,0 L-1.2,0.8 Z M1.2,-0.8 L0,0 L1.2,0.8 Z" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0" x2="0" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.7" y="-2.6" width="1.4" height="1" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-1.82" font-size="0.75" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">S</text></g>
+<text x="995" y="470" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">solenoid_valve</text>
+<text x="995" y="483" font-size="9" text-anchor="middle" fill="#64748b">Solenoid valve</text>
+<text x="20" y="526" font-size="16" font-weight="700" fill="#0f172a">pumps</text>
+<rect x="22" y="538" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="550" font-size="8" text-anchor="end" fill="#94a3b8">x13</text>
+<g transform="translate(95,582) scale(13.333333333333332)"><rect x="-2.4" y="-2.4" width="5.4" height="5.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="-2.2" x2="2.9" y2="-2.2" fill="none" stroke="#1e293b" stroke-width="0.16"/><path d="M-1.1,-1.3 L1.5,0 L-1.1,1.3 Z" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.6" y1="2.6" x2="1.6" y2="2.6" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="630" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">pump</text>
+<text x="95" y="643" font-size="9" text-anchor="middle" fill="#64748b">Centrifugal pump</text>
+<rect x="172" y="538" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="550" font-size="8" text-anchor="end" fill="#94a3b8">x14</text>
+<g transform="translate(245,581.8823529411765) scale(14.11764705882353)"><rect x="-2.4" y="-2.4" width="4.8" height="5.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><circle cx="-0.65" cy="0" r="0.75" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0.65" cy="0" r="0.75" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.6" y1="2.6" x2="1.6" y2="2.6" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="630" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">pd_pump</text>
+<text x="245" y="643" font-size="9" text-anchor="middle" fill="#64748b">Positive displacement pump (r…</text>
+<rect x="322" y="538" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="550" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(395,584) scale(15)"><rect x="-2.4" y="-2" width="4.8" height="4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-2.2" y="-1.4" width="4.4" height="2.8" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><rect x="-1.4" y="-0.7" width="1.6" height="1.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.2" y1="0" x2="1.8" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="395" y="630" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">reciprocating_pump</text>
+<text x="395" y="643" font-size="9" text-anchor="middle" fill="#64748b">Positive displacement pump (r…</text>
+<rect x="472" y="538" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="550" font-size="8" text-anchor="end" fill="#94a3b8">x14</text>
+<g transform="translate(545,581.8823529411765) scale(14.11764705882353)"><rect x="-2.4" y="-2.4" width="4.8" height="5.1" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polyline points="-1.5,-1.1 1.4,-0.35" fill="none" stroke="#1e293b" stroke-width="0.16"/><polyline points="-1.5,1.1 1.4,0.35" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.6" y1="2.6" x2="1.6" y2="2.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="0.35" font-size="0.9" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">V</text></g>
+<text x="545" y="630" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">vacuum_pump</text>
+<text x="545" y="643" font-size="9" text-anchor="middle" fill="#64748b">Vacuum pump</text>
+<text x="20" y="686" font-size="16" font-weight="700" fill="#0f172a">compressors and fans</text>
+<rect x="22" y="698" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="710" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(95,744) scale(15)"><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><path d="M-1.5,-1.6 L1.5,-0.8 M-1.5,1.6 L1.5,0.8" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="790" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">compressor</text>
+<text x="95" y="803" font-size="9" text-anchor="middle" fill="#64748b">Compressor (centrifugal / axi…</text>
+<rect x="172" y="698" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="710" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(245,744) scale(15)"><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.9" y="-1.2" width="1.8" height="1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0.4" x2="0" y2="1.5" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="790" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">reciprocating_compressor</text>
+<text x="245" y="803" font-size="9" text-anchor="middle" fill="#64748b">Compressor (reciprocating)</text>
+<rect x="322" y="698" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="710" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(395,744) scale(15)"><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><path d="M-1.4,-0.5 C-0.9,-1.1 -0.4,0.1 0.1,-0.5 C0.6,-1.1 1.1,0.1 1.4,-0.5 M-1.4,0.5 C-0.9,-0.1 -0.4,1.1 0.1,0.5 C0.6,-0.1 1.1,1.1 1.4,0.5" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="395" y="790" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">screw_compressor</text>
+<text x="395" y="803" font-size="9" text-anchor="middle" fill="#64748b">Compressor (rotary screw)</text>
+<rect x="472" y="698" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="710" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(545,744) scale(15)"><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><ellipse cx="0" cy="-0.65" rx="1.2" ry="0.5" fill="none" stroke="#1e293b" stroke-width="0.16"/><ellipse cx="0" cy="0.65" rx="1.2" ry="0.5" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="545" y="790" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">blower</text>
+<text x="545" y="803" font-size="9" text-anchor="middle" fill="#64748b">Blower (rotary lobe)</text>
+<rect x="622" y="698" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="710" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(695,744) scale(15)"><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><path d="M0,0 C0.6,-1.6 1.4,-1.6 1.6,-0.6 Z M0,0 C-0.6,1.6 -1.4,1.6 -1.6,0.6 Z" fill="#1e293b" stroke="#1e293b" stroke-width="0.05"/></g>
+<text x="695" y="790" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">fan</text>
+<text x="695" y="803" font-size="9" text-anchor="middle" fill="#64748b">Fan (centrifugal)</text>
+<rect x="772" y="698" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="710" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(845,744) scale(15)"><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="-1.7" x2="0" y2="1.7" fill="none" stroke="#1e293b" stroke-width="0.16"/><ellipse cx="0" cy="-0.9" rx="0.35" ry="0.8" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/><ellipse cx="0" cy="0.9" rx="0.35" ry="0.8" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="845" y="790" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">axial_fan</text>
+<text x="845" y="803" font-size="9" text-anchor="middle" fill="#64748b">Fan (axial)</text>
+<text x="20" y="846" font-size="16" font-weight="700" fill="#0f172a">drives</text>
+<rect x="22" y="858" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="870" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(95,904) scale(22)"><rect x="-1.6" y="-1.6" width="3.2" height="3.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="0.45" font-size="1.2" text-anchor="middle" fill="#1e293b" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">M</text></g>
+<text x="95" y="950" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">motor</text>
+<text x="95" y="963" font-size="9" text-anchor="middle" fill="#64748b">Electric motor</text>
+<rect x="172" y="858" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="870" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(245,904) scale(15)"><rect x="-2.4" y="-1.9" width="4.8" height="3.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-2.2,-0.9 2.2,-1.8 2.2,1.8 -2.2,0.9" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="950" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">turbine</text>
+<text x="245" y="963" font-size="9" text-anchor="middle" fill="#64748b">Turbine (steam / gas)</text>
+<text x="20" y="1006" font-size="16" font-weight="700" fill="#0f172a">vessels</text>
+<rect x="22" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x12</text>
+<g transform="translate(95,1068.8) scale(12)"><rect x="-2" y="-3.4" width="4" height="6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.8" y="-2.4" width="3.6" height="4.8" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="1.2"/><path d="M0,-3.2 L0,1 M-1,1 L1,1" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">agitator</text>
+<text x="95" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Agitated vessel</text>
+<rect x="172" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x12</text>
+<g transform="translate(245,1064) scale(12)"><rect x="-1.8" y="-3" width="3.6" height="6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.6" y="-2.8" width="3.2" height="5.6" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="1.5"/></g>
+<text x="245" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">vessel</text>
+<text x="245" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Vessel, vertical</text>
+<rect x="322" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x12</text>
+<g transform="translate(395,1060.4) scale(12)"><rect x="-3" y="-1.8" width="6" height="4.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-2.8" y="-1.6" width="5.6" height="3.2" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="1.5"/><line x1="-1.8" y1="1.6" x2="-1.8" y2="2.3" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="1.8" y1="1.6" x2="1.8" y2="2.3" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="395" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">horizontal_vessel</text>
+<text x="395" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Vessel, horizontal</text>
+<rect x="472" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x13</text>
+<g transform="translate(545,1070.6666666666667) scale(13.333333333333332)"><rect x="-2.6" y="-3.2" width="5.2" height="5.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-2.4" y="-2" width="4.8" height="4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><path d="M-2.4,-2 Q0,-3 2.4,-2" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="545" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">tank</text>
+<text x="545" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Tank, dome roof</text>
+<rect x="622" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x14</text>
+<g transform="translate(695,1070.1132075471698) scale(13.584905660377357)"><rect x="-2.6" y="-3.1" width="5.2" height="5.300000000000001" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-2.4" y="-2" width="4.8" height="4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polyline points="-2.4,-2 0,-2.9 2.4,-2" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="695" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">cone_roof_tank</text>
+<text x="695" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Tank, cone roof</text>
+<rect x="772" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x14</text>
+<g transform="translate(845,1064) scale(13.846153846153845)"><rect x="-2.6" y="-2.2" width="5.2" height="4.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-2.4,-2 L-2.4,2 L2.4,2 L2.4,-2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polyline points="-2.4,-1.1 -2.1,-1.4 2.1,-1.4 2.4,-1.1" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-2.1" y1="-1.4" x2="-2.1" y2="-1" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="2.1" y1="-1.4" x2="2.1" y2="-1" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="845" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">floating_roof_tank</text>
+<text x="845" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Tank, floating roof</text>
+<rect x="922" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1062" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x14</text>
+<g transform="translate(995,1064) scale(13.846153846153845)"><rect x="-2.6" y="-2.2" width="5.2" height="4.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-2.4,-2 L-2.4,2 L2.4,2 L2.4,-2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="995" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">open_tank</text>
+<text x="995" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Tank / basin, open top</text>
+<rect x="1072" y="1018" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1212" y="1030" font-size="8" text-anchor="end" fill="#94a3b8">x12</text>
+<g transform="translate(1145,1060.2758620689656) scale(12.413793103448274)"><rect x="-2.6" y="-2.6" width="5.2" height="5.800000000000001" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.6" y1="1.8" x2="-1.9" y2="3" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="1.6" y1="1.8" x2="1.9" y2="3" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="1145" y="1110" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">sphere</text>
+<text x="1145" y="1123" font-size="9" text-anchor="middle" fill="#64748b">Sphere (pressure storage)</text>
+<text x="20" y="1166" font-size="16" font-weight="700" fill="#0f172a">heat exchangers</text>
+<rect x="22" y="1178" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="1190" font-size="8" text-anchor="end" fill="#94a3b8">x15</text>
+<g transform="translate(95,1224) scale(15)"><rect x="-2.4" y="-2.4" width="4.8" height="4.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polyline points="-2.2,0 -1.3,0 -0.8,-1 0,1 0.8,-1 1.3,0 2.2,0" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="1270" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">hx</text>
+<text x="95" y="1283" font-size="9" text-anchor="middle" fill="#64748b">Heat exchanger (general)</text>
+<rect x="172" y="1178" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="1190" font-size="8" text-anchor="end" fill="#94a3b8">x11</text>
+<g transform="translate(245,1224) scale(10.588235294117647)"><rect x="-3.4" y="-1.6" width="6.8" height="3.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-3.2" y="-1.4" width="6.4" height="2.8" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="0.6"/><line x1="-2.4" y1="-1.4" x2="-2.4" y2="1.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><polyline points="-3.2,-0.6 2,-0.6 2.6,0 2,0.6 -3.2,0.6" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="1270" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">shell_tube_hx</text>
+<text x="245" y="1283" font-size="9" text-anchor="middle" fill="#64748b">Heat exchanger, shell and tube</text>
+<rect x="322" y="1178" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="1190" font-size="8" text-anchor="end" fill="#94a3b8">x14</text>
+<g transform="translate(395,1224) scale(13.846153846153845)"><rect x="-1.8" y="-2.6" width="3.6" height="5.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.6" y="-2.4" width="3.2" height="4.8" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1" y1="-2.4" x2="-0.4" y2="2.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.3" y1="-2.4" x2="0.3" y2="2.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.4" y1="-2.4" x2="1" y2="2.4" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="395" y="1270" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">plate_hx</text>
+<text x="395" y="1283" font-size="9" text-anchor="middle" fill="#64748b">Heat exchanger, plate</text>
+<rect x="472" y="1178" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="1190" font-size="8" text-anchor="end" fill="#94a3b8">x13</text>
+<g transform="translate(545,1215) scale(12.857142857142858)"><rect x="-2.8" y="-1.4" width="5.6" height="4.199999999999999" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-2.6" y="-1.2" width="5.2" height="1.6" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polyline points="-2.6,-0.4 -1.6,-0.4 -1.2,-0.9 -0.4,0.1 0.4,-0.9 1.2,0.1 1.6,-0.4 2.6,-0.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="1.6" r="1" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.8" y1="1.6" x2="0.8" y2="1.6" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="0.4" x2="0" y2="0.6" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="545" y="1270" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">air_cooler</text>
+<text x="545" y="1283" font-size="9" text-anchor="middle" fill="#64748b">Air cooler (fin fan)</text>
+<rect x="622" y="1178" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="1190" font-size="8" text-anchor="end" fill="#94a3b8">x12</text>
+<g transform="translate(695,1222.8) scale(12)"><rect x="-3" y="-2.6" width="6" height="5.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-2.8,2.6 2.8,2.6 1.7,-2.4 -1.7,-2.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.2" y1="-2.4" x2="1.2" y2="-2.4" fill="none" stroke="#1e293b" stroke-width="0.32"/><path d="M-2.4,1.2 L2.4,1.2" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.4 0.3"/></g>
+<text x="695" y="1270" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">cooling_tower</text>
+<text x="695" y="1283" font-size="9" text-anchor="middle" fill="#64748b">Cooling tower</text>
+<rect x="772" y="1178" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="1190" font-size="8" text-anchor="end" fill="#94a3b8">x12</text>
+<g transform="translate(845,1222.8) scale(12)"><rect x="-3" y="-2.6" width="6" height="5.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-2.8,2.6 2.8,2.6 1.7,-2.4 -1.7,-2.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.2" y1="-2.4" x2="1.2" y2="-2.4" fill="none" stroke="#1e293b" stroke-width="0.32"/><path d="M-2.4,1.2 L2.4,1.2" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.4 0.3"/></g>
+<text x="845" y="1270" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">tower</text>
+<text x="845" y="1283" font-size="9" text-anchor="middle" fill="#64748b">Cooling tower (page name)</text>
+<text x="20" y="1326" font-size="16" font-weight="700" fill="#0f172a">columns</text>
+<rect x="22" y="1338" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="1350" font-size="8" text-anchor="end" fill="#94a3b8">x8</text>
+<g transform="translate(95,1384) scale(8.181818181818182)"><rect x="-1.8" y="-4.4" width="3.6" height="8.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.6" y="-4.2" width="3.2" height="8.4" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="1.4"/><line x1="-1.6" y1="-2.4" x2="1.6" y2="-2.4" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.5 0.25"/><line x1="-1.6" y1="-1.2" x2="1.6" y2="-1.2" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.5 0.25"/><line x1="-1.6" y1="0" x2="1.6" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.5 0.25"/><line x1="-1.6" y1="1.2" x2="1.6" y2="1.2" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.5 0.25"/><line x1="-1.6" y1="2.4" x2="1.6" y2="2.4" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.5 0.25"/></g>
+<text x="95" y="1430" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">column_tray</text>
+<text x="95" y="1443" font-size="9" text-anchor="middle" fill="#64748b">Column, trays</text>
+<rect x="172" y="1338" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="1350" font-size="8" text-anchor="end" fill="#94a3b8">x8</text>
+<g transform="translate(245,1384) scale(8.181818181818182)"><rect x="-1.8" y="-4.4" width="3.6" height="8.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.6" y="-4.2" width="3.2" height="8.4" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="1.4"/><line x1="-1.6" y1="-2.2" x2="1.6" y2="-2.2" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.6" y1="1.8" x2="1.6" y2="1.8" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.6" y1="-2.2" x2="1.6" y2="1.8" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="1.6" y1="-2.2" x2="-1.6" y2="1.8" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="1430" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">column_packed</text>
+<text x="245" y="1443" font-size="9" text-anchor="middle" fill="#64748b">Column, packed</text>
+<text x="20" y="1486" font-size="16" font-weight="700" fill="#0f172a">filters and line items</text>
+<rect x="22" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x20</text>
+<g transform="translate(95,1544) scale(20)"><rect x="-1.8" y="-1.8" width="3.6" height="3.6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.6" y="-1.6" width="3.2" height="3.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.6" y1="1.6" x2="1.6" y2="-1.6" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.35 0.25"/></g>
+<text x="95" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">filter</text>
+<text x="95" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Filter</text>
+<rect x="172" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(245,1534.1) scale(22)"><rect x="-1.3" y="-0.5" width="2.6" height="1.9" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.2" y1="0" x2="1.2" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><polygon points="-0.3,0 0.5,0 1.1,1.2 0.3,1.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="0.1" y1="0.1" x2="0.8" y2="1.1" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.2 0.15"/><line x1="-1.2" y1="-0.4" x2="-1.2" y2="0.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="1.2" y1="-0.4" x2="1.2" y2="0.4" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="245" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">strainer</text>
+<text x="245" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Strainer, Y type (inline)</text>
+<rect x="322" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(395,1539.6) scale(22)"><rect x="-1.3" y="-1" width="2.6" height="2.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.2" y1="0" x2="-0.8" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.8" y1="0" x2="1.2" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.8" y="-0.9" width="1.6" height="2.2" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><path d="M-0.5,-0.5 L-0.5,0.9 L0.5,0.9 L0.5,-0.5" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.2 0.15"/></g>
+<text x="395" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">basket_strainer</text>
+<text x="395" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Strainer, basket (inline)</text>
+<rect x="472" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(545,1544) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-0.6,-0.8 0.6,-0.45 0.6,0.45 -0.6,0.8" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.2" y1="0" x2="-0.6" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.6" y1="0" x2="1.2" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="545" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">reducer</text>
+<text x="545" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Reducer (concentric)</text>
+<rect x="622" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(695,1544) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-0.6,-0.8 0.6,-0.8 0.6,0.1 -0.6,0.8" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.2" y1="0" x2="-0.6" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.6" y1="-0.35" x2="1.2" y2="-0.35" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="695" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">eccentric_reducer</text>
+<text x="695" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Reducer (eccentric)</text>
+<rect x="772" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(845,1560.5) scale(22)"><rect x="-0.7" y="-2.2" width="1.4" height="2.9000000000000004" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="0" y1="-0.6" x2="0" y2="-1" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="0.55" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="-1.55" r="0.55" fill="#fff" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="845" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">spectacle_blind</text>
+<text x="845" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Spectacle blind</text>
+<rect x="922" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1062" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(995,1544) scale(22)"><rect x="-1.3" y="-0.9" width="1.8" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.2" y1="0" x2="0" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0" y1="-0.7" x2="0" y2="0.7" fill="none" stroke="#1e293b" stroke-width="0.256"/><line x1="0.35" y1="-0.7" x2="0.35" y2="0.7" fill="none" stroke="#1e293b" stroke-width="0.256"/></g>
+<text x="995" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">blind_flange</text>
+<text x="995" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Blind flange (line end)</text>
+<rect x="1072" y="1498" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1212" y="1510" font-size="8" text-anchor="end" fill="#94a3b8">x11</text>
+<g transform="translate(1145,1544) scale(11.25)"><rect x="-3.2" y="-0.8" width="6.4" height="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-3" y="-0.6" width="6" height="1.2" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="0.3"/></g>
+<text x="1145" y="1590" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">header</text>
+<text x="1145" y="1603" font-size="9" text-anchor="middle" fill="#64748b">Header / manifold</text>
+<text x="20" y="1646" font-size="16" font-weight="700" fill="#0f172a">flowmeters</text>
+<rect x="22" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(95,1704) scale(22)"><rect x="-1.3" y="-1" width="2.6" height="2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.2" y1="0" x2="1.2" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.25" y1="-0.9" x2="-0.25" y2="0.9" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.25" y1="-0.9" x2="0.25" y2="0.9" fill="none" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="95" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">orifice</text>
+<text x="95" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Orifice plate (flow element)</text>
+<rect x="172" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(245,1704) scale(22)"><rect x="-1.3" y="-0.9" width="2.6" height="1.8" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><path d="M-1.2,-0.8 L-0.3,-0.35 L0.3,-0.35 L1.2,-0.8 M-1.2,0.8 L-0.3,0.35 L0.3,0.35 L1.2,0.8" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.2" y1="0" x2="1.2" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.2 0.2"/></g>
+<text x="245" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">venturi</text>
+<text x="245" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Venturi tube / flow nozzle</text>
+<rect x="322" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(395,1704) scale(22)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.3" y1="0" x2="-0.9" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.9" y1="0" x2="1.3" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.9" y="-0.7" width="1.8" height="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="0.22" font-size="0.48" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">MAG</text></g>
+<text x="395" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">flowmeter_mag</text>
+<text x="395" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Flowmeter, magnetic</text>
+<rect x="472" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(545,1704) scale(22)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.3" y1="0" x2="-0.9" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.9" y1="0" x2="1.3" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.9" y="-0.7" width="1.8" height="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.5" y1="-0.5" x2="0.5" y2="0.5" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-0.5" y1="0.5" x2="0.5" y2="-0.5" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="0.15" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="545" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">flowmeter_turbine</text>
+<text x="545" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Flowmeter, turbine</text>
+<rect x="622" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(695,1704) scale(22)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.3" y1="0" x2="-0.9" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.9" y1="0" x2="1.3" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.9" y="-0.7" width="1.8" height="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="0.22" font-size="0.48" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">VTX</text></g>
+<text x="695" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">flowmeter_vortex</text>
+<text x="695" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Flowmeter, vortex</text>
+<rect x="772" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(845,1695.2) scale(22)"><rect x="-1.4" y="-0.8" width="2.8" height="2.4000000000000004" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.3" y1="0" x2="-0.6" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.6" y1="0" x2="1.3" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><path d="M-0.6,0 L-0.6,1.0 Q-0.6,1.5 0,1.5 Q0.6,1.5 0.6,1.0 L0.6,0" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.9" y="-0.7" width="1.8" height="0.7" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.15" font-size="0.42" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">COR</text></g>
+<text x="845" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">flowmeter_coriolis</text>
+<text x="845" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Flowmeter, Coriolis (mass)</text>
+<rect x="922" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1062" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(995,1704) scale(22)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.3" y1="0" x2="-0.9" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.9" y1="0" x2="1.3" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.9" y="-0.7" width="1.8" height="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="0.22" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">US</text></g>
+<text x="995" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">flowmeter_ultrasonic</text>
+<text x="995" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Flowmeter, ultrasonic</text>
+<rect x="1072" y="1658" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1212" y="1670" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(1145,1704) scale(22)"><rect x="-0.8" y="-1.5" width="1.6" height="3" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-0.35,1.4 0.35,1.4 0.7,-1.4 -0.7,-1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0.2" r="0.2" fill="#1e293b" stroke="#1e293b" stroke-width="0.16"/></g>
+<text x="1145" y="1750" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">rotameter</text>
+<text x="1145" y="1763" font-size="9" text-anchor="middle" fill="#64748b">Variable area flowmeter (rota…</text>
+<rect x="22" y="1778" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="1790" font-size="8" text-anchor="end" fill="#94a3b8">x22</text>
+<g transform="translate(95,1824) scale(22)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><line x1="-1.3" y1="0" x2="-0.9" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="0.9" y1="0" x2="1.3" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><rect x="-0.9" y="-0.7" width="1.8" height="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="0.22" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">PD</text></g>
+<text x="95" y="1870" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">positive_displacement_meter</text>
+<text x="95" y="1883" font-size="9" text-anchor="middle" fill="#64748b">Flowmeter, positive displacem…</text>
+<text x="20" y="1926" font-size="16" font-weight="700" fill="#0f172a">instrument bubbles</text>
+<rect x="22" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(95,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="95" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">instrument</text>
+<text x="95" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Instrument (shape from o.loca…</text>
+<rect x="172" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(245,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="245" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_field</text>
+<text x="245" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Instrument, field mounted</text>
+<rect x="322" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="462" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(395,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.4" y1="0" x2="1.4" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="395" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_panel</text>
+<text x="395" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Instrument, main panel (front…</text>
+<rect x="472" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(545,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.4" y1="0" x2="1.4" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16" stroke-dasharray="0.3 0.2"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="545" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_panel_aux</text>
+<text x="545" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Instrument, behind panel / au…</text>
+<rect x="622" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="762" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(695,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><circle cx="0" cy="0" r="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><path d="M-1.35,-0.15 L1.35,-0.15 M-1.35,0.15 L1.35,0.15" fill="none" stroke="#1e293b" stroke-width="0.128"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="695" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_local_panel</text>
+<text x="695" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Instrument, local panel</text>
+<rect x="772" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="912" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(845,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.45" y="-1.45" width="2.9" height="2.9" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="1.4" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.4" y1="0" x2="1.4" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="845" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_dcs</text>
+<text x="845" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Shared display / control (DCS)</text>
+<rect x="922" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1062" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(995,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.45" y="-1.45" width="2.9" height="2.9" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><polygon points="0,-1.45 1.45,0 0,1.45 -1.45,0" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="1.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.4" y1="0" x2="1.4" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="995" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_plc</text>
+<text x="995" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Programmable logic controller…</text>
+<rect x="1072" y="1938" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="1212" y="1950" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(1145,1984) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-1.45" y="-1.45" width="2.9" height="2.9" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><rect x="-1.6" y="-1.6" width="3.2" height="3.2" fill="none" stroke="#1e293b" stroke-width="0.16"/><polygon points="0,-1.45 1.45,0 0,1.45 -1.45,0" fill="none" stroke="#1e293b" stroke-width="0.16"/><circle cx="0" cy="0" r="1.4" fill="none" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.4" y1="0" x2="1.4" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="1145" y="2030" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_sis</text>
+<text x="1145" y="2043" font-size="9" text-anchor="middle" fill="#64748b">Safety instrumented system (S…</text>
+<rect x="22" y="2058" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="2070" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(95,2104) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="-1.45,0 -0.73,-1.3 0.73,-1.3 1.45,0 0.73,1.3 -0.73,1.3" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><line x1="-1.4" y1="0" x2="1.4" y2="0" fill="none" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="-0.25" font-size="0.78" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">FIC</text><text x="0" y="0.95" font-size="0.6" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif">101</text></g>
+<text x="95" y="2150" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">inst_computer</text>
+<text x="95" y="2163" font-size="9" text-anchor="middle" fill="#64748b">Computer function</text>
+<rect x="172" y="2058" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="312" y="2070" font-size="8" text-anchor="end" fill="#94a3b8">x21</text>
+<g transform="translate(245,2104) scale(21.176470588235293)"><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><polygon points="0,-1.6 1.6,0 0,1.6 -1.6,0" fill="#fff" stroke="#1e293b" stroke-width="0.16"/><text x="0" y="0.35" font-size="1" text-anchor="middle" fill="#0f172a" pointer-events="none" font-family="Arial, sans-serif" font-weight="700">I</text></g>
+<text x="245" y="2150" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">interlock</text>
+<text x="245" y="2163" font-size="9" text-anchor="middle" fill="#64748b">Interlock / logic</text>
+<text x="20" y="2206" font-size="16" font-weight="700" fill="#0f172a">other</text>
+<rect x="22" y="2218" width="146" height="116" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="162" y="2230" font-size="8" text-anchor="end" fill="#94a3b8">x16</text>
+<g transform="translate(95,2264) scale(16.363636363636363)"><rect x="-2.2" y="-1.6" width="4.4" height="3.2" fill="none" stroke="#cbd5e1" stroke-width="0.05" stroke-dasharray="0.2 0.15"/><rect x="-2" y="-1.4" width="4" height="2.8" fill="#fff" stroke="#1e293b" stroke-width="0.16" rx="0.4"/></g>
+<text x="95" y="2310" font-size="10" text-anchor="middle" fill="#334155" font-family="monospace">box</text>
+<text x="95" y="2323" font-size="9" text-anchor="middle" fill="#64748b">Other equipment (box)</text>
+<text x="20" y="2366" font-size="16" font-weight="700" fill="#0f172a">signal lines</text>
+<g transform="translate(30,2380) scale(9)"><line x1="0" y1="0" x2="24" y2="0" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="0.67" y1="-0.35" x2="0.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="1.03" y1="-0.35" x2="1.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="2.67" y1="-0.35" x2="2.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="3.03" y1="-0.35" x2="3.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="4.67" y1="-0.35" x2="4.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="5.03" y1="-0.35" x2="5.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="6.67" y1="-0.35" x2="6.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="7.03" y1="-0.35" x2="7.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="8.67" y1="-0.35" x2="8.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="9.03" y1="-0.35" x2="9.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="10.67" y1="-0.35" x2="10.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="11.03" y1="-0.35" x2="11.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="12.67" y1="-0.35" x2="12.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="13.03" y1="-0.35" x2="13.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="14.67" y1="-0.35" x2="14.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="15.03" y1="-0.35" x2="15.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="16.67" y1="-0.35" x2="16.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="17.03" y1="-0.35" x2="17.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="18.67" y1="-0.35" x2="18.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="19.03" y1="-0.35" x2="19.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="20.67" y1="-0.35" x2="20.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="21.03" y1="-0.35" x2="21.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="22.67" y1="-0.35" x2="22.97" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="23.03" y1="-0.35" x2="23.33" y2="0.35" fill="none" stroke="#7c3aed" stroke-width="0.12"/></g>
+<text x="270" y="2384" font-size="11" fill="#334155"><tspan font-family="monospace">pneumatic</tspan>  Pneumatic signal (instrument air): line with pairs of short slashes</text>
+<g transform="translate(30,2408) scale(9)"><line x1="0" y1="0" x2="24" y2="0" fill="none" stroke="#7c3aed" stroke-width="0.12" stroke-dasharray="0.6 0.35"/></g>
+<text x="270" y="2412" font-size="11" fill="#334155"><tspan font-family="monospace">electric</tspan>  Electric signal: dashed line</text>
+<g transform="translate(30,2436) scale(9)"><line x1="0" y1="0" x2="24" y2="0" fill="none" stroke="#7c3aed" stroke-width="0.12"/><circle cx="1" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="3" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="5" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="7" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="9" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="11" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="13" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="15" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="17" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="19" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="21" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/><circle cx="23" cy="0" r="0.2" fill="#fff" stroke="#7c3aed" stroke-width="0.12"/></g>
+<text x="270" y="2440" font-size="11" fill="#334155"><tspan font-family="monospace">data</tspan>  Data link / software (fieldbus, network): line with small circles</text>
+<g transform="translate(30,2464) scale(9)"><line x1="0" y1="0" x2="24" y2="0" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="0.75" y1="-0.25" x2="1.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="0.75" y1="0.25" x2="1.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="2.75" y1="-0.25" x2="3.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="2.75" y1="0.25" x2="3.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="4.75" y1="-0.25" x2="5.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="4.75" y1="0.25" x2="5.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="6.75" y1="-0.25" x2="7.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="6.75" y1="0.25" x2="7.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="8.75" y1="-0.25" x2="9.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="8.75" y1="0.25" x2="9.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="10.75" y1="-0.25" x2="11.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="10.75" y1="0.25" x2="11.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="12.75" y1="-0.25" x2="13.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="12.75" y1="0.25" x2="13.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="14.75" y1="-0.25" x2="15.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="14.75" y1="0.25" x2="15.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="16.75" y1="-0.25" x2="17.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="16.75" y1="0.25" x2="17.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="18.75" y1="-0.25" x2="19.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="18.75" y1="0.25" x2="19.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="20.75" y1="-0.25" x2="21.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="20.75" y1="0.25" x2="21.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="22.75" y1="-0.25" x2="23.25" y2="0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/><line x1="22.75" y1="0.25" x2="23.25" y2="-0.25" fill="none" stroke="#7c3aed" stroke-width="0.12"/></g>
+<text x="270" y="2468" font-size="11" fill="#334155"><tspan font-family="monospace">capillary</tspan>  Filled system / capillary tube: line with crosses</text>
+<g transform="translate(30,2492) scale(9)"><line x1="0" y1="0" x2="24" y2="0" fill="none" stroke="#7c3aed" stroke-width="0.12"/><text x="1" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="3" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="5" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="7" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="9" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="11" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="13" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="15" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="17" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="19" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="21" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text><text x="23" y="0.7" font-size="0.55" text-anchor="middle" fill="#7c3aed" pointer-events="none" font-family="Arial, sans-serif">L</text></g>
+<text x="270" y="2496" font-size="11" fill="#334155"><tspan font-family="monospace">hydraulic</tspan>  Hydraulic signal: line with "L" marks</text>
+<g transform="translate(30,2520) scale(9)"><line x1="0" y1="0" x2="24" y2="0" fill="none" stroke="#7c3aed" stroke-width="0.12"/></g>
+<text x="270" y="2524" font-size="11" fill="#334155"><tspan font-family="monospace">process</tspan>  Process connection / mechanical link: thin solid line</text>
+</svg>

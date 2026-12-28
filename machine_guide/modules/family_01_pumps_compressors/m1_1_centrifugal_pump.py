@@ -159,7 +159,7 @@ if __name__ == "__main__":
     runs = [features(simulate("healthy", seed=s)[1], fs) for s in range(5)]
     base = {k: float(np.mean([r[k] for r in runs])) for k in runs[0]}
     cases = [("healthy", 1)] + [(fl, s) for fl in ("unbalance", "misalignment", "looseness", "outer_race", "inner_race", "rolling_element", "cavitation") for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<22}{'sev':>5}  {'health':>6}  {'zone':>4}  {'v mm/s':>7}  detected")
     for fl, s in cases:
         r = detect(simulate(fl, s, seed=99)[1], fs, base)
@@ -167,5 +167,9 @@ if __name__ == "__main__":
         want = {"healthy": "none", "unbalance": "unbalance", "misalignment": "misalignment", "looseness": "looseness",
                 "outer_race": "outer race", "inner_race": "inner race", "rolling_element": "rolling element",
                 "cavitation": "cavitation"}[fl]
-        ok += want in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy also counts as correct)")
+        good = bool(want in r["fault"])
+        if fl == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

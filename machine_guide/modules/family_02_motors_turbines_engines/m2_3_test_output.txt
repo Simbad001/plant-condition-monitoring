@@ -16,5 +16,9 @@ cooling          0.3    0.71  none
 cooling          1.0    0.15  stator temperature high: cooling (cooler, filters, fans) or overexcitation
 pm_demag         0.3    0.76  none
 pm_demag         1.0    0.06  PM motor demagnetisation (back-EMF constant down): check magnet temperature history
+stator_pd        0.3    0.71  none
+stator_pd        1.0    0.06  stator partial discharge up (worst phase x4.1): stator insulation ageing or contamination - check humidity and cleanliness, plan offline PD and tan delta tests
+start_torsional  0.3    0.69  start torsional oscillation up (+10 % peak torque at start): check the coupling elements and the train's torsional natural frequency, count starts against the shaft fatigue budget (near the alert: check the next start record at once to confirm)
+start_torsional  1.0     0.0  start torsional oscillation up (+38 % peak torque at start): check the coupling elements and the train's torsional natural frequency, count starts against the shaft fatigue budget
 
-15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

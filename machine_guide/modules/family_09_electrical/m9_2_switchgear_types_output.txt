@@ -1,8 +1,8 @@
-mv_air         main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 31 green 17 unclear 0 wrong 0
-gis_sf6        main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
-vacuum_cb      main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
-oil_cb         main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
-lv_mcc         main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 27 green 21 unclear 0 wrong 0
-outdoor_hv     main 17/17 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 32 green 16 unclear 0 wrong 0
+mv_air         main named 14 of 16 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 31 green 17 unclear 0 wrong 0
+gis_sf6        main named 16 of 18 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
+vacuum_cb      main named 16 of 18 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
+oil_cb         main named 16 of 18 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
+lv_mcc         main named 12 of 14 faults, 2 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 27 green 21 unclear 0 wrong 0
+outdoor_hv     main named 14 of 16 faults, 2 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 32 green 16 unclear 0 wrong 0
 
-All 6 types: main 106/106; fresh named 284/288, green 4, unclear 0; mild named 161/288; wrong (all) 0
+All 6 types: main 88/100; fresh named 284/288, green 4, unclear 0; mild named 161/288; wrong (all) 0

@@ -15,4 +15,4 @@ wear           1.0    0.52 Normal    ring           harm        distributed wear
 oil_debris     0.3    0.67 Normal    ring           debris      oil debris up with vibration normal (early wear): oil analysis, chip detector
 oil_debris     1.0     0.0 Normal    ring           debris      oil debris up with vibration normal (early wear): oil analysis, chip detector
 
-13/13 cases named correctly (a mild fault still rated healthy counts as correct)
+named 10 of 12 faults; 2 mild faults still rated healthy; healthy case rated healthy

@@ -196,10 +196,14 @@ if __name__ == "__main__":
     base = baseline()
     print("Baseline:", summary(base))
     cases = [("healthy", 1)] + [(fl, s) for fl in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<14}{'sev':>4}  {'health':>6} {'kurt':>5}  {'worst':<6} detected")
     for fl, s in cases:
         r = detect(features(simulate(fl, s, seed=99)), base)
         print(f"{fl:<14}{s:>4}  {r['health']:>6} {r['kurt']:>5}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[fl] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[fl] in r["fault"])
+        if fl == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

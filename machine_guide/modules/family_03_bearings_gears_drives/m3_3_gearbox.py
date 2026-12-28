@@ -145,7 +145,8 @@ def detect(sig, base):
         elif h["harm"] < 0.7:
             fault = "uniform wear / profile change (2x and 3x GMF up, few sidebands): inspect contact pattern, oil analysis"
         elif mesh != "Normal":
-            fault = f"mesh amplitude up {rise:+.1f} dB (load or wear) - {mesh}: check load first, then inspect"
+            why = ([f"mesh amplitude up {rise:+.1f} dB (load or wear)"] if rise > 6 else []) + ([f"mesh sidebands x{max(g_in, g_out):.1f} over the healthy run"] if max(g_in, g_out) > 2 else [])
+            fault = f"{' and '.join(why)} - {mesh}: check load first, then inspect"
         elif h["debris"] < 0.7:
             fault = "oil debris up with vibration normal (early wear): oil analysis, ferrography, filter check"
         else:
@@ -167,10 +168,14 @@ if __name__ == "__main__":
     print(f"GMF {GMF:.1f} Hz, output {FO:.3f} Hz; baseline: GMF {base['gmf1']:.3f} g, SER in {base['ser_in']:.4f}, "
           f"SER out {base['ser_out']:.4f}, FM4 {base['fm4']:.2f}")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<14}{'sev':>4}  {'health':>6} {'mesh':<9} {'FM4':>5}  {'worst':<8} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<14}{s:>4}  {r['health']:>6} {r['mesh']:<9} {r['fm4']:>5}  {r['worst']:<8} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

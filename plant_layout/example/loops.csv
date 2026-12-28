@@ -1,0 +1,7 @@
+loop_id,tags,type,chapter,description
+LIC-401,LT-401 > LIC-401 > LV-401,control,10.2,Cooling tower basin level by the make-up valve (example)
+PIC-105,PT-105 > PIC-105 > VFD-101A,control,10.2,Pump discharge pressure by drive speed (example)
+TIC-201,TT-201 > TIC-201 > TCV-201,control,10.2,HX outlet temperature by the tower return valve (example)
+FIC-109,FT-109 > FIC-109 > FCV-109,control,10.2,Compressor 1 cooling water flow (example)
+SIF-601,TT-601 > TSH-601 > M-601,safety,10.3,Compressor 1 high discharge temperature trip: stops motor M-601 (example)
+SIF-602,VT-602 > VSH-602,safety,10.3,Compressor 2 high vibration trip (example: final element missing on purpose)

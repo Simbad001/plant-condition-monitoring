@@ -4,7 +4,7 @@ tube_fouling    0.3    0.72     9.4    9.1   -0.9  U         none
 tube_fouling    1.0    0.09    30.3   30.1   -0.9  U         tube-side fouling (U -30 %, tube dp +30 %): check water treatment, clean tubes
 shell_fouling   0.3    0.72     9.4    0.1   13.9  U         none
 shell_fouling   1.0    0.09    30.3    0.1   48.6  U         shell-side fouling (U -30 %, shell dp +49 %): plan bundle pull and clean
-tube_leak       0.3    0.55     0.5    0.1   -0.9  leak      tube leak (oil in cooling water 17 ppm): isolate, pressure-test, plug the tube
+tube_leak       0.3    0.55     0.5    0.1   -0.9  leak      tube leak (oil in cooling water 17 ppm): isolate, pressure-test, plug the tube (near the alert: repeat the oil-in-water sample at once to confirm)
 tube_leak       1.0     0.0     0.5    0.1   -0.9  leak      tube leak (oil in cooling water 52 ppm): isolate, pressure-test, plug the tube
 blockage        0.3    0.46     3.5   45.1   -0.9  dp_tube   tube blockage (tube dp +45 % with small U loss): backflush, check strainer, clean tubes
 blockage        1.0     0.0    10.4  150.2   -0.9  dp_tube   tube blockage (tube dp +150 % with small U loss): backflush, check strainer, clean tubes

@@ -11,19 +11,23 @@ Feature-level simulation with noise (sensors on the unit, online particle counte
   acc     pump on-load time per machine cycle vs baseline (%) - accumulator precharge loss
   vac     pump inlet vacuum rise (bar) - suction strainer clogged, cavitation
   relief  system pressure below setpoint at the relief test (bar) - relief valve leaking or set low
+  lvl     reservoir level lost per day at the same machine state, corrected for temperature (% of tank) - external leakage
+          (gap fix 27 Dec, audit item 16; drawn after the type sensor, so old results stay the same)
 Faults: pump wear, filter clogging, cooler fouling, particle contamination, water ingress, accumulator precharge loss,
 suction restriction (cavitation), relief valve fault.
 Unit types (VALVES): open-circuit industrial (base), servo / proportional (high cleanliness), mobile closed-circuit,
 press / injection unit with accumulators, lubrication oil unit (low pressure).
 Fault keys avoid the word "valve" (the re-check harness reserves it); messages may say valve.  All values are *example* values.
 Safety per ISO 4413 (verify); cleanliness per ISO 4406.  Simbad has no rules here.
+Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): external leakage (oil spray fire, environment)
 
 Run:  python -I m8_6_hydraulic_unit.py
 """
 import numpy as np
 
 FAULTS = ["healthy", "pump_wear", "filter_clog", "cooler_fouling", "contamination", "water_ingress", "precharge_loss",
-          "suction_restriction", "relief_fault"]
+          "suction_restriction", "relief_fault", "external_leak"]
+LEVEL_ALERT = 2.0   # % of tank lost per day more than normal (example; scatter 0.5 %)
 BASE_FAULTS = FAULTS[1:]
 RANK_FILTER = 1     # filter dP vs particle code: the worse one names the fault; 27 Dec wide sweep (2 x 300, fresh + mild): wrong 387 -> 62
 ISO_ALERT = 1.5     # ISO 4406 code rise alert (steps); 27 Dec wide sweep (with RANK_FILTER): 1.0 -> 1.5 cut wrong 62 -> 0 (1-step sample scatter is normal), cost ~1650 later mild finds
@@ -63,6 +67,7 @@ def simulate(fault="healthy", sev=1.0, seed=0, kind="open_circuit"):
         E = EXTRA[V["extra"]]
         sgn = -1 if E["mode"] == "drop" else 1
         sig[E["feat"]] = rng.normal(0, E["alert"] / 4) + (sgn * E["step"] * sev if is_(V["extra"]) else 0)
+    sig["lvl"] = rng.normal(0, 0.5) + (8 * sev if is_("external_leak") else 0)    # drawn after everything: old results unchanged
     return sig
 
 
@@ -75,7 +80,7 @@ def detect(sig, base, kind="open_circuit"):
     ch = lambda k: sig[k] - base[k]
     h = {"drain": 1 - 0.3 * ch("drain") / 1.0, "dpf": 1 - 0.3 * ch("dpf") / 0.5, "oilT": 1 - 0.3 * ch("oilT") / 4,
          "iso": 1 - 0.3 * ch("iso") / ISO_ALERT, "water": 1 - 0.3 * ch("water") / 12, "acc": 1 - 0.3 * ch("acc") / 8,
-         "vac": 1 - 0.3 * ch("vac") / 0.08, "relief": 1 - 0.3 * ch("relief") / 8}
+         "vac": 1 - 0.3 * ch("vac") / 0.08, "relief": 1 - 0.3 * ch("relief") / 8, "lvl": 1 - 0.3 * ch("lvl") / LEVEL_ALERT}
     off = {"pump_wear": "drain", "precharge_loss": "acc"}
     for f in V["drop"]:
         h.pop(off[f], None)
@@ -87,7 +92,11 @@ def detect(sig, base, kind="open_circuit"):
     health = min(h.values())
     fault = "none"
     if health < 0.7:
-        if V["extra"] and h[EXTRA[V["extra"]]["feat"]] < 0.7:
+        if h["lvl"] < 0.7:
+            fault = (f"external leakage (reservoir level {ch('lvl'):.1f} % of tank lost per day): walk the lines, check hoses, fittings "
+                     f"and cylinder rod seals - oil spray is a fire risk, catch the oil (environment)"
+                     + (" (near the alert: compare the level again at the same temperature at once to confirm)" if ch("lvl") < 1.5 * LEVEL_ALERT else ""))
+        elif V["extra"] and h[EXTRA[V["extra"]]["feat"]] < 0.7:
             E = EXTRA[V["extra"]]
             c = ch(E["feat"])
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
@@ -119,7 +128,7 @@ def baseline(n=5, kind="open_circuit"):
 
 WANT = {"healthy": "none", "pump_wear": "pump wear", "filter_clog": "filter clogging", "cooler_fouling": "cooler fouling",
         "contamination": "particle contamination", "water_ingress": "water ingress", "precharge_loss": "accumulator precharge loss",
-        "suction_restriction": "suction restriction", "relief_fault": "relief valve fault"}
+        "suction_restriction": "suction restriction", "relief_fault": "relief valve fault", "external_leak": "external leakage"}
 WANT_ALL = dict(WANT, **{k: v["name"] for k, v in EXTRA.items()})
 
 
@@ -131,12 +140,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<20}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<20}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

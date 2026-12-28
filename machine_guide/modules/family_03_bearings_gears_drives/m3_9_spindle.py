@@ -9,7 +9,7 @@ Features: velocity RMS, 1x, HF (envelope band) RMS, bearing outer-race line in t
 bearing temperature, tool runout (TIR), drawbar clamping force, non-synchronous (chatter) peak.
 Faults: bearing damage, lubrication/preload loss, tool unbalance, clamping fault (drawbar/taper), crash damage (bent
 shaft), chatter.  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): clamping fault (drawbar / taper - tool can be ejected), crash damage
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): clamping fault (drawbar / taper - tool can be ejected), crash damage
 
 Run:  python -I m3_9_spindle.py
 """
@@ -60,8 +60,12 @@ def detect(sig, base):
     if health < 0.7:
         if h["clamp"] < 0.7:
             fault = f"clamping fault (drawbar force {sig['clamp']:.1f} kN, runout {sig['tir']:.1f} um): check disc springs, clean taper"
+            if 1 - sig["clamp"] / base["clamp"] < 1.5 * 0.10:       # safety (tool ejection): alert = 10 % drawbar force loss
+                fault += " (near the alert: repeat the drawbar force measurement at once to confirm)"
         elif h["runout"] < 0.7:
             fault = f"crash damage (runout {sig['tir']:.1f} um with normal clamping, 1x up): check spindle nose and shaft run-out"
+            if sig["tir"] - base["tir"] < 1.5 * 1.5:                # safety: alert = 1.5 um runout rise
+                fault += " (near the alert: repeat the runout measurement at once to confirm)"
         elif h["bearing_line"] < 0.7:
             fault = "bearing damage (outer-race line in envelope up, HF up" + imp + "): plan spindle repair"
         elif h["temp"] < 0.7 or h["hf"] < 0.7:
@@ -87,11 +91,15 @@ WANT = {"healthy": "none", "bearing_damage": "bearing damage", "lubrication": "l
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<15}{'sev':>4}  {'health':>6} {'holder dB':>9} {'kurt x':>6}  {'worst':<12} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<15}{s:>4}  {r['health']:>6} {r['holder_db']:>9} {r['kurt_factor']:>6}  {r['worst']:<12} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     print("holder dB = Simbad holder health number (largest velocity or HF rise vs birth certificate; limit +6 dB)")

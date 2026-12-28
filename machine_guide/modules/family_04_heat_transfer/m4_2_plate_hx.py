@@ -10,7 +10,7 @@ Feature-level simulation with noise (values a historian gives after the standard
 Faults: hot-side fouling, cold-side fouling, internal leak (cracked or pinholed plate), external gasket leak,
 debris blocking the cold-side inlet port, temperature sensor drift.
 All values are *example* values. Simbad has no thermal rules; these follow standard practice (maker manuals, EN 1148).
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): internal leak (mixing of the two fluids), external gasket leak
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): internal leak (mixing of the two fluids), external gasket leak
 
 Run:  python -I m4_2_plate_hx.py
 """
@@ -51,8 +51,12 @@ def detect(sig, base):
             fault = f"temperature sensor drift (heat balance off by {sig['mism']:.0f} %): calibrate - close approach makes U very sensitive"
         elif h["cross"] < 0.7:
             fault = f"internal leak (process loop conductivity +{sig['cond'] - base['cond']:.0f} uS/cm): pressure or dye test, replace cracked plate"
+            if sig["cond"] - base["cond"] < 1.5 * 20:              # safety (fluids mixing): alert = 20 uS/cm conductivity rise
+                fault += " (near the alert: repeat the conductivity sample at once to confirm)"
         elif h["drip"] < 0.7:
             fault = f"external gasket leak ({sig['drip']:.1f} L/h): check tightening dimension, replace gasket"
+            if sig["drip"] - base["drip"] < 1.5 * 1.0:             # safety: alert = 1.0 L/h drip rise
+                fault += " (near the alert: repeat the drip measurement at once to confirm)"
         elif max(rh, rc) >= 40 and max(rh, rc) > 5 * max(du, 1):   # fouling gives dp% about 2.7 x U loss %, debris about 25 x
             side = "cold" if rc > rh else "hot"
             fault = f"debris in the {side}-side inlet port (dp {max(rh, rc):+.0f} %, small U loss): backflush, check strainer"
@@ -76,10 +80,14 @@ WANT = {"healthy": "none", "hot_fouling": "hot-side fouling", "cold_fouling": "c
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<15}{'sev':>4}  {'health':>6} {'U loss%':>7} {'dph%':>6} {'dpc%':>6}  {'worst':<8} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<15}{s:>4}  {r['health']:>6} {r['U_loss']:>7} {r['dph']:>6} {r['dpc']:>6}  {r['worst']:<8} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

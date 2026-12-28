@@ -9,18 +9,23 @@ Feature-level simulation with noise (extruder controller data, averaged per shif
   thrust  thrust bearing temperature rise (K)
   meltT   melt temperature rise at the die (K)
   feedT   feed throat temperature rise (K)
+  diep    melt pressure after the screen (head pressure minus screen pressure drop) vs baseline (bar) - blocked or cold
+          die, the cause of melt overpressure (gap fix 27 Dec, audit item 16; drawn last, old results unchanged; the
+          rupture disc and the pressure trip are checked by inspection and test - catalogue rows)
 Faults: screen clogging, surging, screw and barrel wear, heater band failure, thrust bearing wear, melt overheating,
 feed throat cooling failure.
 Extruder types (VALVES): single-screw (base), twin-screw compounder, blown film line, pipe / profile line, rubber extruder.
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): melt overheating (decomposition, overpressure), screen clogging (melt pressure rise)
+Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): melt overpressure (die blocked), melt overheating (decomposition, overpressure), screen clogging (melt pressure rise)
 Safety per EN 1114-1 (extruders) - verify.  Simbad has no rules here.
 
 Run:  python -I m8_4_extruder.py
 """
 import numpy as np
 
-FAULTS = ["healthy", "screen_clog", "surging", "screw_wear", "heater_band", "thrust_bearing", "melt_overheat", "feed_cooling"]
+FAULTS = ["healthy", "screen_clog", "surging", "screw_wear", "heater_band", "thrust_bearing", "melt_overheat", "feed_cooling",
+          "melt_overpressure"]
+DIE_ALERT = 25.0     # bar more die pressure than normal (example; scatter 6 bar)
 BASE_FAULTS = FAULTS[1:]
 SURGE_HINT = 0.0     # 27 Dec wide sweep: hint 0.8 moved the 5 wrong cases from mild surging to strong screw wear (5 -> 5) - no gain, off
 VALVES = {
@@ -58,6 +63,7 @@ def simulate(fault="healthy", sev=1.0, seed=0, kind="single_screw"):
         E = EXTRA[V["extra"]]
         sgn = -1 if E["mode"] == "drop" else 1
         sig[E["feat"]] = rng.normal(0, E["alert"] / 4) + (sgn * E["step"] * sev if is_(V["extra"]) else 0)
+    sig["diep"] = 200 + rng.normal(0, 6.0) + (150 * sev if is_("melt_overpressure") else 0)   # bar, drawn after everything
     return sig
 
 
@@ -70,7 +76,7 @@ def detect(sig, base, kind="single_screw"):
     ch = lambda k: sig[k] - base[k]
     h = {"dps": 1 - 0.3 * ch("dps") / 12, "surge": 1 - 0.3 * ch("surge") / 1.5, "outrpm": 1 - 0.3 * (-ch("outrpm")) / 4,
          "heat": 1 - 0.3 * abs(ch("heat")) / 5, "thrust": 1 - 0.3 * ch("thrust") / 8, "meltT": 1 - 0.3 * ch("meltT") / 5,
-         "feedT": 1 - 0.3 * ch("feedT") / 5}
+         "feedT": 1 - 0.3 * ch("feedT") / 5, "diep": 1 - 0.3 * ch("diep") / DIE_ALERT}
     off = {"heater_band": "heat"}
     for f in V["drop"]:
         h.pop(off[f], None)
@@ -82,7 +88,11 @@ def detect(sig, base, kind="single_screw"):
     health = min(h.values())
     fault = "none"
     if health < 0.7:
-        if V["extra"] and h[EXTRA[V["extra"]]["feat"]] < 0.7:
+        if h["diep"] < 0.7:
+            fault = (f"melt overpressure (pressure after the screen {ch('diep'):+.0f} bar, screen dp {ch('dps'):+.0f} bar): blocked or cold "
+                     f"die - slow or stop the screw before the pressure trip and the rupture disc, check die heaters and die"
+                     + (" (near the alert: read the melt pressure again at once to confirm)" if ch("diep") < 1.5 * DIE_ALERT else ""))
+        elif V["extra"] and h[EXTRA[V["extra"]]["feat"]] < 0.7:
             E = EXTRA[V["extra"]]
             c = ch(E["feat"])
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
@@ -114,7 +124,7 @@ def baseline(n=5, kind="single_screw"):
 
 WANT = {"healthy": "none", "screen_clog": "screen clogging", "surging": "surging", "screw_wear": "screw and barrel wear",
         "heater_band": "heater band failure", "thrust_bearing": "thrust bearing wear", "melt_overheat": "melt overheating",
-        "feed_cooling": "feed throat cooling failure"}
+        "feed_cooling": "feed throat cooling failure", "melt_overpressure": "melt overpressure"}
 WANT_ALL = dict(WANT, **{k: v["name"] for k, v in EXTRA.items()})
 
 
@@ -126,12 +136,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

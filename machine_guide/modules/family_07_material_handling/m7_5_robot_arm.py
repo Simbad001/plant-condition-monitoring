@@ -13,7 +13,7 @@ Feature-level simulation with noise (robot controller data on a fixed reference 
 Faults: reducer wear, grease degradation, bearing damage, brake wear, cable wear, calibration drift, collisions (tooling).
 Robot types (VALVES): articulated 6-axis (base), SCARA, delta, collaborative (cobot), palletiser.
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): brake wear (axis can drop on power loss), collisions
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): brake wear (axis can drop on power loss), collisions
 Simbad has no robot rules; brake test per ISO 10218-1 practice, repeatability per ISO 9283 (verify).
 
 Run:  python -I m7_5_robot_arm.py
@@ -88,10 +88,14 @@ def detect(sig, base, kind="articulated"):
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
         elif h["coll"] < 0.7:
             fault = f"collisions ({sig['coll']:.0f} collision stops per day): check tooling, part position and the cell layout"
+            if ch("coll") < 1.5 * 1.5:                             # safety: alert = 1.5 stops per day
+                fault += " (near the alert: repeat the stop count over the next shift at once to confirm)"
         elif h["cable"] < 0.7:
             fault = f"cable wear ({sig['cable']:.0f} encoder/bus errors per day): inspect the dress pack and axis 4-6 cables"
         elif h.get("brake", 1) < 0.7:
             fault = f"brake wear (holding torque {ch('brake'):.0f} % down at the brake test): replace the axis brake/motor - arm may drop when powered off"
+            if ch("brake") < 1.5 * 8:                              # safety (axis drop): alert = 8 % holding torque loss
+                fault += " (near the alert: repeat the brake test at once to confirm)"
         elif h["vib"] < 0.7:
             fault = f"bearing damage (joint vibration {ch('vib'):+.0f} dB on the reference move): plan reducer/bearing change"
         elif h["backl"] < 0.7:
@@ -123,12 +127,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

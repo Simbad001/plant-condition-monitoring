@@ -1,5 +1,5 @@
 true condition     sev  health life y  worst     detected
-healthy              1    0.95   47.1  relief    none
+healthy              1    0.92   47.1  MDMT      none
 general_corrosion  0.3    0.74   22.1  corr_rate none
 general_corrosion  1.0    0.11    9.7  corr_rate general corrosion (rate 0.38 mm/year, about 10 years left): check process chemistry, shorten inspection interval
 pitting            0.3    0.74   35.0  pitting   none
@@ -14,5 +14,7 @@ relief_leak        0.3    0.68   47.1  relief    relief device leak (outlet acou
 relief_leak        1.0    0.35   47.1  relief    relief device leak (outlet acoustic level up): passing or simmering - check set pressure margin, overhaul device
 flange_leak        0.3    0.56   47.1  leak      flange leak (162 ppm at nozzles): tighten to procedure or replace gasket
 flange_leak        1.0     0.0   47.1  leak      flange leak (512 ppm at nozzles): tighten to procedure or replace gasket
+low_metal_temp     0.3    0.53   47.1  MDMT      low metal temperature (margin to MDMT 13 K smaller, 28 K left): auto-refrigeration while depressurising - slow the blowdown, do not repressurise while cold (brittle fracture risk), check the MDMT and impact test basis
+low_metal_temp     1.0     0.0   47.1  MDMT      low metal temperature (margin to MDMT 37 K smaller, 4 K left): auto-refrigeration while depressurising - slow the blowdown, do not repressurise while cold (brittle fracture risk), check the MDMT and impact test basis
 
-15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

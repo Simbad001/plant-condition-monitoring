@@ -12,7 +12,7 @@ Faults: flight wear (less conveyed per turn, torque not up), build-up (less conv
 hanger bearing wear, bent shaft, end seal leak.
 Screw types (VALVES): U-trough (base), shaftless spiral, screw feeder, thermal (heated/cooled) screw, vertical screw.
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): plugging / choke (overload, dust release), end seal leak (dust)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): plugging / choke (overload, dust release), end seal leak (dust)
 Simbad has no rules here; capacity and power per DIN 15262 / CEMA 350 practice.
 
 Run:  python -I m7_2_screw_conveyor.py
@@ -22,6 +22,7 @@ import numpy as np
 FAULTS = ["healthy", "flight_wear", "buildup", "plugging", "hanger_wear", "shaft_bent", "seal_leak"]
 BASE_FAULTS = FAULTS[1:]
 PLUG_HINT = 0.7      # plug trips/h below the alarm that point to plugging when torque alarms; 27 Dec wide sweep (2 x 300, fresh + mild): mild wrong 148 -> 53 and 124 -> 59, fresh unchanged
+SEAL_FIRST = True    # 28 Dec: end seal leak is safety-related (module header), so it is checked with plugging, before the process signs
 COMBINED = False     # 27 Dec check: combined torque+throughput split tested (old 9 vs new 8 wrong over 3 samples) - no clear gain, old split kept
 VALVES = {
     "u_trough":   dict(extra=None, drop=[]),
@@ -87,6 +88,12 @@ def detect(sig, base, kind="u_trough"):
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
         elif h["plug"] < 0.7:
             fault = f"plugging or choke ({sig['plug']:.0f} torque spikes / high-level trips per hour): clear discharge, check feed rate - chokes twist shafts"
+            if ch("plug") < 1.5 * 1.5:                             # safety (overload, dust release): alert = 1.5 trips per hour
+                fault += " (near the alert: repeat the trip count over the next hour at once to confirm)"
+        elif SEAL_FIRST and h["dust"] < 0.7:
+            fault = f"end seal leak (dust {ch('dust'):+.0f} dB at the seal): repack or replace end seal"
+            if ch("dust") < 1.5 * 6:                               # safety (dust): alert = 6 dB
+                fault += " (near the alert: repeat the dust reading at once to confirm)"
         elif h.get("hang", 1) < 0.7:
             fault = f"hanger bearing wear (hanger {ch('hang'):+.0f} K above trough): replace hanger bushing before the flight hits the trough"
         elif h.get("vib", 1) < 0.7:
@@ -100,8 +107,10 @@ def detect(sig, base, kind="u_trough"):
             fault = f"plugging starting (torque {ch('torque'):+.0f} %, plug trips rising {ch('plug'):+.1f} per hour): check discharge and feed rate"
         elif h["torque"] < 0.7:
             fault = f"build-up on the flights (torque {ch('torque'):+.0f} % at same throughput): clean flights, check moisture"
-        elif h["dust"] < 0.7:
+        elif h["dust"] < 0.7 and not SEAL_FIRST:
             fault = f"end seal leak (dust {ch('dust'):+.0f} dB at the seal): repack or replace end seal"
+            if ch("dust") < 1.5 * 6:                               # safety (dust): alert = 6 dB
+                fault += " (near the alert: repeat the dust reading at once to confirm)"
         else:
             fault = "unclear: analyst review"
     return dict(health=round(health, 2), fault=fault, worst=min(h, key=h.get))
@@ -125,12 +134,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

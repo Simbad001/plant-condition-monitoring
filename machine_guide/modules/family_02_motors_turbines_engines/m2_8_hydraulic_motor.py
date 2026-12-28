@@ -5,7 +5,7 @@ mechanical efficiency are recomputed from them), case drain flow, case temperatu
 case pressure, boost (replenishing) pressure, pressure ripple at the piston frequency, 1x speed ripple,
 bearing envelope prominence, high-frequency noise, oil particle code (ISO 4406, >14 um) and water.
 Then detects the fault. All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): internal leakage (loss of load holding on winches and cranes), case drain restricted (shaft seal blow-out)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): internal leakage (loss of load holding on winches and cranes), case drain restricted (shaft seal blow-out)
 
 Run:  python -I m2_8_hydraulic_motor.py
 """
@@ -70,6 +70,8 @@ def detect(sig, base):
             fault = "cavitation (boost/replenishing pressure low, high-frequency noise up): check charge pump, anti-cavitation valves, overrunning load"
         elif d_pc > 0.6:
             fault = "case pressure high (case drain line restricted): clear drain line/filter - shaft seal at risk"
+            if d_pc < 1.5 * 0.6:                                    # safety (shaft seal blow-out): alert = 0.6 bar case pressure rise
+                fault += " (near the alert: repeat the case pressure reading at once to confirm)"
         elif r["env"] > 1.6:
             fault = "bearing damage (envelope line at bearing defect frequency): oil analysis, plan bearing change"
         elif r["ripple_1x"] > 1.6:
@@ -80,6 +82,8 @@ def detect(sig, base):
             fault = "mechanical friction up (torque efficiency down, drain normal, case hotter): check lubrication, side load, internal rubbing"
         elif d_v > 1.0 or r["q_drain"] > 1.4:
             fault = "internal leakage (case drain up, volumetric efficiency down): piston/barrel wear - plan exchange unit"
+            if d_v < 1.5 * 0.9 and r["q_drain"] - 1 < 1.5 * 0.5:    # safety (load holding): alerts 0.9 points eta_v and drain ratio 1.5
+                fault += " (near the alert: repeat the drain flow measurement at once to confirm)"
         elif d_iso > 1.0:
             fault = "oil contamination (particle code up): find ingress, filter, check filter bypass"
         elif r["water"] > 1.95:
@@ -104,10 +108,14 @@ if __name__ == "__main__":
     print(f"Baseline: volumetric eff {base['eta_v']:.4f}, mechanical eff {base['eta_hm']:.4f}, "
           f"case drain {base['q_drain']:.1f} L/min, speed {base['n']:.0f} rpm, torque {base['T']:.0f} N.m")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<22}{'sev':>4}  {'health':>6} {'eta_v':>7} {'eta_hm':>7} {'drain':>6}  detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<22}{s:>4}  {r['health']:>6} {r['eta_v']:>7} {r['eta_hm']:>7} {r['drain']:>6}  {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

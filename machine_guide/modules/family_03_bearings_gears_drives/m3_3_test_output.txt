@@ -19,4 +19,4 @@ bearing        1.0    0.65 Normal     2.98  bearing  input bearing outer race (e
 oil_debris     0.3    0.43 Normal     2.89  debris   oil debris up with vibration normal (early wear): oil analysis, ferrography, filter check
 oil_debris     1.0     0.0 Normal     2.89  debris   oil debris up with vibration normal (early wear): oil analysis, ferrography, filter check
 
-17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+named 13 of 16 faults; 3 mild faults still rated healthy; healthy case rated healthy

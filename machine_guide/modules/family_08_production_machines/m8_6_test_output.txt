@@ -16,6 +16,8 @@ suction_restriction  0.3     0.7  vac    none
 suction_restriction  1.0     0.0  vac    suction restriction (inlet vacuum +0.29 bar): clean the suction strainer, check oil level and viscosity - the pump cavitates
 relief_fault         0.3     0.8  relief none
 relief_fault         1.0    0.14  relief relief valve fault (system 23 bar below setpoint at the relief test): check the relief valve seat and setting - retest after repair
+external_leak        0.3    0.68  lvl    external leakage (reservoir level 2.1 % of tank lost per day): walk the lines, check hoses, fittings and cylinder rod seals - oil spray is a fire risk, catch the oil (environment) (near the alert: compare the level again at the same temperature at once to confirm)
+external_leak        1.0     0.0  lvl    external leakage (reservoir level 7.7 % of tank lost per day): walk the lines, check hoses, fittings and cylinder rod seals - oil spray is a fire risk, catch the oil (environment)
 
-17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)
 type names missing from their messages: none

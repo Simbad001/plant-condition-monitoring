@@ -16,5 +16,7 @@ maldistribution        0.3    0.75   2.01  radial    none
 maldistribution        1.0    0.09   2.01  radial    maldistribution (29 K across the bed): check distributor, channelling, hot spots
 cooling_loss           0.3    0.66   1.71  cooling   cooling loss (UA 83% of design, runaway margin 1.71): check coolant flow and fouling, reduce feed
 cooling_loss           1.0     0.0    1.0  cooling   cooling loss (UA 49% of design, runaway margin 1.00): check coolant flow and fouling, reduce feed
+tc_fault               0.3    0.62   2.01  tc_pair   thermocouple disagreement (redundant pair 8 K apart, +6 K vs normal): one bed thermocouple drifting or failed - a hot spot can be missed; compare with neighbours, run the 10.1 checks, replace (near the alert: read both again at once to confirm)
+tc_fault               1.0     0.0   2.01  tc_pair   thermocouple disagreement (redundant pair 22 K apart, +20 K vs normal): one bed thermocouple drifting or failed - a hot spot can be missed; compare with neighbours, run the 10.1 checks, replace
 
-17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+19/19 cases named correctly (a mild fault still rated healthy counts as correct)

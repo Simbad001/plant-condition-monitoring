@@ -128,7 +128,8 @@ def detect(sig, base):
         elif h["harm"] < 0.7:
             fault = "distributed wear (2x/3x GMF up): contact pattern, oil analysis"
         elif mesh != "Normal":
-            fault = f"mesh amplitude up {rise:+.1f} dB - {mesh}: compare at the same load, then inspect"
+            why = ([f"mesh amplitude up {rise:+.1f} dB"] if rise > 6 else []) + ([f"planet-pass sidebands x{g_pp:.1f} over the healthy run"] if g_pp > 2 else [])
+            fault = f"{' and '.join(why)} - {mesh}: compare at the same load, then inspect"
         elif h["debris"] < 0.7:
             fault = "oil debris up with vibration normal (early wear): oil analysis, chip detector"
         else:
@@ -151,10 +152,14 @@ if __name__ == "__main__":
     print(f"Carrier {FC:.3f} Hz, GMF {GMF:.2f} Hz, planet pass {F_PP:.3f} Hz, sun fault {F_SUNF:.2f} Hz, "
           f"planet fault {F_PLF:.3f} Hz (2x {2 * F_PLF:.3f}), ratio {F_SUN / FC:.3f}")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<14}{'sev':>4}  {'health':>6} {'mesh':<9} {'Simbad today':<14} {'worst':<11} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<14}{s:>4}  {r['health']:>6} {r['mesh']:<9} {r['simbad_today']:<14} {r['worst']:<11} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

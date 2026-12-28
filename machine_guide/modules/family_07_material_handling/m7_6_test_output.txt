@@ -2,11 +2,11 @@ true condition   sev  health  worst  detected
 healthy            1    0.94  tyre   none
 battery_fade     0.3    0.75  batt   none
 battery_fade     1.0    0.12  batt   battery fade (capacity +15 % vs new): check cell voltages and water level, plan pack replacement
-chain_wear       0.3    0.64  chain  lift-chain wear (elongation +0.7 %): measure over a set length, replace chains at about 2-3 % (maker limit)
+chain_wear       0.3    0.64  chain  lift-chain wear (elongation +0.7 %): measure over a set length, replace chains at about 2-3 % (maker limit) (near the alert: repeat the elongation measurement at once to confirm)
 chain_wear       1.0     0.0  chain  lift-chain wear (elongation +2.5 %): measure over a set length, replace chains at about 2-3 % (maker limit)
-hyd_drift        0.3    0.68  drift  hydraulic drift (mast lowers +16 mm per 10 min with load): check lift cylinder seals and the lowering valve
+hyd_drift        0.3    0.68  drift  hydraulic drift (mast lowers +16 mm per 10 min with load): check lift cylinder seals and the lowering valve (near the alert: repeat the mast hold test at once to confirm)
 hyd_drift        1.0     0.0  drift  hydraulic drift (mast lowers +58 mm per 10 min with load): check lift cylinder seals and the lowering valve
-fork_wear        0.3    0.66  fork   fork wear (heel 3 % thinner): withdraw the fork pair at 10 % wear (ISO 5057)
+fork_wear        0.3    0.66  fork   fork wear (heel 3 % thinner): withdraw the fork pair at 10 % wear (ISO 5057) (near the alert: repeat the heel thickness measurement at once to confirm)
 fork_wear        1.0     0.0  fork   fork wear (heel 10 % thinner): withdraw the fork pair at 10 % wear (ISO 5057)
 brake_wear       0.3    0.85  brake  none
 brake_wear       1.0     0.2  brake  brake wear (braking distance +21 %): adjust or reline brakes - take the truck out of use if over the limit

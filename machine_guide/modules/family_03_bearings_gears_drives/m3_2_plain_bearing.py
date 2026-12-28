@@ -121,10 +121,14 @@ if __name__ == "__main__":
     print(f"Baseline: 1x {base['a1']:.1f} um 0-pk, overall {base['pp']:.1f} um pk-pk, metal {base['tmetal']:.1f} C, "
           f"attitude {base['att']:.0f} deg")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<15}{'sev':>4}  {'health':>6} {'pp um':>6} {'metal':>6}  {'worst':<10} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<15}{s:>4}  {r['health']:>6} {r['pp']:>6} {r['tmetal']:>6}  {r['worst']:<10} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

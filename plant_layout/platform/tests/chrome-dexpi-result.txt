@@ -1,0 +1,18 @@
+module loaded in the browser: function, DOMParser function
+ok   C01V04-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   C02V03-VER.EX02.xml: browser (DOMParser) result = node (own parser) result
+ok   C03V04-VER.EX02.xml: browser (DOMParser) result = node (own parser) result
+ok   DEXPI12-C02V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   E01V02-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   E03V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   E06V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   I01V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   I02V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   I03V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   P01V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   P04V01-VER.EX01.xml: browser (DOMParser) result = node (own parser) result
+ok   browser export text = node export text
+ok   browser round trip: lines, inline, loops equal, 31 machines
+ok   browser: malformed file gives a clean error: The file is not well-formed XML, so nothing was imported. This page contains the following errors:er
+ok   no uncaught JavaScript errors in the page
+16 passed, 0 failed

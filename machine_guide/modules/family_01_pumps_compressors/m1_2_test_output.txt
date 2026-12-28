@@ -2,15 +2,15 @@ Theoretical flow: 67.9 L/min, plunger frequency 15 Hz
 
 true condition                     sev  health     eta  detected
 healthy                              1     1.0     1.0  none
-suction_valve (plunger 1)          0.3     0.6    0.96  suction valve / packing leak on plunger 1
-suction_valve (plunger 3)          0.3     0.6    0.96  suction valve / packing leak on plunger 3
+suction_valve (plunger 1)          0.3     0.6    0.96  suction valve / packing leak on plunger 1 (near the alert: repeat the pressure-pattern measurement at once to confirm)
+suction_valve (plunger 3)          0.3     0.6    0.96  suction valve / packing leak on plunger 3 (near the alert: repeat the pressure-pattern measurement at once to confirm)
 suction_valve (plunger 1)          1.0     0.0   0.867  suction valve / packing leak on plunger 1
 suction_valve (plunger 3)          1.0     0.0   0.867  suction valve / packing leak on plunger 3
 discharge_valve (plunger 1)        0.3     0.6    0.96  discharge valve leak on plunger 1
 discharge_valve (plunger 3)        0.3     0.6    0.96  discharge valve leak on plunger 3
 discharge_valve (plunger 1)        1.0     0.0   0.867  discharge valve leak on plunger 1
 discharge_valve (plunger 3)        1.0     0.0   0.867  discharge valve leak on plunger 3
-packing_wear                       0.3    0.64   0.964  uniform flow loss: packing or valve wear on all plungers, or relief valve passing
+packing_wear                       0.3    0.64   0.964  uniform flow loss: packing or valve wear on all plungers, or relief valve passing (near the alert: repeat the flow measurement at once to confirm)
 packing_wear                       1.0     0.0    0.88  uniform flow loss: packing or valve wear on all plungers, or relief valve passing
 cavitation                         0.3     0.0   0.992  cavitation / incomplete filling (check suction pressure and dampener)
 cavitation                         1.0     0.0   0.913  cavitation / incomplete filling (check suction pressure and dampener)

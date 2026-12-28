@@ -10,16 +10,20 @@ Feature-level simulation with noise (online sensors + inspection data):
   hanger  change of spring hanger travel from the cold/hot survey reference (mm)
   cui     wet-insulation indicator from thermography (K)
   leak    acoustic / gas leak sensor reading along the line (ppm equivalent)
+  ejmov   expansion joint (bellows) movement as % of its rated movement, from a displacement transducer or tie-rod gap
+          (gap fix 27 Dec, audit item 16; drawn after the type sensor, so old results stay the same)
 Faults: general corrosion, erosion, vibration fatigue, water hammer, support failure, corrosion under insulation, leak.
 All values are *example* values. Simbad has no rules here; these follow piping integrity practice (API 570, ASME B31.3,
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): general corrosion, erosion, vibration fatigue, water hammer, support failure, corrosion under insulation, leak
+Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): general corrosion, erosion, vibration fatigue, water hammer, support failure, corrosion under insulation, leak, expansion joint movement
 EN 13480, Energy Institute vibration guideline).
 
 Run:  python -I m6_1_process_piping.py
 """
 import numpy as np
 
-FAULTS = ["healthy", "general_corrosion", "erosion", "vibration_fatigue", "water_hammer", "support_failure", "cui", "leak"]
+FAULTS = ["healthy", "general_corrosion", "erosion", "vibration_fatigue", "water_hammer", "support_failure", "cui", "leak",
+          "bellows"]
+EJ_ALERT = 12.0                    # % of rated movement more than normal (example; scatter 3 %)
 T_NOW, T_MIN = 5.2, 2.41           # mm: thinnest measured (elbow) and required pressure thickness (example)
 
 # Pipe types (example values).  cr0 = straight-pipe wall loss rate (mm/year), elb0 = bend/straight rate ratio,
@@ -29,8 +33,8 @@ BASE_FAULTS = FAULTS[1:]
 PIPES = {
     "carbon_steel": dict(cr0=0.05, elb0=1.2, surge0=0.7, extra=None, drop=[]),
     "stainless":    dict(cr0=0.005, elb0=1.2, surge0=0.7, extra="scc", drop=[]),           # chloride stress corrosion cracking
-    "buried":       dict(cr0=0.03, elb0=1.2, surge0=0.7, extra="cp_loss", drop=["cui", "support_failure", "vibration_fatigue"]),
-    "plastic":      dict(cr0=0.0, elb0=1.0, surge0=0.6, extra="creep", drop=["general_corrosion", "cui"]),  # PE / PVC / GRP
+    "buried":       dict(cr0=0.03, elb0=1.2, surge0=0.7, extra="cp_loss", drop=["cui", "support_failure", "vibration_fatigue", "bellows"]),
+    "plastic":      dict(cr0=0.0, elb0=1.0, surge0=0.6, extra="creep", drop=["general_corrosion", "cui", "bellows"]),  # PE / PVC / GRP
     "lined":        dict(cr0=0.0, elb0=1.0, surge0=0.7, extra="liner_breach", drop=["general_corrosion", "erosion"]),  # PTFE/PP-lined steel
     "sour":         dict(cr0=0.08, elb0=1.2, surge0=0.7, extra="hic", drop=[]),            # wet H2S: hydrogen cracking
     "steam":        dict(cr0=0.04, elb0=1.5, surge0=0.6, extra=None, drop=[]),             # FAC in condensate, condensate hammer
@@ -66,6 +70,8 @@ def simulate(fault="healthy", sev=1.0, seed=0, pipe="carbon_steel"):
             sig[E["feat"]] = E["lvl"] * g(0.1) * (1 + E["step"] * on)
         else:
             sig[E["feat"]] = E["lvl"] + rng.normal(0, 0.06 * E["alert"] * 2.5) + E["step"] * on
+    if "bellows" not in P["drop"]:                                     # drawn after everything: old results unchanged
+        sig["ejmov"] = 60 + rng.normal(0, 3) + (50 * sev if is_("bellows") else 0)
     return sig
 
 
@@ -79,7 +85,10 @@ def detect(sig, base, pipe="carbon_steel"):
          "vibration": 1 - 0.3 * 20 * np.log10(sig["vib"] / base["vib"]) / 6,
          "hanger": 1 - 0.3 * abs(sig["hanger"] - base["hanger"]) / 10, "bend_rate": 1 - 0.3 * (sig["elb"] - base["elb"]) / 0.5,
          "CUI": 1 - 0.3 * (sig["cui"] - base["cui"]) / 2, "corr_rate": 1 - 0.3 * (sig["cr"] - base["cr"]) / 0.05}
-    off = {"cui": "CUI", "support_failure": "hanger", "vibration_fatigue": "vibration", "general_corrosion": "corr_rate", "erosion": "bend_rate"}
+    off = {"cui": "CUI", "support_failure": "hanger", "vibration_fatigue": "vibration", "general_corrosion": "corr_rate", "erosion": "bend_rate",
+           "bellows": "bellows"}
+    if "ejmov" in sig:
+        h["bellows"] = 1 - 0.3 * (sig["ejmov"] - base["ejmov"]) / EJ_ALERT
     for f in P["drop"]:
         h.pop(off[f], None)
     if P["extra"]:
@@ -97,6 +106,11 @@ def detect(sig, base, pipe="carbon_steel"):
         elif P["extra"] and h[EXTRA[P["extra"]]["feat"]] < 0.7:
             E = EXTRA[P["extra"]]; k = E["feat"]
             fault = E["text"].format(20 * np.log10(sig[k] / base[k]) if E["mode"] == "ratio" else sig[k])
+        elif h.get("bellows", 1) < 0.7:
+            dm = sig["ejmov"] - base["ejmov"]
+            fault = (f"expansion joint movement out of range ({sig['ejmov']:.0f} % of rated movement, {dm:+.0f} % vs normal): inspect "
+                     f"the bellows for squirm and cracks, check anchors, guides and tie rods, count cycles against the rated life"
+                     + (" (near the alert: read the movement again at once to confirm)" if dm < 1.5 * EJ_ALERT else ""))
         elif h["surge"] < 0.7:
             fault = f"water hammer (transient {sig['surge']:.2f} x design pressure): slow valve closing, check check-valves and pump trips"
         elif h.get("vibration", 1) < 0.7:
@@ -121,7 +135,7 @@ def baseline(n=5, pipe="carbon_steel"):
 
 WANT = {"healthy": "none", "general_corrosion": "general corrosion", "erosion": "erosion",
         "vibration_fatigue": "vibration fatigue", "water_hammer": "water hammer", "support_failure": "support failure",
-        "cui": "corrosion under insulation", "leak": "leak"}
+        "cui": "corrosion under insulation", "leak": "leak", "bellows": "expansion joint"}
 WANT_ALL = dict(WANT, scc="stress corrosion cracking", cp_loss="cathodic protection loss", creep="creep",
                 liner_breach="liner breach", hic="hydrogen-induced cracking")     # type-specific faults (variant check)
 
@@ -133,10 +147,14 @@ def faults_for(pipe):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<18}{'sev':>4}  {'health':>6} {'life y':>6}  {'worst':<9} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<18}{s:>4}  {r['health']:>6} {r['life_years']:>6}  {r['worst']:<9} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

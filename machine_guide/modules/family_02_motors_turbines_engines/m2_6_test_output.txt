@@ -1,7 +1,7 @@
 Baseline: compressor efficiency 0.8610, EGT spread 13.5 K, heat rate 10493 kJ/kWh
 
 true condition       sev  health   eta_c spread  detected
-healthy                1    0.94  0.8596   10.0  none
+healthy                1    0.89  0.8596   10.0  none
 comp_fouling         0.3    0.64  0.8521   10.0  compressor fouling (compressor efficiency down, flow down): online / offline water wash
 comp_fouling         1.0     0.0  0.8346   10.0  compressor fouling (compressor efficiency down, flow down): online / offline water wash
 inlet_filter         0.3     0.7  0.8596   10.0  inlet filter loading (pressure drop up): pulse-clean or replace filters
@@ -18,5 +18,17 @@ bearing_debris       0.3    0.74  0.8596   10.0  none
 bearing_debris       1.0    0.16  0.8596   10.0  bearing distress (oil debris rising): check chip detectors, oil analysis, plan inspection
 stall                0.3    0.76  0.8596   10.0  none
 stall                1.0    0.21  0.8596   10.0  compressor stall / surge precursor (discharge pressure fluctuating): unload, check IGVs and bleed valves
+gas_leak             0.3    0.16  0.8596   10.0  enclosure gas detected (+5.6 % LEL): find the fuel gas leak (fittings, flanges, fuel module), keep the ventilation running, no hot work - trip and isolate fuel at the high alarm
+gas_leak             1.0     0.0  0.8596   10.0  enclosure gas detected (+19.6 % LEL): find the fuel gas leak (fittings, flanges, fuel module), keep the ventilation running, no hot work - trip and isolate fuel at the high alarm
+enclosure_vent       0.3    0.56  0.8596   10.0  enclosure ventilation flow low (15 % down): start the standby fan, check dampers and filters - gas could build up and the enclosure overheats (near the alert: repeat the airflow reading at once to confirm)
+enclosure_vent       1.0     0.0  0.8596   10.0  enclosure ventilation flow low (43 % down): start the standby fan, check dampers and filters - gas could build up and the enclosure overheats
+flame_signal         0.3    0.59  0.8596   10.0  flame signal weak (scanner intensity 21 % down): clean the scanner lens and cooling air, check igniter and fuel pressure, read the failed-start log - flame-out or failed ignition risk (near the alert: repeat the scanner check at once to confirm)
+flame_signal         1.0     0.0  0.8596   10.0  flame signal weak (scanner intensity 56 % down): clean the scanner lens and cooling air, check igniter and fuel pressure, read the failed-start log - flame-out or failed ignition risk
+lube_header          0.3    0.81  0.8596   10.0  none
+lube_header          1.0     0.0  0.8596   10.0  lube oil header pressure low (0.51 bar down): check the running pump, pressure control, cooler, and that the auxiliary pump starts - trip on the low-low switch
+thrust_wear          0.3    0.22  0.8596   10.0  axial position / thrust wear (rotor moved +78 um, thrust pad +6.5 K): check thrust balance, oil supply to the pads, compressor condition - trip at the axial trip value
+thrust_wear          1.0     0.0  0.8596   10.0  axial position / thrust wear (rotor moved +253 um, thrust pad +20.5 K): check thrust balance, oil supply to the pads, compressor condition - trip at the axial trip value
+oil_filter           0.3    0.58  0.8596   10.0  lube oil filter dp high (+0.28 bar): change over to the clean filter, renew the element, check oil cleanliness
+oil_filter           1.0     0.0  0.8596   10.0  lube oil filter dp high (+0.84 bar): change over to the clean filter, renew the element, check oil cleanliness
 
-17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+29/29 cases named correctly (a mild fault still rated healthy counts as correct)

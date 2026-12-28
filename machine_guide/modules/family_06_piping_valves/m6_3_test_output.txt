@@ -2,13 +2,13 @@ true condition   sev  health  worst     detected
 healthy            1    0.96  switch    none
 seat_passing     0.3    0.72  passing   none
 seat_passing     1.0    0.02  passing   seat passing (acoustic across closed seat +20 dB): isolation not tight - double block and bleed, plan repair
-packing_leak     0.3    0.56  emission  packing leak (177 ppm at the stem): re-tighten to procedure or repack
+packing_leak     0.3    0.56  emission  packing leak (177 ppm at the stem): re-tighten to procedure or repack (near the alert: repeat the sniffer measurement at once to confirm)
 packing_leak     1.0     0.0  emission  packing leak (527 ppm at the stem): re-tighten to procedure or repack
-slow_stroke      0.3    0.67  stroke    slow stroke (stroke time x1.22, torque normal): check air supply, exhaust, solenoid, actuator spring
+slow_stroke      0.3    0.67  stroke    slow stroke (stroke time x1.22, torque normal): check air supply, exhaust, solenoid, actuator spring (near the alert: repeat the stroke test at once to confirm)
 slow_stroke      1.0     0.0  stroke    slow stroke (stroke time x1.78, torque normal): check air supply, exhaust, solenoid, actuator spring
 sticking         0.3    0.73  torque    none
 sticking         1.0     0.1  torque    sticking (breakaway torque +9.0 dB): deposits, seat galling or binding - may not close on demand
-limit_switch     0.3     0.6  switch    limit switch fault (2 disagreements with travel): adjust or replace switch - wrong position shown to the DCS
+limit_switch     0.3     0.6  switch    limit switch fault (2 disagreements with travel): adjust or replace switch - wrong position shown to the DCS (near the alert: repeat the position check at once to confirm)
 limit_switch     1.0     0.0  switch    limit switch fault (4 disagreements with travel): adjust or replace switch - wrong position shown to the DCS
 actuator_air     0.3    0.38  air       actuator air leak (air use x2.0): check diaphragm or piston seals, tubing
 actuator_air     1.0     0.0  air       actuator air leak (air use x4.3): check diaphragm or piston seals, tubing

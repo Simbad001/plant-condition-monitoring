@@ -14,5 +14,15 @@ low_draft              0.3    0.78  draft     none
 low_draft              1.0    0.25  draft     loss of draft (arch +4 Pa): open stack damper, check casing leaks and air registers - flue gas leaks out
 convection_fouling     0.3    0.84  conv_dp   none
 convection_fouling     1.0    0.43  conv_dp   convection section fouling (stack +38 K, convection dp +48 %): soot blow or wash
+fuel_tightness         0.3    0.34  vps       fuel shut-off tightness test failing (pressure change +4.4 mbar between the shut-off valves): do not light off - service or replace the passing shut-off valve, then repeat the proving test
+fuel_tightness         1.0     0.0  vps       fuel shut-off tightness test failing (pressure change +14.9 mbar between the shut-off valves): do not light off - service or replace the passing shut-off valve, then repeat the proving test
+purge_flow             0.3    0.77  purge     none
+purge_flow             1.0    0.14  purge     purge air flow low (29 % below the purge set point): check fan or stack damper position and the flow proving - an incomplete purge can leave fuel gas in the firebox
+flame_signal           0.3    0.77  flame     none
+flame_signal           1.0    0.07  flame     flame signal weak (weakest scanner 46 % down): clean the scanner sight tube and purge air, check pilot and burner tip - burner trips and relight risk
+tc_fault               0.3    0.66  pair      tube-skin thermocouple fault (paired thermocouples differ by 9 K, hot spot +8 K seen by one only): check the thermocouple attachment - confirm the tube temperature with an IR pyrometer before acting; a failing thermocouple can also hide overheating (near the alert: repeat the thermocouple reading with an IR pyrometer at once to confirm)
+tc_fault               1.0     0.0  pair      tube-skin thermocouple fault (paired thermocouples differ by 30 K, hot spot +29 K seen by one only): check the thermocouple attachment - confirm the tube temperature with an IR pyrometer before acting; a failing thermocouple can also hide overheating
+damper                 0.3    0.29  dmp       stack damper position fault (actual position 12 % away from the command, arch draft -21 Pa): check actuator, linkage and position transmitter; free the damper or block it open - a damper stuck closed gives positive firebox pressure and a poor purge
+damper                 1.0     0.0  dmp       stack damper position fault (actual position 40 % away from the command, arch draft -11 Pa): check actuator, linkage and position transmitter; free the damper or block it open - a damper stuck closed gives positive firebox pressure and a poor purge
 
-15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+25/25 cases named correctly (a mild fault still rated healthy counts as correct)

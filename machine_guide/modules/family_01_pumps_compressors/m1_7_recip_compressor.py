@@ -3,6 +3,8 @@
 Simulates crank-angle resolved cylinder pressures (head end HE and crank end CE), valve cover
 temperatures, rod drop, packing temperature, crosshead and cylinder accelerometers and frame
 velocity; then detects the fault. All values are *example* values.
+Gap fix 27 Dec (audit item 16; drawn after the old signals so the old results stay the same): cylinder and packing
+lubricator divider-block cycle time (the no-flow switch alarms when one cycle takes too long).
 Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): liquid carry-over, packing leak (gas release), crosshead, frame
 
 Run:  python -I m1_7_recip_compressor.py
@@ -22,7 +24,8 @@ REVS = 10
 REVERSAL = (25.0, 205.0)            # crank angles of rod load reversal (example)
 
 FAULTS = ["healthy", "suction_valve", "discharge_valve", "rings", "rider_band", "packing",
-          "crosshead", "liquid", "frame"]
+          "crosshead", "liquid", "frame", "lubricator"]
+LUBE_ALERT = 25.0   # % longer divider-block cycle time (example; scatter about 6 %)
 VALVES = ["HE suction", "HE discharge", "CE suction", "CE discharge"]
 
 
@@ -101,8 +104,9 @@ def simulate(fault="healthy", sev=1.0, end=0, seed=0):
         if fault == "liquid" and rng.uniform() < 0.8:
             i0 = int(150 * SPD) + rng.integers(-3 * SPD, 3 * SPD)
             cyl[k, i0:i0 + 5 * SPD] += burst(5 * SPD, 4 * sev, rng, 0.12)
+    lube = 30 * (1 + rng.normal(0, 0.06)) * (1 + 1.0 * sev if fault == "lubricator" else 1)   # s per divider cycle
     return dict(p=p, vh=vh, vc=vc, T=T, rod_drop=rod_drop, T_pack=T_pack, v1x=v1x, xh=xh, cyl=cyl,
-                ps=ps, pd=pd)
+                ps=ps, pd=pd, lube=lube)
 
 
 def n_fit(p, v, ps, pd, compress):
@@ -130,6 +134,7 @@ def features(sig):
     f["v1x"] = float(sig["v1x"])
     f["xh"] = float(np.mean([window_rms(sig["xh"], a) for a in REVERSAL]))
     f["liq"] = window_rms(sig["cyl"], 147, 14)
+    f["lube"] = float(sig["lube"])
     return f
 
 
@@ -137,10 +142,11 @@ def detect(sig, base):
     d = {k: sig[k] - base[k] for k in sig}
     r = {k: sig[k] / max(base[k], 1e-9) for k in ("xh", "liq", "v1x")}
     dT = [d["T_hs"], d["T_hd"], d["T_cs"], d["T_cd"]]
+    r_lube = sig["lube"] / base["lube"]
     TH_N = 0.03                                     # change in the fitted exponent that turns yellow
     h = {"liq": 1 - (r["liq"] - 1) / 5, "xh": 1 - (r["xh"] - 1) / 5, "v1x": 1 - (r["v1x"] - 1) / 3,
          "rod": 1 - abs(d["rod_drop"]) / 1000, "pack": 1 - d["T_pack"] / 30,
-         "valveT": 1 - max(dT) / 30}
+         "valveT": 1 - max(dT) / 30, "lube": 1 - 0.3 * (r_lube - 1) * 100 / LUBE_ALERT}
     for k in ("nc_he", "ne_he", "nc_ce", "ne_ce"):
         h[k] = 1 - abs(d[k]) / (TH_N / 0.3)
     h = {k: float(np.clip(v, 0, 1)) for k, v in h.items()}
@@ -156,6 +162,9 @@ def detect(sig, base):
             fault = "liquid in cylinder (impacts during compression): STOP, check separator and drains"
         elif r["xh"] > 2.5:
             fault = "crosshead / pin looseness (impacts at rod load reversal)"
+        elif (r_lube - 1) * 100 > LUBE_ALERT:
+            fault = (f"cylinder lubricator no-flow (divider block cycle time {(r_lube - 1) * 100:+.0f} %): check the lubricator "
+                     f"pump, divider block and check lines now - cylinder and rod seals run dry and wear fast")
         elif abs(d["rod_drop"]) > 300:
             fault = "rider band wear (rod drop)"
         elif all(abs(dc) + abs(de) > TH_N for dc, de in ends) or                 (min(d["T_hd"], d["T_cd"]) > 4.5 and abs(d["T_hd"] - d["T_cd"]) < 4 and max(dT) < 9):
@@ -187,14 +196,14 @@ def baseline(n=5):
 
 WANT = {"healthy": "none", "suction_valve": "suction valve", "discharge_valve": "discharge valve",
         "rings": "ring", "rider_band": "rider band", "packing": "packing", "crosshead": "crosshead",
-        "liquid": "liquid", "frame": "frame"}
+        "liquid": "liquid", "frame": "frame", "lubricator": "lubricator no-flow"}
 
 if __name__ == "__main__":
     base = baseline()
     print("Baseline exponents (comp/exp HE, comp/exp CE):",
           [round(base[k], 3) for k in ("nc_he", "ne_he", "nc_ce", "ne_ce")])
     cases = [("healthy", 1, 0)] + [(f, s, (1 if s > 0.5 else 0)) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<16}{'sev':>4} end  {'health':>6}  detected")
     for f, s, e in cases:
         r = detect(features(simulate(f, s, e, seed=99)), base)
@@ -202,5 +211,9 @@ if __name__ == "__main__":
         good = WANT[f] in r["fault"]
         if "valve" in f and good:
             good = ("head" if e == 0 else "crank") in r["fault"]
-        ok += good or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(good)
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

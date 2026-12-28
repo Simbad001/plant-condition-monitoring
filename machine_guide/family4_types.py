@@ -58,15 +58,16 @@ def build(only=""):
                                "fin fouling ({:+.1f} K approach): clean fins")]),
         })
     if want("4.5"):
+        # gap fix 27 Dec: types without a burner drop the burner management faults
         M["4.5 boiler"] = Machine(std(bo45), bo45.WANT, {
             "fire_tube": dict(),
             "water_tube": dict(extra=[X("drum_level", "drum level swing", "add", 30, 120, "drum level swing",
                                         "drum level swing ({:+.0f} mm): check level control, feedwater, carry-over")]),
-            "hrsg_unfired": dict(drop=["excess_air", "incomplete_combustion"], extra=[X("pinch", "pinch-point approach", "add", 5, 20,
+            "hrsg_unfired": dict(drop=["excess_air", "incomplete_combustion", "fuel_tightness", "purge_flow", "flame_signal"], extra=[X("pinch", "pinch-point approach", "add", 5, 20,
                                  "pinch fouling", "HRSG pinch fouling ({:+.0f} K approach): clean evaporator, check gas bypass")]),
             "thermal_oil_heater": dict(drop=["scale", "blowdown_failure", "softener"], extra=[X("oil_age", "thermal oil flash point",
                                        "drop", 10, 40, "thermal oil degradation", "thermal oil degradation (flash point {:.0f} % down): sample oil, vent low boilers")]),
-            "electrode_boiler": dict(drop=["soot", "excess_air", "incomplete_combustion"], extra=[X("electrode", "electrode current at same water",
+            "electrode_boiler": dict(drop=["soot", "excess_air", "incomplete_combustion", "fuel_tightness", "purge_flow", "flame_signal"], extra=[X("electrode", "electrode current at same water",
                                      "drop", 10, 40, "electrode wear", "electrode wear ({:.0f} % current down): inspect electrodes, check conductivity")]),
         })
     if want("4.6"):

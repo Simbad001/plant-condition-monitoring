@@ -14,6 +14,7 @@ Extra sensor spec:  dict(feat, mode, alert, step, name, text)
 Extra sensors use their own random stream (seed + 1 000 000), so the base results stay exactly as before.
 """
 import re
+from _fault_key import fault_key
 import numpy as np
 
 
@@ -74,11 +75,14 @@ def check(machines, out=print):
             names = M.faults_for(ty)
             run = lambda f, s, sd: M.run(f, s, sd, ty)
             main = [("healthy", 1)] + [(f, s) for f in names[1:] for s in (0.3, 1.0)]
-            mok = 0
+            mok = mmiss = 0; hok = True
             for f, s in main:
                 r = run(f, s, 99)
-                mok += M.want_all[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-            line = f"  {ty:<20} main {mok:>2}/{len(main):<2}"
+                if f == "healthy":
+                    hok = r["fault"] == "none"; continue
+                good = fault_key(r["fault"], M.want_all) == f
+                mok += good; mmiss += (not good) and s < 0.5 and r["fault"] == "none"
+            line = f"  {ty:<20} main named {mok:>2} of {len(main) - 1:<2} faults, {mmiss} mild still healthy" + ("" if hok else ", FALSE ALARM")
             for label, lo, hi, n0, rs in (("fresh", 0.3, 1.0, 200, 7), ("mild", 0.12, 0.45, 500, 11)):
                 rng = np.random.default_rng(rs)
                 ok = green = unclear = wrong = 0
@@ -86,7 +90,7 @@ def check(machines, out=print):
                     f = names[i % len(names)] if lo == 0.3 else names[1 + i % (len(names) - 1)]
                     s = float(rng.uniform(lo, hi)); rng.integers(0, 3)
                     r = run(f, s, n0 + i)
-                    if M.want_all[f] in r["fault"]: ok += 1
+                    if fault_key(r["fault"], M.want_all) == f: ok += 1
                     elif r["fault"] == "none" and f != "healthy": green += 1
                     elif "unclear" in r["fault"]: unclear += 1
                     else:
@@ -96,7 +100,7 @@ def check(machines, out=print):
                     grand["ok"] += ok; grand["n"] += 48; grand["green"] += green; grand["unclear"] += unclear; grand["wrong"] += wrong
                 else:
                     grand["mild"] += ok; grand["wrong"] += wrong
-            grand["main"] += mok; grand["mainn"] += len(main)
+            grand["main"] += mok; grand["mainn"] += len(main) - 1
             out(line)
     out(f"\nTOTAL: main {grand['main']}/{grand['mainn']}; fresh named {grand['ok']}/{grand['n']}, green {grand['green']}, "
         f"unclear {grand['unclear']}; mild named {grand['mild']}/{grand['n']}; wrong (all) {grand['wrong']}")

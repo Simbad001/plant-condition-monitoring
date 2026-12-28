@@ -6,6 +6,7 @@ TR-01-ELE,TR-01,"Electrical (current, power, voltage, insulation)",31,29,0,PLC-0
 TR-01-ANA,TR-01,"Analyser (oil, water, gas, humidity)",31,29,0,PLC-01
 TR-01-OIL,TR-01,Oil / lab sample (taken on the walk),31,29,0,
 TR-01-VIS,TR-01,Visual inspection / NDT / test (on the walk),31,29,0,
+TR-01-OTH,TR-01,Other (read the catalogue text),31,29,0,
 SWG-01-TMP,SWG-01,Temperature (RTD / thermocouple),35.5,29,0,PLC-01
 SWG-01-ELE,SWG-01,"Electrical (current, power, voltage, insulation)",35.5,29,0,PLC-01
 SWG-01-ANA,SWG-01,"Analyser (oil, water, gas, humidity)",35.5,29,0,PLC-01
@@ -15,6 +16,7 @@ SWG-01-VIS,SWG-01,Visual inspection / NDT / test (on the walk),35.5,29,0,
 PLC-01-TMP,PLC-01,Temperature (RTD / thermocouple),40.5,29,0,PLC-01
 PLC-01-ELE,PLC-01,"Electrical (current, power, voltage, insulation)",40.5,29,0,PLC-01
 PLC-01-ANA,PLC-01,"Analyser (oil, water, gas, humidity)",40.5,29,0,PLC-01
+PLC-01-VIS,PLC-01,Visual inspection / NDT / test (on the walk),40.5,29,0,
 VFD-101A-TMP,VFD-101A,Temperature (RTD / thermocouple),31,23,0,PLC-01
 VFD-101A-SPD,VFD-101A,Speed / position,31,23,0,PLC-01
 VFD-101A-ELE,VFD-101A,"Electrical (current, power, voltage, insulation)",31,23,0,PLC-01
@@ -179,9 +181,11 @@ R-601-VIS,R-601,Visual inspection / NDT / test (on the walk),12,25.5,0,
 PSV-601-TMP,PSV-601,Temperature (RTD / thermocouple),12,30,0,PLC-01
 PSV-601-PRS,PSV-601,Pressure / differential pressure,12,30,0,PLC-01
 PSV-601-FLW,PSV-601,Flow,12,30,0,PLC-01
+PSV-601-SPD,PSV-601,Speed / position,12,30,0,PLC-01
 PSV-601-ANA,PSV-601,"Analyser (oil, water, gas, humidity)",12,30,0,PLC-01
 PSV-601-ULT,PSV-601,Ultrasound / acoustic (portable),12,30,0,
 PSV-601-VIS,PSV-601,Visual inspection / NDT / test (on the walk),12,30,0,
+PSV-601-OTH,PSV-601,Other (read the catalogue text),12,30,0,
 AF-601-TMP,AF-601,Temperature (RTD / thermocouple),16.5,25.5,0,PLC-01
 AF-601-PRS,AF-601,Pressure / differential pressure,16.5,25.5,0,PLC-01
 AF-601-FLW,AF-601,Flow,16.5,25.5,0,PLC-01

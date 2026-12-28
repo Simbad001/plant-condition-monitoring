@@ -1,0 +1,5 @@
+area_id,name,x_m,y_m,w_m,h_m,level,hazard_zone,access
+A-PUMP,Pump house (example),0,0,24,14,0,none,walk
+A-CT,Cooling tower yard (example),28,0,22,16,0,none,walk
+A-COMP,Compressor room (example),0,18,24,14,0,none,walk
+A-ELEC,Electrical room (example),28,20,16,12,0,none,permit

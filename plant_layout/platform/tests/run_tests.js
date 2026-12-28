@@ -33,7 +33,9 @@ function tablesEqual(p, q, name) {
 }
 
 // 1. catalogue embed
-ok((CAT.rows || []).length === 808, 'catalogue has 808 rows', (CAT.rows || []).length);
+// 27 Dec: the catalogue grew from 808 to 861 rows (chapter rows were added), so the count is read from the CSV instead of fixed
+const CSV_ROWS = CORE.parseCSV(fs.readFileSync(path.join(HERE, '..', '..', '..', 'machine_guide', 'machine-catalogue.csv'), 'utf8')).length - 1;
+ok((CAT.rows || []).length === CSV_ROWS && CSV_ROWS >= 808, 'catalogue has as many rows as machine-catalogue.csv (' + CSV_ROWS + ')', (CAT.rows || []).length);
 ok(IDX.chapters.length === 64, '64 chapters', IDX.chapters.length);
 ok(IDX.chapters.every(c => IDX.byChapter.get(c.ch) && IDX.byChapter.get(c.ch).length > 0), 'every chapter has rows');
 const srcRows = CORE.parseCSV(fs.readFileSync(path.join(HERE, '..', '..', '..', 'machine_guide', 'machine-catalogue.csv'), 'utf8'));

@@ -10,7 +10,7 @@ Feature-level simulation with noise. Features are what a plant historian gives a
 Faults: tube-side fouling (scale), shell-side fouling (oil sludge), tube leak, tube blockage (debris), shell bypass
 (baffle damage), flow-induced tube vibration, temperature or flow sensor drift.
 All values are *example* values. Simbad has no thermal rules; these follow standard practice (TEMA, HTRI/HTFS methods).
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): tube leak (mixing of the two fluids)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): tube leak (mixing of the two fluids)
 
 Run:  python -I m4_1_shell_tube_hx.py
 """
@@ -52,6 +52,8 @@ def detect(sig, base):
             fault = f"temperature or flow sensor drift (heat balance off by {sig['mism']:.0f} %): calibrate before trusting U"
         elif h["leak"] < 0.7:
             fault = f"tube leak (oil in cooling water {sig['oil']:.0f} ppm): isolate, pressure-test, plug the tube"
+            if sig["oil"] - base["oil"] < 1.5 * 10:                 # safety (fluids mixing): alert = 10 ppm oil-in-water rise
+                fault += " (near the alert: repeat the oil-in-water sample at once to confirm)"
         elif h["noise"] < 0.7:
             fault = "flow-induced tube vibration (shell noise up): check shell flow against design, inspect tubes at baffles"
         elif rs < -10:
@@ -78,10 +80,14 @@ WANT = {"healthy": "none", "tube_fouling": "tube-side fouling", "shell_fouling":
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<15}{'sev':>4}  {'health':>6} {'U loss%':>7} {'dpt%':>6} {'dps%':>6}  {'worst':<9} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<15}{s:>4}  {r['health']:>6} {r['U_loss']:>7} {r['dpt']:>6} {r['dps']:>6}  {r['worst']:<9} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

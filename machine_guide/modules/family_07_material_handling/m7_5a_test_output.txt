@@ -6,13 +6,13 @@ grease_aged      0.3    0.63  temp   grease degradation (torque +4 %, joint +5 K
 grease_aged      1.0     0.0  temp   grease degradation (torque +15 %, joint +13 K, backlash normal): change reducer grease
 bearing_damage   0.3    0.77  vib    none
 bearing_damage   1.0    0.14  vib    bearing damage (joint vibration +12 dB on the reference move): plan reducer/bearing change
-brake_wear       0.3    0.56  brake  brake wear (holding torque 12 % down at the brake test): replace the axis brake/motor - arm may drop when powered off
+brake_wear       0.3    0.56  brake  brake wear (holding torque 12 % down at the brake test): replace the axis brake/motor - arm may drop when powered off (near the alert: repeat the brake test at once to confirm)
 brake_wear       1.0     0.0  brake  brake wear (holding torque 33 % down at the brake test): replace the axis brake/motor - arm may drop when powered off
 cable_wear       0.3    0.67  cable  cable wear (2 encoder/bus errors per day): inspect the dress pack and axis 4-6 cables
 cable_wear       1.0     0.0  cable  cable wear (6 encoder/bus errors per day): inspect the dress pack and axis 4-6 cables
 calib_drift      0.3    0.67  pos    calibration drift (repeatability +0.027 mm, backlash normal): re-master the axes / check the tool frame
 calib_drift      1.0     0.0  pos    calibration drift (repeatability +0.083 mm, backlash normal): re-master the axes / check the tool frame
-collisions       0.3     0.7  coll   collisions (2 collision stops per day): check tooling, part position and the cell layout
+collisions       0.3     0.7  coll   collisions (2 collision stops per day): check tooling, part position and the cell layout (near the alert: repeat the stop count over the next shift at once to confirm)
 collisions       1.0     0.0  coll   collisions (5 collision stops per day): check tooling, part position and the cell layout
 
 15/15 cases named correctly (a mild fault still rated healthy counts as correct)

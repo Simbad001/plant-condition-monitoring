@@ -4,7 +4,7 @@ Simulates the stator current of one phase (motor current signature analysis, MCS
 phase voltages and currents (unbalance), winding temperature, and a bearing accelerometer
 (1x, 2x line frequency, axial 2x, bearing envelope). Then detects the fault.
 All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): turn short (fire), cooling fault (overheating; Ex surface temperature)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): turn short (fire), cooling fault (overheating; Ex surface temperature)
 
 Run:  python -I m2_1_induction_motor.py
 """
@@ -126,6 +126,8 @@ def detect(sig, base):
     if health < 0.7:
         if resid > 3:
             fault = "stator winding fault (current unbalance with balanced voltage): insulation tests"
+            if resid < 1.5 * 3:                                     # safety (turn short, fire): alert = 3 % unexplained current unbalance
+                fault += " (near the alert: repeat the phase current measurement at once to confirm)"
         elif sig["vu"] <= 1.0 and cu_x > 3 and resid > 2.0 and resid >= cu_x - resid:
             # overlap zone (added 26 Dec): voltage is balanced but explains part of the current unbalance; a mild winding
             # short and a mild supply unbalance both land here. Sweep done twice: guessing gave 3-6 wrong per 150 either way
@@ -149,6 +151,8 @@ def detect(sig, base):
             fault = "rotor unbalance (1x)"
         elif dT > 4.5:
             fault = "winding hotter than load explains: cooling blocked (fan, fins, cowl) or high ambient"
+            if dT < 1.5 * 4.5:                                      # safety (overheating, Ex surface temperature): alert = 4.5 K
+                fault += " (near the alert: repeat the winding temperature reading at once to confirm)"
         else:
             fault = "unclear: analyst review"
     return dict(health=round(health, 2), fault=fault, brb_db=round(sig["brb_db"], 1), cu=round(sig["cu"], 2),
@@ -171,10 +175,14 @@ if __name__ == "__main__":
           f"{F_LINE - FR:.2f} / {F_LINE + FR:.2f} Hz; BPFO {BPFO:.1f} Hz")
     print(f"Baseline line-to-sideband: rotor bars {base['brb_db']:.1f} dB, eccentricity {base['ecc_db']:.1f} dB")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<18}{'sev':>4}  {'health':>6} {'bar dB':>6} {'I unb%':>6} {'V unb%':>6}  detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<18}{s:>4}  {r['health']:>6} {r['brb_db']:>6} {r['cu']:>6} {r['vu']:>6}  {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

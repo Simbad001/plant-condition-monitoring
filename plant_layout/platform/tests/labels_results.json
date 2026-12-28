@@ -1,0 +1,34 @@
+{
+ "check": {
+  "ids_sampled": 320,
+  "substitutions": 75200,
+  "swaps": 7779,
+  "missed": 0
+ },
+ "levels": {
+  "plant": 1,
+  "area": 4,
+  "machine": 31,
+  "component": 79,
+  "point": 206,
+  "sensor": 151,
+  "line": 15,
+  "inline": 29
+ },
+ "qr": {
+  "codes": 537,
+  "versions": {
+   "2": 516,
+   "3": 6,
+   "4": 5,
+   "5": 5,
+   "9": 5
+  },
+  "decoder_equal": 537,
+  "damaged_refused": "4/4",
+  "segno_same": 537
+ },
+ "example_ids_sha256": "1136b961d647f4cd10aa41bd40d326e356e8e42b436dcf93b9ebefaf11533960",
+ "passed": 89,
+ "failed": 0
+}

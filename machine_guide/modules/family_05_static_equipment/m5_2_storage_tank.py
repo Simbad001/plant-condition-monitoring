@@ -13,7 +13,7 @@ Feature-level simulation with noise (online sensors + inspection data):
 Faults: floor corrosion, shell corrosion, bottom leak, level gauge drift, settlement, vent blocked, rim seal damage.
 A drifting gauge also shows up as an apparent loss: gauges are checked before a leak is named.
 All values are *example* values. Simbad has no rules here; these follow tank inspection practice (API 653, EN 15856,
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): bottom leak, floor and shell corrosion, vent blocked (over/under-pressure), level gauge drift (overfill), rim seal damage (fire)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): bottom leak, floor and shell corrosion, vent blocked (over/under-pressure), level gauge drift (overfill), rim seal damage (fire)
 API 2350, ISO 28300).
 
 Run:  python -I m5_2_storage_tank.py
@@ -56,18 +56,30 @@ def detect(sig, base):
     if health < 0.7:
         if h["gauges"] < 0.7 or (h["loss"] < 0.7 and sig["gdiff"] - base["gdiff"] > 5):   # a real leak never makes the gauges disagree; 5 mm = about 4 x gauge scatter
             fault = f"level gauge drift ({sig['gdiff']:.0f} mm between gauges): overfill risk - recalibrate before the next fill; apparent loss is not a leak"
+            if sig["gdiff"] - base["gdiff"] < 1.5 * 10:            # safety (overfill): alert = 10 mm gauge difference
+                fault += " (near the alert: repeat the gauge comparison at once to confirm)"
         elif h["loss"] < 0.7:
             fault = f"bottom leak ({sig['loss']:.0f} L/h unaccounted, gauges agree): isolate, confirm with a static hold, check leak detection / sump"
+            if sig["loss"] - base["loss"] < 1.5 * 40:              # safety: alert = 40 L/h unaccounted loss
+                fault += " (near the alert: repeat the inventory balance at once to confirm)"
         elif h["vent"] < 0.7:
             fault = f"vent blocked (fill pressure {sig['pfill']:.2f} x set): stop filling, inspect pressure/vacuum vent and flame arrester"
+            if sig["pfill"] - base["pfill"] < 1.5 * 0.15:          # safety (over/under-pressure): alert = 0.15 x set
+                fault += " (near the alert: repeat the fill pressure reading at once to confirm)"
         elif h["floor_AE"] < 0.7:
             fault = f"floor corrosion (floor acoustic emission {dB('ae'):+.0f} dB): plan internal inspection with floor scan (MFL)"
+            if dB("ae") < 1.5 * 6:                                 # safety: alert = 6 dB acoustic emission rise
+                fault += " (near the alert: repeat the acoustic emission test at once to confirm)"
         elif h["seal"] < 0.7:
             fault = f"rim seal damage ({sig['vap']:.0f} ppm at roof vents): inspect floating roof seal and fittings"
+            if sig["vap"] - base["vap"] < 1.5 * 200:               # safety (fire): alert = 200 ppm vapour rise
+                fault += " (near the alert: repeat the vapour reading at once to confirm)"
         elif h["settle"] < 0.7:
             fault = f"settlement ({sig['settle']:+.0f} mm out-of-plane change): survey and assess against API 653 Annex B"
         elif h["shell_rate"] < 0.7:
             fault = f"shell corrosion (rate {sig['cr']:.2f} mm/year, about {life:.0f} years left): UT map, check coating and product water"
+            if sig["cr"] - base["cr"] < 1.5 * 0.04:                # safety: alert = 0.04 mm/year rate rise
+                fault += " (near the alert: repeat the thickness reading at once to confirm)"
         else:
             fault = "unclear: analyst review"
     return dict(health=round(health, 2), fault=fault, life_years=round(life, 1), worst=min(h, key=h.get))
@@ -85,10 +97,14 @@ WANT = {"healthy": "none", "floor_corrosion": "floor corrosion", "shell_corrosio
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<18}{'sev':>4}  {'health':>6} {'life y':>6}  {'worst':<10} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<18}{s:>4}  {r['health']:>6} {r['life_years']:>6}  {r['worst']:<10} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

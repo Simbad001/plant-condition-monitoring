@@ -1,8 +1,8 @@
-u_trough       main 13/13 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+u_trough       main named 10 of 12 faults, 2 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
    WRONG shaftless flight_wear sev 0.68 -> build-up on the flights (throughput -18 %, torque +5 %): clean flights, check moisture
-shaftless      main 11/11 | fresh: named 43 green  4 unclear 0 wrong 1 | mild: named 18 green 30 unclear 0 wrong 0
-feeder         main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
-thermal        main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
-vertical       main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
+shaftless      main named  9 of 10 faults, 1 mild still healthy | fresh: named 43 green  4 unclear 0 wrong 1 | mild: named 18 green 30 unclear 0 wrong 0
+feeder         main named 12 of 14 faults, 2 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+thermal        main named 12 of 14 faults, 2 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+vertical       main named 10 of 12 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 23 green 25 unclear 0 wrong 0
 
-All 5 types: main 67/67; fresh named 228/240, green 11, unclear 0; mild named 98/240; wrong (all) 1
+All 5 types: main 53/62; fresh named 228/240, green 11, unclear 0; mild named 98/240; wrong (all) 1

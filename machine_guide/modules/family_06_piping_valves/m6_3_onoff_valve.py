@@ -11,7 +11,7 @@ Feature-level simulation with noise (stroke tests, acoustic leak tests, emission
 Faults: seat passing, packing leak, slow stroke, sticking (high breakaway torque), limit switch fault, actuator air leak.
 Valve types (VALVES): ball (base), gate, globe, butterfly, lubricated plug, check, solenoid, manual, electric-actuated.
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): seat passing (isolation lost), slow stroke, sticking, limit switch fault, packing leak
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): seat passing (isolation lost), slow stroke, sticking, limit switch fault, packing leak
 Simbad has no rules here; these follow valve testing practice (IEC 61511 proof tests, API 598, ISO 5208, EN 12266).
 
 Run:  python -I m6_3_onoff_valve.py
@@ -88,14 +88,24 @@ def detect(sig, base, kind="ball"):
             fault = E["text"].format(sig[E["feat"]] - base[E["feat"]])
         elif h["passing"] < 0.7:
             fault = f"seat passing (acoustic across closed seat {sig['pas'] - base['pas']:+.0f} dB): isolation not tight - double block and bleed, plan repair"
+            if sig["pas"] - base["pas"] < 1.5 * 6:                 # safety (isolation lost): alert = 6 dB
+                fault += " (near the alert: repeat the acoustic measurement at once to confirm)"
         elif h.get("emission", 1) < 0.7:
             fault = f"packing leak ({sig['ppm']:.0f} ppm at the stem): re-tighten to procedure or repack"
+            if sig["ppm"] - base["ppm"] < 1.5 * 100:               # safety: alert = 100 ppm
+                fault += " (near the alert: repeat the sniffer measurement at once to confirm)"
         elif h.get("torque", 1) < 0.7:
             fault = f"sticking (breakaway torque {sig['torque'] - base['torque']:+.1f} dB): deposits, seat galling or binding - may not close on demand"
+            if sig["torque"] - base["torque"] < 1.5 * 3:           # safety: alert = 3 dB breakaway torque rise
+                fault += " (near the alert: repeat the partial-stroke test at once to confirm)"
         elif h.get("stroke", 1) < 0.7:
             fault = f"slow stroke (stroke time x{sig['stroke'] / base['stroke']:.2f}, torque normal): check air supply, exhaust, solenoid, actuator spring"
+            if sig["stroke"] / base["stroke"] - 1 < 1.5 * 0.2:     # safety: alert = stroke time x1.2
+                fault += " (near the alert: repeat the stroke test at once to confirm)"
         elif h.get("switch", 1) < 0.7:
             fault = f"limit switch fault ({sig['sw']:.0f} disagreements with travel): adjust or replace switch - wrong position shown to the DCS"
+            if sig["sw"] - base["sw"] < 1.5 * 1.0:                 # safety: alert = 1 disagreement
+                fault += " (near the alert: repeat the position check at once to confirm)"
         elif h.get("air", 1) < 0.7:
             fault = f"actuator air leak (air use x{sig['air'] / base['air']:.1f}): check diaphragm or piston seals, tubing"
         else:
@@ -121,10 +131,14 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<9} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<9} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

@@ -14,7 +14,7 @@ Faults: battery fade, drive (wheel/gear) wear, localisation drift, dirty or fail
 drift, docking fault.
 Robot types (VALVES): indoor wheeled (base), outdoor wheeled, rail-guided, ATEX (explosion-protected).
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): gas sensor drift (missed gas leak), thermal camera drift (missed hot spot)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): gas sensor drift (missed gas leak), thermal camera drift (missed hot spot)
 Simbad has no rules here; thermal camera check per ISO 18434-1, gas bump test per EN 60079-29-2 practice (verify).
 
 Run:  python -I m7_5b_inspection_robot.py
@@ -86,8 +86,12 @@ def detect(sig, base, kind="indoor"):
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
         elif h["irT"] < 0.7:
             fault = f"thermal camera drift ({ch('irT'):+.1f} K at the black body): recalibrate - mark this robot's temperature readings since the last good check"
+            if abs(ch("irT")) < 1.5 * 1.2:                         # safety (missed hot spot): alert = 1.2 K
+                fault += " (near the alert: repeat the black-body check at once to confirm)"
         elif h["gas"] < 0.7:
             fault = f"gas sensor drift ({ch('gas'):+.0f} % at the bump test): calibrate or replace the cell - gas alarms are not reliable"
+            if abs(ch("gas")) < 1.5 * 8:                           # safety (missed gas leak): alert = 8 %
+                fault += " (near the alert: repeat the bump test at once to confirm)"
         elif h["img"] < 0.7:
             fault = f"dirty or failed camera (sharpness {ch('img'):.0f} % down on the test chart): clean the window, check focus"
         elif h.get("loc", 1) < 0.7:
@@ -122,12 +126,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

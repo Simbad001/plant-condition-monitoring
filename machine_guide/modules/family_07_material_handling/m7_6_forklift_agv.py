@@ -14,7 +14,7 @@ impacts (driving).
 Vehicle types (VALVES): electric counterbalance (base), engine (diesel/LPG) counterbalance, reach truck, very narrow aisle
 (wire-guided), AGV (laser-guided, driverless).
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): brake wear, lift-chain wear, hydraulic drift (load lowering), fork wear, impacts
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): brake wear, lift-chain wear, hydraulic drift (load lowering), fork wear, impacts
 Simbad has no rules here; inspection per DGUV Grundsatz 308-003 / ISO 5057 (forks), safety per ISO 3691 (verify).
 
 Run:  python -I m7_6_forklift_agv.py
@@ -88,14 +88,24 @@ def detect(sig, base, kind="electric_cb"):
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
         elif h.get("impact", 1) < 0.7:
             fault = f"impacts ({sig['impact']:.0f} hard impacts per shift): talk to the driver, check racking and forks for damage"
+            if ch("impact") < 1.5 * 1.5:                           # safety: alert = 1.5 impacts per shift
+                fault += " (near the alert: repeat the impact count over the next shift at once to confirm)"
         elif h["brake"] < 0.7:
             fault = f"brake wear (braking distance {ch('brake'):+.0f} %): adjust or reline brakes - take the truck out of use if over the limit"
+            if ch("brake") < 1.5 * 8:                              # safety: alert = 8 % braking distance rise
+                fault += " (near the alert: repeat the braking test at once to confirm)"
         elif h["drift"] < 0.7:
             fault = f"hydraulic drift (mast lowers {ch('drift'):+.0f} mm per 10 min with load): check lift cylinder seals and the lowering valve"
+            if ch("drift") < 1.5 * 15:                             # safety (load lowering): alert = 15 mm per 10 min
+                fault += " (near the alert: repeat the mast hold test at once to confirm)"
         elif h["chain"] < 0.7:
             fault = f"lift-chain wear (elongation {ch('chain'):+.1f} %): measure over a set length, replace chains at about 2-3 % (maker limit)"
+            if ch("chain") < 1.5 * 0.6:                            # safety: alert = 0.6 % elongation
+                fault += " (near the alert: repeat the elongation measurement at once to confirm)"
         elif h["fork"] < 0.7:
             fault = f"fork wear (heel {ch('fork'):.0f} % thinner): withdraw the fork pair at 10 % wear (ISO 5057)"
+            if ch("fork") < 1.5 * 2.5:                             # safety: alert = 2.5 % heel thickness loss
+                fault += " (near the alert: repeat the heel thickness measurement at once to confirm)"
         elif h["tyre"] < 0.7:
             fault = f"tyre wear ({ch('tyre'):.0f} mm worn): replace tyres in pairs - worn tyres lower stability and braking"
         elif h.get("batt", 1) < 0.7:
@@ -123,12 +133,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

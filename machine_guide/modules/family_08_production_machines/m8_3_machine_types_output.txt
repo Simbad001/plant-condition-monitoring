@@ -1,7 +1,7 @@
-hydraulic      main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
-electric       main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
-two_platen     main 17/17 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
-multi_component main 19/19 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
-vertical       main 19/19 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+hydraulic      main named 12 of 16 faults, 4 mild still healthy | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+electric       main named 12 of 16 faults, 4 mild still healthy | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+two_platen     main named 11 of 16 faults, 5 mild still healthy | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+multi_component main named 14 of 18 faults, 4 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+vertical       main named 14 of 18 faults, 4 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
 
-All 5 types: main 89/89; fresh named 223/240, green 17, unclear 0; mild named 93/240; wrong (all) 0
+All 5 types: main 63/84; fresh named 223/240, green 17, unclear 0; mild named 93/240; wrong (all) 0

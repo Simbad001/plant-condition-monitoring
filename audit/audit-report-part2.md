@@ -74,7 +74,7 @@ Date: 27 Dec 2026. Read-only audit. No project file and no guide text was change
 | 10.3 | 2oo3 = ((1-β)λT)^2 + βλT / 2 = 1.12e-3 | 2.49e-4 + 8.76e-4 = 1.12e-3 | correct |
 | 10.3 | Spurious trips 0.088 / 0.175 / 0.0088 per year | 0.0876; 0.175; 0.0088 | correct |
 | 10.3 | Hazard rate 0.2 x 8.76e-3 = 1.75e-3; doubled 3.50e-3 | yes | correct |
-| 10.3 | SIL bands and the low-demand border of 1 demand/yr | match IEC 61508 / 61511 as generally known | correct (still on the Verification list) |
+| 10.3 | SIL bands and the low-demand border of 1 demand/yr | match IEC 61508 / 61511 as generally known | correct (still on the open-checks list) |
 
 The PFD formulas are the usual simplified IEC 61508-6 forms (no diagnostics, no repair time, perfect proof test), and the doc says so. Two things are missing: what proof test coverage does (P2-06), and how subsystem PFDs add up to the PFD of the whole function (P2-04).
 
@@ -113,7 +113,7 @@ What is good: 10.3 says plainly, in the code, doc, catalogue and README, that mo
 ## What I could not check
 
 - I did not run `_recheck.py`, the type checks or the wide sweeps, to keep the CPU load low. Their numbers are compared as saved, not reproduced. No sweep result file exists, so the sweep claims ("0 wrong", "12 -> 0", "5 -> 0") cannot be checked at all.
-- I did not check any limit or standard edition against the real standards text (paid). The technical points in section C come from general knowledge of IEC 62040, IEEE 1188/450, EN IEC 62485-2, NAMUR NE 43/107, IEC 61131, IEC 62443, IEC 61511/61508 and EN ISO 13849, and they should go on the Verification list.
+- I did not check any limit or standard edition against the real standards text (paid). The technical points in section C come from general knowledge of IEC 62040, IEEE 1188/450, EN IEC 62485-2, NAMUR NE 43/107, IEC 61131, IEC 62443, IEC 61511/61508 and EN ISO 13849, and they should go on the open-checks list.
 - I could not prove that the 10.3 alerts were never raised during the build. I can only say that the code, the STAGE draft, the catalogue and the doc all show the same values, and that the doc says no rule was changed.
 - The guide text was read in full from 9.5 to the end of Part 2 (revision 27). Nothing in it was changed.
 - I did not audit the 01 Write-up, the 02 Simulator or 08 Open data for these chapters.

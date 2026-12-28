@@ -16,6 +16,10 @@ clock_drift          0.3    0.49  clock  clock drift (+0.8 s per day): restore t
 clock_drift          1.0     0.0  clock  clock drift (+2.9 s per day): restore time sync (NTP / PTP) - event sequences get the wrong order
 humidity_corrosion   0.3    0.75  hum    none
 humidity_corrosion   1.0    0.01  hum    humidity / corrosion (cabinet humidity +33 % points): check door seals, cabinet heater and cable entries, look for corroded contacts
+program_change       0.3    0.53  unauth program or firmware changed without a change record (+1.3 unapproved checksum changes per week): compare with the approved master copy, find who changed what and why (change control, IEC 62443), check for intrusion before restoring
+program_change       1.0     0.0  unauth program or firmware changed without a change record (+4.1 unapproved checksum changes per week): compare with the approved master copy, find who changed what and why (change control, IEC 62443), check for intrusion before restoring
+psu_redundancy       0.3    0.64  share  redundant 24 V supply lost or not sharing (load share +14 % points off 50/50): exchange the failed supply, check its fuse and the redundancy module - the next supply failure stops the controller
+psu_redundancy       1.0     0.0  share  redundant 24 V supply lost or not sharing (load share +49 % points off 50/50): exchange the failed supply, check its fuse and the redundancy module - the next supply failure stops the controller
 
-17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+21/21 cases named correctly (a mild fault still rated healthy counts as correct)
 type names missing from their messages: none

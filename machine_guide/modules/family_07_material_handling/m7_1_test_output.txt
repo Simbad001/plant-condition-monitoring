@@ -1,8 +1,8 @@
 true condition   sev  health  worst  detected
 healthy            1     0.9  take   none
-idler_bearing    0.3    0.68  idler  idler bearing failure (roll +11 K hotter than its neighbours): change the roll - fire and belt damage risk
+idler_bearing    0.3    0.68  idler  idler bearing failure (roll +11 K hotter than its neighbours): change the roll - fire and belt damage risk (near the alert: repeat the thermal scan of the roll at once to confirm)
 idler_bearing    1.0     0.0  idler  idler bearing failure (roll +39 K hotter than its neighbours): change the roll - fire and belt damage risk
-mistracking      0.3    0.64  track  mistracking (belt edge +18 mm off centre): check loading point, training idlers, pulley alignment
+mistracking      0.3    0.64  track  mistracking (belt edge +18 mm off centre): check loading point, training idlers, pulley alignment (near the alert: repeat the edge position reading at once to confirm)
 mistracking      1.0     0.0  track  mistracking (belt edge +60 mm off centre): check loading point, training idlers, pulley alignment
 lagging_wear     0.3    0.49  slip   lagging wear (drive slip 1.2 %, take-up normal): worn or wet lagging - inspect pulley lagging
 lagging_wear     1.0     0.0  slip   lagging wear (drive slip 3.3 %, take-up normal): worn or wet lagging - inspect pulley lagging

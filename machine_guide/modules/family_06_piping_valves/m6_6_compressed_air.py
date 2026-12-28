@@ -14,7 +14,7 @@ Faults: leaks, restriction, dryer fault, drain failure, poor control (unloaded r
 too high, oil carry-over.
 Network types (VALVES): refrigerant dryer (base), desiccant dryer, breathing air, workshop without dryer.
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): oil carry-over (where air is breathed or near oxygen)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): oil carry-over (where air is breathed or near oxygen)
 Simbad has no rules here; these follow compressed-air practice (ISO 11011 energy assessment, ISO 8573-1 air quality).
 
 Run:  python -I m6_6_compressed_air.py
@@ -80,6 +80,8 @@ def detect(sig, base, kind="refrigerant"):
             fault = E["text"].format(ch(E["feat"]))
         elif h.get("oil", 1) < 0.7:
             fault = f"oil carry-over ({sig['oil']:.2f} mg/m3 after filters): change coalescing filter, check compressor separator"
+            if ch("oil") < 1.5 * 0.05:                             # safety (breathing air, oxygen): alert = 0.05 mg/m3
+                fault += " (near the alert: repeat the oil content test at once to confirm)"
         elif h.get("dew", 1) < 0.7:
             fault = f"dryer fault (pressure dew point {ch('dew'):+.0f} K): check refrigerant circuit / desiccant, inlet temperature, bypass"
         elif h["wet"] < 0.7:
@@ -116,10 +118,14 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
