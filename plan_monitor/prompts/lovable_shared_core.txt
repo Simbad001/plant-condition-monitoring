@@ -1,0 +1,20 @@
+Extend my existing app. Do not rebuild or change working features.
+Goal: a platform for plant simulation and condition monitoring.
+In this step, build ONLY the shared core:
+1. Tables: plants, units, machine_templates, machines, components,
+   tags, readings, baselines, logic_modules, displays, rules,
+   events, feedback.
+2. A template holds tags, logic, simulation settings, failure modes
+   and rules. Creating a machine copies the template.
+   Baselines and limits belong to each machine.
+3. Each tag has a name, description, unit, sampling rate, quality
+   status and source: "simulation" or "plant".
+4. Plant tags are read-only. Only simulation tags accept commands.
+5. First template: centrifugal pump with motor current, vibration,
+   bearing temperature, seal pot level and seal pot pressure.
+6. Pages: asset tree, tag list with search, machine page with trends
+   and events, CSV import with checks for units and missing values.
+7. Events stay open until a user closes them with a reason.
+8. Unknown values are saved as "unknown". Never estimate them.
+Leave the logic editor, screen editor and simulator for later steps.
+Show me the plan and database changes before you write any code.

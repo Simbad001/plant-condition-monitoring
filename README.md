@@ -13,6 +13,8 @@ plant_layout/      browser planner: draw the plant, get sensor points, cable est
 audit/             review of the whole guide (findings, coverage against ISO 14224, fix list)
                    "the doc" there is the written guide, which is not part of this repository
 docs/              open checks (values still to verify) and the standards index
+plan_monitor/      page that monitors on the plan itself, reads CSV data and escalates cases; database for the app
+real_data/         module checks on real recordings (data not included)
 ```
 
 ## Running it
@@ -24,6 +26,8 @@ cd machine_guide
 python modules/family_01_pumps_compressors/m1_1_centrifugal_pump.py    # one module's main test
 python -I _recheck.py 1.1                                               # random re-check of one chapter
 ```
+
+How the parts work together: `COLLABORATION.md`.
 
 The layout planner is a single HTML file, `plant_layout/platform/index.html`. Open it in a browser; it makes no network calls. Its own README explains the data format and the tests.
 

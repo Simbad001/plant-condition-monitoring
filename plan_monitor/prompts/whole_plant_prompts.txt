@@ -1,0 +1,76 @@
+PROMPTS FOR THE CONDITION MONITORING OF A WHOLE PLANT
+Send them in order, in one chat. Check each answer before the next prompt.
+Replace everything in [square brackets].
+
+=== 1. SET THE ROLE AND RULES ===
+Act as a senior condition monitoring and reliability engineer.
+We will build a condition monitoring system for a whole plant.
+
+PLANT: [type, product, capacity, country]
+GOAL: [for example, detect most rotating equipment faults 4 weeks early]
+AVAILABLE: [layout, equipment list, CSV data, maintenance history]
+MISSING: [what you do not have]
+LIMITS: [budget, sensors, access, hazardous areas]
+
+RULES
+- Use only my data and named standards. Mark every assumption.
+- If a value is unknown, write "unknown". Never estimate it silently.
+- Use SI units and show calculations.
+- The system only advises. It never controls or trips machines.
+- Work one step at a time and wait for my "next".
+
+First, ask me the questions you need answered. Do not start yet.
+
+=== 2. READ THE PLANT ===
+From the attached layout and equipment list, create an asset table:
+unit | tag | machine type | function | standby (yes/no) | connected to.
+List separately everything you cannot read or are unsure about.
+Do not add machines that are not in my documents.
+
+=== 3. RANK THE MACHINES ===
+Score each machine from 1 to 5 for safety, production loss, repair cost
+and spare part lead time. Explain each score in a few words.
+Any machine with a safety score of 4 or 5 is class A.
+Give classes A, B and C, and the 10 machines to monitor first.
+
+=== 4. MATCH FAILURES TO MEASUREMENTS ===
+For each class A and B machine, give a table:
+failure mode | early sign | measurement | sensor and position |
+sampling rate or interval | expected warning time.
+Calculate fault frequencies only where speed and bearing or gear data
+are known. Show which existing signals can be used without new sensors.
+
+=== 5. SET BASELINES, LIMITS AND RULES ===
+For each measurement, define how to record the baseline, at which speed
+and load, and the warning and alarm rule. Prefer rules that combine
+two signals. Name the standard behind each limit and mark it
+"to be verified". Return the rules as JSON:
+machine, signal, condition, limit, hold time, message, action.
+
+=== 6. ANALYSE THE DATA ===
+Analyse the attached CSV with code, not by estimation.
+1. Check units, gaps, time stamps and impossible values first.
+2. Compare each machine with its own baseline at similar speed and load.
+3. Give: machine | state | evidence with numbers | likely cause |
+   other possible causes | confidence | recommended action.
+4. Use the state "no data" where data is missing.
+5. Rank the worst machines first and plot their trends.
+
+=== 7. CHALLENGE THE RESULT ===
+Review all your answers as a sceptical maintenance manager.
+List: assumptions, weak diagnoses, possible false alarms, missed failure
+modes, and values I must verify in standards or on site.
+Then give a 90-day pilot plan for the 10 most important machines.
+
+=== CREATE A PLAN FOR THE PLANT PLAN MONITOR (attach sample_plan.json) ===
+Convert the asset table into plan data in exactly the format of the
+attached sample_plan.json. Place units as areas in process order, without
+overlaps, inside the width and height. Keep machines at least 90 units
+apart. Set "image" to null and use unique ids with letters and digits only.
+Allowed types: pump, motor, compressor, fan, gearbox, exchanger, column,
+tank, valve, conveyor, tool, robot, scara, delta, gantry, agv, electric.
+Set "fixed" to false for
+machines without fixed sensors. Put all machine ids in "route", in walking
+order for the inspection robot, and set "patrol" to true.
+If a machine fits no type, list it separately. Return only valid JSON,
+then the separate list.
