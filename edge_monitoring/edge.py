@@ -55,6 +55,13 @@ def r4(v):
     return float(f"{v:.4g}")
 
 
+def shown_health(h):
+    """Health as sent: rounded DOWN to 2 decimals, so the number and the status always agree. Rounding to the nearest
+    value would show 0.6999 as 0.70 (normal) while it is below the 0.7 alert line. The 1e-9 absorbs float error
+    (0.29 * 100 = 28.999...). The shared cases in docs/shared-cases check this against PlantPulse."""
+    return math.floor(float(h) * 100 + 1e-9) / 100
+
+
 # ---------------------------------------------------------------- machine adapters
 class Adapter:
     """One machine-guide module behind one interface: raw(fault, sev, seed) -> raw signal, feats(raw) -> reference
@@ -293,7 +300,7 @@ class EdgeNode:
                 r = None
                 status, health, fault = "judge_error", None, f"could not judge this reading ({type(e).__name__}): check the sensor chain"
             if r is not None:
-                health, fault = round(r["health"], 2), r["fault"]
+                health, fault = shown_health(r["health"]), r["fault"]
                 status = "alert" if health < ALERT_HEALTH else "ok"
                 if status == "alert":
                     self.raw_kept += 1
@@ -463,7 +470,7 @@ class PortableMeter:
             msg_status, health, fault = "no_reference", None, "no reference on the tag"
         else:
             r = adapter.judge(raw, cond["ref"])
-            health, fault = round(r["health"], 2), r["fault"]
+            health, fault = shown_health(r["health"]), r["fault"]
             msg_status = "alert" if health < ALERT_HEALTH else "ok"
         self.seq[p] = self.seq.get(p, 0) + 1
         msg = dict(id=p, machine=p[:-2], chapter=adapter.label, area=None, seq=100000 + self.seq[p], time=stamp(t),

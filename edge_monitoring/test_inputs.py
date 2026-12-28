@@ -185,7 +185,7 @@ def main():
         put(raw)
         m = node.measure(src.read(), "normal", t); t += 1
         direct = ad.judge(raw, node.refs["normal"]["features"])
-        agree.append((f, m["status"], m["fault"].split(" (")[0], direct["fault"].split(" (")[0], m["health"], round(direct["health"], 2)))
+        agree.append((f, m["status"], m["fault"].split(" (")[0], direct["fault"].split(" (")[0], m["health"], E.shown_health(direct["health"])))
     check("Modbus: healthy -> ok, idler bearing and mistracking -> alert with the right name",
           [a[1] for a in agree] == ["ok", "alert", "alert"] and "idler bearing" in agree[1][2] and "mistracking" in agree[2][2], agree)
     check("Modbus: same fault name and health within 0.05 as judging the unrounded values (4-20 mA rounding is harmless here)",
