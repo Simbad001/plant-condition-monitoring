@@ -84,6 +84,9 @@ The first break also showed that a flat signal crashes the gearbox module (divis
 | `edge.py` | the library: Adapter, SensorCheck, NfcTag, Outbox, EdgeNode, Server, PortableMeter |
 | `scenario.py` | the 72-hour story; writes `scenario-report.md`, `scenario-log.txt`, `scenario-state.json` |
 | `test_edge.py` | the tests |
+| `edge_camera.py` | thermal camera as an edge box: boxes drawn on the picture, masked snapshot on an alert |
+| `camera_scenario.py` | 72-hour thermal camera story; writes `camera-report.md` |
+| `test_camera.py` | camera and photo tests |
 
 Run them with `python -I scenario.py` and `python -I test_edge.py`. The scenario takes about 1 minute; the tests take about 1 minute.
 
@@ -125,6 +128,20 @@ Run them with `python -I scenario.py` and `python -I test_edge.py`. The scenario
 1. A real Android phone with phyphox: run `run_phone.py`.
 2. Blank NFC stickers, to write the live condition to a tag.
 3. The planner on a normal https page (for example GitHub Pages): Web NFC works only there.
+
+## Cameras (28 Dec 2026)
+
+**Photo on a route reading (step 1).** The technician can add a photo to a portable reading: `PortableMeter.reading(..., photo=(bytes, caption))`. The message carries only the photo's name, size and fingerprint (a short SHA-256), never the picture. The server attaches the photo to the point and to every task still open there, keeps the same picture only once, and accepts a photo that arrives late because the server was down.
+
+**Fixed thermal camera (step 3).** `edge_camera.py` makes a thermal camera behave like any other edge box. Boxes are drawn on the picture (motor body, drive-end bearing, cable lug, plus a patch of wall as background). For each box the camera takes the hottest pixel minus the background temperature, the "rise". The normal reference is the mean rise of 5 healthy pictures. A box running 10 K above its normal rise gives health 0.7, the same alert line as the machine modules. A bearing or lug above 90 deg C is an alert whatever its rise. Judging by rise means a hot afternoon lifts every box together and is not a fault.
+
+On an alert the camera keeps a snapshot on the box and names it in the message. The snapshot keeps only the boxes: everything else is set to the background value, so a person walking past is never stored or sent. A covered lens (flat picture), a lost frame or a saturated picture is a sensor fault, not a machine fault.
+
+**72-hour story** (`camera_scenario.py`, `camera-report.md`): 31 of 31 healthy hours normal with the hall between 14 and 30 deg C and a person walking past every 5 hours. The bearing starts heating at hour 30 (+0.6 K an hour); first alert at hour 48, at 10.8 K above normal. A cloth over the lens at hours 44-45 opened a sensor task; the technician's handheld reading used the reference on the NFC tag and attached a photo; the task closed when the camera saw again. 26.8 kB of messages instead of 2.76 MB of pictures (103 times less); 24 masked snapshots (115.2 kB) stay on the box.
+
+**Tests:** `test_camera.py` 18 of 18. Breaking the masking, the background reference, the absolute limit or the duplicate-photo check each makes a test fail.
+
+**Limits:** synthetic pictures; the 10 K step and 90 deg C limit are planning values (still to be checked); emissivity taken as correct. A camera in a workplace needs works council agreement (BetrVG section 87) and a GDPR check before it is installed; aim it at the machine only.
 
 ## Real hardware, later
 

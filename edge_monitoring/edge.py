@@ -15,6 +15,7 @@ Parts (all simulated in software; see README.md for what real hardware would do)
 
 Run: python -I scenario.py   (the 72-hour plant story)      python -I test_edge.py   (the tests)
 """
+import hashlib
 import importlib
 import json
 import math
@@ -340,6 +341,7 @@ class Server:
         self.now = None           # server clock (set by the caller each hour); tasks open and close on this clock
         self.last_edge = {}       # point -> time of the newest message from its edge box
         self.silence = {}         # point -> last_edge time for which a silence was already reported
+        self.photos = {}          # point -> photos sent with route readings (name, sha256, bytes, caption, time)
         self.log = []
 
     def receive(self, msg):
@@ -355,6 +357,8 @@ class Server:
             return True
         seen.add(msg["seq"])
         self.history.setdefault(p, []).append(msg)
+        if msg.get("photo"):
+            self._attach_photo(p, msg)
         if edge:
             top = max(seen)
             self.gaps[(p, src)] = [s for s in range(1, top + 1) if s not in seen]
@@ -376,6 +380,19 @@ class Server:
             self.log.append(f"{msg['time']} {p}: new normal reference recorded after the repair - reminder closed")
             del self.repairs[p]
         return True
+
+    def _attach_photo(self, p, msg):
+        """A photo taken with a route reading belongs to the point and to every task still open there. The message
+        carries only the photo's name, size and fingerprint; the picture is uploaded separately from the phone."""
+        ph = msg["photo"]
+        known = self.photos.setdefault(p, [])
+        if any(x["sha256"] == ph["sha256"] for x in known):
+            return                                   # the same picture sent twice is kept once
+        known.append(dict(ph, time=msg["time"]))
+        for tk in self.tasks:
+            if tk["point"] == p and tk["open"]:
+                tk.setdefault("photos", []).append(ph["name"])
+        self.log.append(f"{msg['time']} {p}: photo {ph['name']} attached ({ph['caption']})")
 
     def open_task(self, p, when, why, kind):
         if any(tk["point"] == p and tk["open"] for tk in self.tasks):
@@ -438,7 +455,8 @@ class PortableMeter:
     def tap(self, tag):
         return NfcTag.read(tag.mem)
 
-    def reading(self, tag, adapter, raw, t):
+    def reading(self, tag, adapter, raw, t, photo=None):
+        """photo: optional (picture bytes, caption). The phone keeps the picture; the message names it."""
         payload, cond = self.tap(tag)
         p = payload.replace("URN:PCM:", "")
         if not cond or not cond.get("ref"):
@@ -451,5 +469,10 @@ class PortableMeter:
         msg = dict(id=p, machine=p[:-2], chapter=adapter.label, area=None, seq=100000 + self.seq[p], time=stamp(t),
                    band=cond.get("b") if cond else None, status=msg_status, health=health, fault=fault,
                    ref_date=cond.get("rd") if cond else None, source="route", topic=None, raw=None)
+        if photo is not None:
+            data, caption = photo
+            sha = hashlib.sha256(data).hexdigest()[:16]
+            msg["photo"] = dict(name=f"{p}-{stamp(t).replace(':', '')}-{sha[:6]}.jpg", sha256=sha, bytes=len(data),
+                                caption=str(caption)[:80])
         self.outbox.put(msg)
         return msg
