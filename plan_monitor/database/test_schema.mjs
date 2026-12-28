@@ -51,4 +51,15 @@ await db.query("update pm_plants set safety_after_min=10 where id=$1",[P3]);cons
 const P4=(await as('admin',"select pm_create_plant('Small plant') id"))[0].id;await db.query("update pm_members set duty='shift manager' where plant_id=$1",[P4]);const D7=(await srv(RP,[P4,'d7','K-7',1,'x','{}']))[0].id;T('nobody gets the same message twice (admin is also shift manager)',(await to(D7)).length===1);
 await sm(31);T('a plant without a safety officer logs it',(await root("select 1 from pm_case_log where case_id=$1 and text like '%no safety officer to inform'",[D7])).length===1);T('people cannot send duty messages',fail(await as('admin',"select pm_tell_duty($1,'shift manager','x')",[D7])));
 T('a wrong class is ignored',(await one((await srv(RP,[P3,'d8','K-8',2,'x','{"class":"Z"}']))[0].id)).class===null);
+// photos (28 Dec 2026)
+const PH="insert into pm_photos(plant_id,machine_id,case_id,path,sha256,bytes,caption) values($1,$2,$3,$4,$5,$6,$7) returning id";
+T('operator adds a photo to a case',(r=>!fail(r)&&r.length===1)(await as('op',PH,[P3,'d1',D1,'p3/d1/a.jpg','a1b2c3d4e5f60718',52000,'oil on the floor'])));
+T('a photo without a case is fine (route reading)',!fail(await as('op',PH,[P3,'d9',null,'p3/d9/b.jpg','b1b2c3d4e5f60718',41000,''])));
+T('the same picture is kept once',fail(await as('op',PH,[P3,'d1',null,'p3/d1/a2.jpg','a1b2c3d4e5f60718',52000,'again'])));
+T('a photo cannot point to a case of another plant',fail(await as('op',PH,[P3,'m1',C,'p3/x.jpg','c1b2c3d4e5f60718',1000,''])));
+T('another company cannot add photos',fail(await as('other',PH,[P,'m1',null,'p/x.jpg','d1b2c3d4e5f60718',1000,''])));
+T('nobody can add a photo in someone else\'s name',fail(await as('op',"insert into pm_photos(plant_id,machine_id,path,sha256,bytes,user_id) values($1,'d1','p3/y.jpg','e1b2c3d4e5f60718',1000,$2)",[P3,U.admin])));
+T('a broken fingerprint is refused',fail(await as('op',PH,[P3,'d1',null,'p3/z.jpg','not-a-hash',1000,''])));
+T('members see the plant photos',(await as('plan','select * from pm_photos where plant_id=$1',[P3])).length===2);T('another plant sees none of them',(await as('op','select * from pm_photos where plant_id=$1',[P])).length===0);
+T('photos cannot be edited',(r=>fail(r)||r.length===0)(await as('op',"update pm_photos set caption='x' returning *")));T('only an admin removes a photo',(await as('op','delete from pm_photos returning *')).length===0&&(await as('admin','delete from pm_photos where path=$1 returning *',['p3/d9/b.jpg'])).length===1);
 console.log(`${ok} passed, ${bad} failed`);process.exit(bad?1:0);
