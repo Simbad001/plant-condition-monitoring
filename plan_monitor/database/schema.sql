@@ -63,7 +63,8 @@ create table pm_cases (
   p1_since timestamptz, safety_told boolean not null default false,   -- when it became priority 1; safety officer told
   opened_at timestamptz not null default now(), waiting_since timestamptz not null default now(),
   closed_at timestamptz, found text,
-  check ((status = 'closed') = (closed_at is not null and found is not null))
+  check ((status = 'closed') = (closed_at is not null and found is not null)),
+  unique (id, plant_id)
 );
 create unique index pm_one_open_case on pm_cases (plant_id, machine_id) where status <> 'closed';
 create table pm_case_log (
@@ -81,6 +82,22 @@ create table pm_outbox (
   tries int not null default 0
 );
 create index on pm_outbox (created_at) where sent_at is null;
+-- photos from route readings and alert snapshots: the picture lives in file storage (path), the row says what it shows
+create table pm_photos (
+  id uuid primary key default gen_random_uuid(),
+  plant_id uuid not null references pm_plants on delete cascade,
+  machine_id text not null,
+  case_id uuid,                               -- optional: the case it belongs to, always of the same plant
+  path text not null check (length(path) between 1 and 300),
+  sha256 text not null check (sha256 ~ '^[0-9a-f]{16,64}$'),   -- fingerprint: the same picture is kept once
+  bytes int not null check (bytes between 1 and 20000000),
+  caption text not null default '' check (length(caption) <= 200),
+  taken_at timestamptz not null default now(),
+  user_id uuid default auth.uid() references auth.users on delete set null,
+  unique (plant_id, sha256),
+  foreign key (case_id, plant_id) references pm_cases (id, plant_id) on delete cascade
+);
+create index on pm_photos (plant_id, machine_id);
 
 -- ---------- who may do what
 create function pm_my_role(p uuid) returns pm_role language sql stable security definer set search_path = '' as
@@ -95,6 +112,7 @@ alter table pm_response_times enable row level security;
 alter table pm_cases enable row level security;
 alter table pm_case_log enable row level security;
 alter table pm_outbox enable row level security;   -- no policy: only the email function can read it
+alter table pm_photos enable row level security;
 
 create policy r on pm_plants for select to authenticated using (pm_my_role(id) is not null);
 create policy r on pm_members for select to authenticated using (pm_my_role(plant_id) is not null);
@@ -122,6 +140,9 @@ create policy w on pm_readings for insert to authenticated with check (pm_my_rol
 create policy r on pm_response_times for select to authenticated using (pm_my_role(plant_id) is not null);
 create policy a on pm_response_times for update to authenticated using (pm_my_role(plant_id) = 'admin') with check (pm_my_role(plant_id) = 'admin');
 create policy r on pm_cases for select to authenticated using (pm_my_role(plant_id) is not null);
+create policy r on pm_photos for select to authenticated using (pm_my_role(plant_id) is not null);
+create policy i on pm_photos for insert to authenticated with check (pm_my_role(plant_id) >= 'operator' and user_id = auth.uid());
+create policy d on pm_photos for delete to authenticated using (pm_my_role(plant_id) = 'admin');   -- photos are evidence: no editing
 create policy r on pm_case_log for select to authenticated using (exists (select 1 from pm_cases c where c.id = case_id and pm_my_role(c.plant_id) is not null));
 
 -- ---------- actions. Plans and cases change only through these functions
