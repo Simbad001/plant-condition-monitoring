@@ -42,7 +42,7 @@ Main = main test, fresh and mild = named out of 48 in the last re-check, wrong =
 
 | Chapter | Machine | File (under modules/) | Main | Fresh | Mild | Wrong |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 | Centrifugal pump | `family_01_pumps_compressors/m1_1_centrifugal_pump.py` | 13/13 | 48/48 | 40/48 | 0 |
+| 1.1 | Centrifugal pump | `family_01_pumps_compressors/m1_1_centrifugal_pump.py` | 15/15 | 48/48 | 39/48 | 0 |
 | 1.2 | Positive displacement pump | `family_01_pumps_compressors/m1_2_pd_pump.py` | 15/15 | 48/48 | 30/48 | 0 |
 | 1.3 | Centrifugal fan and blower | `family_01_pumps_compressors/m1_3_fan.py` | 15/15 | 48/48 | 40/48 | 0 |
 | 1.4 | Axial fan | `family_01_pumps_compressors/m1_4_axial_fan.py` | 15/15 | 45/48 | 39/48 | 0 |
