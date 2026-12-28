@@ -21,11 +21,13 @@ An unchanged project comes back identical. A machine deleted here is also remove
 
 ## Known contradictions with `cm_engine`
 
+Duties: a member can carry the duty `shift manager` or `safety officer` (set by an admin). A duty adds messages, not rights, and nobody gets the same case twice in one step.
+
 | | `detection_logic/cm_engine` | Plan monitor and `schema.sql` |
 |---|---|---|
-| Most urgent case | 15 minutes, shift manager and safety officer | 15 minutes to acknowledge, operator first |
+| Most urgent case | 15 minutes, shift manager and safety officer | 15 minutes to acknowledge, operator first; the shift manager gets the same message at the same time; the safety officer at once for a class A machine, otherwise if nobody acknowledges within 30 minutes (set per plant) |
 | Next levels | 4 h, 72 h, 168 h | 2 and 7 days |
-| Safety | Raises the priority | No safety input yet. Consequence 5 becomes "critical" |
+| Safety | Raises the priority | The machine's safety class (A, B or C) comes with the finding (`evidence.class`); class A on priority 1 tells the safety officer. Consequence 5 becomes "critical" |
 | Standby machine | No effect | Lowers the priority by one level |
 
 Both sets are examples. The owner has to choose one set with the plant. Until then, do not use the plan monitor's times for anything related to safety.
