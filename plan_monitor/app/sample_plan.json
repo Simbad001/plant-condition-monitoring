@@ -1,0 +1,515 @@
+{
+ "v": 1,
+ "w": 1200,
+ "h": 680,
+ "image": null,
+ "areas": [
+  {
+   "id": "i0cgjk08",
+   "name": "Feed 1",
+   "x": 20,
+   "y": 20,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "imjq4d4o",
+   "name": "Drying 1",
+   "x": 315,
+   "y": 20,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "iz92so81",
+   "name": "Deethaniser 1",
+   "x": 610,
+   "y": 20,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "ivyg7yy4",
+   "name": "Depropaniser 1",
+   "x": 905,
+   "y": 20,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "i29svw7o",
+   "name": "Feed 2",
+   "x": 20,
+   "y": 240,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "iox975ip",
+   "name": "Drying 2",
+   "x": 315,
+   "y": 240,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "iflcunc0",
+   "name": "Deethaniser 2",
+   "x": 610,
+   "y": 240,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "id707v5o",
+   "name": "Depropaniser 2",
+   "x": 905,
+   "y": 240,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "ico9hm5j",
+   "name": "Refrigeration",
+   "x": 20,
+   "y": 460,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "i5p8nm2i",
+   "name": "Cooling water",
+   "x": 315,
+   "y": 460,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "ik9ys9zt",
+   "name": "Electrical",
+   "x": 610,
+   "y": 460,
+   "w": 275,
+   "h": 200
+  },
+  {
+   "id": "i1023pii",
+   "name": "Storage",
+   "x": 905,
+   "y": 460,
+   "w": 275,
+   "h": 200
+  }
+ ],
+ "machines": [
+  {
+   "id": "i0aibgki",
+   "type": "tank",
+   "tag": "T-101",
+   "x": 65.83333333333334,
+   "y": 128,
+   "fixed": false
+  },
+  {
+   "id": "ia4ercdk",
+   "type": "pump",
+   "tag": "P-101",
+   "x": 157.5,
+   "y": 128
+  },
+  {
+   "id": "irym72an",
+   "type": "motor",
+   "tag": "M-101",
+   "x": 249.16666666666666,
+   "y": 128
+  },
+  {
+   "id": "ia03s75z",
+   "type": "column",
+   "tag": "C-101",
+   "x": 360.8333333333333,
+   "y": 128
+  },
+  {
+   "id": "ivkqi6k0",
+   "type": "exchanger",
+   "tag": "E-101",
+   "x": 452.5,
+   "y": 128
+  },
+  {
+   "id": "ipoo1ljs",
+   "type": "valve",
+   "tag": "V-101",
+   "x": 544.1666666666666,
+   "y": 128,
+   "fixed": false
+  },
+  {
+   "id": "icyxqbg0",
+   "type": "column",
+   "tag": "C-102",
+   "x": 655.8333333333334,
+   "y": 128
+  },
+  {
+   "id": "iied36ip",
+   "type": "exchanger",
+   "tag": "E-102",
+   "x": 747.5,
+   "y": 128
+  },
+  {
+   "id": "i8j6eoh1",
+   "type": "pump",
+   "tag": "P-102",
+   "x": 839.1666666666666,
+   "y": 128
+  },
+  {
+   "id": "i2a758o4",
+   "type": "column",
+   "tag": "C-103",
+   "x": 950.8333333333334,
+   "y": 128
+  },
+  {
+   "id": "ijx3bvtk",
+   "type": "exchanger",
+   "tag": "E-103",
+   "x": 1042.5,
+   "y": 128
+  },
+  {
+   "id": "i6niyemz",
+   "type": "pump",
+   "tag": "P-103",
+   "x": 1134.1666666666667,
+   "y": 128
+  },
+  {
+   "id": "igma8g3n",
+   "type": "tank",
+   "tag": "T-201",
+   "x": 65.83333333333334,
+   "y": 348,
+   "fixed": false
+  },
+  {
+   "id": "ivsm2t9o",
+   "type": "pump",
+   "tag": "P-201",
+   "x": 157.5,
+   "y": 348
+  },
+  {
+   "id": "i2vpk3bd",
+   "type": "motor",
+   "tag": "M-201",
+   "x": 249.16666666666666,
+   "y": 348
+  },
+  {
+   "id": "i5op05k3",
+   "type": "column",
+   "tag": "C-201",
+   "x": 360.8333333333333,
+   "y": 348
+  },
+  {
+   "id": "imyc3846",
+   "type": "exchanger",
+   "tag": "E-201",
+   "x": 452.5,
+   "y": 348
+  },
+  {
+   "id": "i9xwc3tx",
+   "type": "valve",
+   "tag": "V-201",
+   "x": 544.1666666666666,
+   "y": 348,
+   "fixed": false
+  },
+  {
+   "id": "i261htyy",
+   "type": "column",
+   "tag": "C-202",
+   "x": 655.8333333333334,
+   "y": 348
+  },
+  {
+   "id": "i5408dw9",
+   "type": "exchanger",
+   "tag": "E-202",
+   "x": 747.5,
+   "y": 348
+  },
+  {
+   "id": "iv7drio9",
+   "type": "pump",
+   "tag": "P-202",
+   "x": 839.1666666666666,
+   "y": 348
+  },
+  {
+   "id": "ib020vs8",
+   "type": "column",
+   "tag": "C-203",
+   "x": 950.8333333333334,
+   "y": 348
+  },
+  {
+   "id": "inb7du95",
+   "type": "exchanger",
+   "tag": "E-203",
+   "x": 1042.5,
+   "y": 348
+  },
+  {
+   "id": "i8xmg87b",
+   "type": "pump",
+   "tag": "P-203",
+   "x": 1134.1666666666667,
+   "y": 348
+  },
+  {
+   "id": "im04mxki",
+   "type": "compressor",
+   "tag": "K-901",
+   "x": 65.83333333333334,
+   "y": 568
+  },
+  {
+   "id": "ism35nd3",
+   "type": "motor",
+   "tag": "M-901",
+   "x": 157.5,
+   "y": 568
+  },
+  {
+   "id": "i7vt5vg9",
+   "type": "exchanger",
+   "tag": "E-901",
+   "x": 249.16666666666666,
+   "y": 568
+  },
+  {
+   "id": "i9xomxei",
+   "type": "fan",
+   "tag": "F-901",
+   "x": 360.8333333333333,
+   "y": 568
+  },
+  {
+   "id": "i5bd1agl",
+   "type": "gearbox",
+   "tag": "G-901",
+   "x": 452.5,
+   "y": 568
+  },
+  {
+   "id": "icruy8po",
+   "type": "pump",
+   "tag": "P-901",
+   "x": 544.1666666666666,
+   "y": 568
+  },
+  {
+   "id": "ixpk08yy",
+   "type": "electric",
+   "tag": "X-901",
+   "x": 678.75,
+   "y": 568,
+   "fixed": false
+  },
+  {
+   "id": "io6xocfl",
+   "type": "electric",
+   "tag": "X-902",
+   "x": 816.25,
+   "y": 568,
+   "fixed": false
+  },
+  {
+   "id": "izol3zo7",
+   "type": "tank",
+   "tag": "T-901",
+   "x": 950.8333333333334,
+   "y": 568,
+   "fixed": false
+  },
+  {
+   "id": "iyh8hu50",
+   "type": "pump",
+   "tag": "P-902",
+   "x": 1042.5,
+   "y": 568
+  },
+  {
+   "id": "ikx05kt8",
+   "type": "valve",
+   "tag": "V-901",
+   "x": 1134.1666666666667,
+   "y": 568,
+   "fixed": false
+  }
+ ],
+ "pipes": [
+  [
+   "i0aibgki",
+   "ia4ercdk"
+  ],
+  [
+   "ia4ercdk",
+   "irym72an"
+  ],
+  [
+   "irym72an",
+   "ia03s75z"
+  ],
+  [
+   "ia03s75z",
+   "ivkqi6k0"
+  ],
+  [
+   "ivkqi6k0",
+   "ipoo1ljs"
+  ],
+  [
+   "ipoo1ljs",
+   "icyxqbg0"
+  ],
+  [
+   "icyxqbg0",
+   "iied36ip"
+  ],
+  [
+   "iied36ip",
+   "i8j6eoh1"
+  ],
+  [
+   "i8j6eoh1",
+   "i2a758o4"
+  ],
+  [
+   "i2a758o4",
+   "ijx3bvtk"
+  ],
+  [
+   "ijx3bvtk",
+   "i6niyemz"
+  ],
+  [
+   "igma8g3n",
+   "ivsm2t9o"
+  ],
+  [
+   "ivsm2t9o",
+   "i2vpk3bd"
+  ],
+  [
+   "i2vpk3bd",
+   "i5op05k3"
+  ],
+  [
+   "i5op05k3",
+   "imyc3846"
+  ],
+  [
+   "imyc3846",
+   "i9xwc3tx"
+  ],
+  [
+   "i9xwc3tx",
+   "i261htyy"
+  ],
+  [
+   "i261htyy",
+   "i5408dw9"
+  ],
+  [
+   "i5408dw9",
+   "iv7drio9"
+  ],
+  [
+   "iv7drio9",
+   "ib020vs8"
+  ],
+  [
+   "ib020vs8",
+   "inb7du95"
+  ],
+  [
+   "inb7du95",
+   "i8xmg87b"
+  ],
+  [
+   "im04mxki",
+   "ism35nd3"
+  ],
+  [
+   "ism35nd3",
+   "i7vt5vg9"
+  ],
+  [
+   "i9xomxei",
+   "i5bd1agl"
+  ],
+  [
+   "i5bd1agl",
+   "icruy8po"
+  ],
+  [
+   "ixpk08yy",
+   "io6xocfl"
+  ],
+  [
+   "izol3zo7",
+   "iyh8hu50"
+  ],
+  [
+   "iyh8hu50",
+   "ikx05kt8"
+  ]
+ ],
+ "route": [
+  "i0aibgki",
+  "ia4ercdk",
+  "irym72an",
+  "ia03s75z",
+  "ivkqi6k0",
+  "ipoo1ljs",
+  "icyxqbg0",
+  "iied36ip",
+  "i8j6eoh1",
+  "i2a758o4",
+  "ijx3bvtk",
+  "i6niyemz",
+  "i8xmg87b",
+  "inb7du95",
+  "ib020vs8",
+  "iv7drio9",
+  "i5408dw9",
+  "i261htyy",
+  "i9xwc3tx",
+  "imyc3846",
+  "i5op05k3",
+  "i2vpk3bd",
+  "ivsm2t9o",
+  "igma8g3n",
+  "im04mxki",
+  "ism35nd3",
+  "i7vt5vg9",
+  "i9xomxei",
+  "i5bd1agl",
+  "icruy8po",
+  "ixpk08yy",
+  "io6xocfl",
+  "izol3zo7",
+  "iyh8hu50",
+  "ikx05kt8"
+ ],
+ "patrol": true
+}

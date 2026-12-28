@@ -1,0 +1,247 @@
+-- Plant monitor database for Supabase (Postgres). Run once in the SQL editor of a new or existing project.
+-- All tables start with pm_, so they do not touch existing tables such as those of SIMBAD.
+-- Read-only towards the plant: nothing here can control a machine.
+
+create type pm_role as enum ('viewer','operator','technician','planner','manager','admin');
+create type pm_status as enum ('new','acknowledged','ordered','closed');
+
+create table pm_plants (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (length(name) between 1 and 120),
+  plan jsonb not null default '{}',          -- the plan of the page: machines, areas, pipes, route
+  rev int not null default 1,                -- rises with every save, so two people cannot overwrite each other
+  updated_at timestamptz not null default now()
+);
+create table pm_members (
+  plant_id uuid not null references pm_plants on delete cascade,
+  user_id uuid not null references auth.users on delete cascade,
+  role pm_role not null default 'viewer',
+  notify boolean not null default true,
+  primary key (plant_id, user_id)
+);
+create index on pm_members (user_id);
+create table pm_invites (
+  plant_id uuid not null references pm_plants on delete cascade,
+  email text not null check (email = lower(email)),
+  role pm_role not null default 'viewer',
+  primary key (plant_id, email)
+);
+create table pm_signals (
+  id uuid primary key default gen_random_uuid(),
+  plant_id uuid not null references pm_plants on delete cascade,
+  machine_id text not null,                  -- id of the machine inside the plan
+  name text not null, unit text, role text not null default 'watch',
+  source text not null check (source in ('fixed sensor','data logger','robot','manual','lab','file','simulation')),
+  baseline jsonb,                            -- learned normal value and spread, with the healthy period used
+  unique (plant_id, machine_id, name), unique (id, plant_id)
+);
+create table pm_readings (
+  signal_id uuid not null, plant_id uuid not null,
+  at timestamptz not null, value double precision,
+  quality text not null default 'good' check (quality in ('good','uncertain','bad')),
+  primary key (signal_id, at),
+  foreign key (signal_id, plant_id) references pm_signals (id, plant_id) on delete cascade
+);
+-- days a case may wait before the next person is informed
+create table pm_response_times (
+  plant_id uuid not null references pm_plants on delete cascade,
+  priority int not null check (priority between 1 and 3),
+  ack_days numeric not null check (ack_days > 0), order_days numeric not null check (order_days > 0), repair_days numeric not null check (repair_days > 0),
+  primary key (plant_id, priority)
+);
+create table pm_cases (
+  id uuid primary key default gen_random_uuid(),
+  plant_id uuid not null references pm_plants on delete cascade,
+  machine_id text not null, tag text not null,
+  priority int not null check (priority between 1 and 3),
+  status pm_status not null default 'new',
+  level int not null default 0 check (level between 0 and 3),   -- 0 operator, 1 technician, 2 planner, 3 manager
+  diagnosis text not null, evidence jsonb not null default '{}',
+  opened_at timestamptz not null default now(), waiting_since timestamptz not null default now(),
+  closed_at timestamptz, found text,
+  check ((status = 'closed') = (closed_at is not null and found is not null))
+);
+create unique index pm_one_open_case on pm_cases (plant_id, machine_id) where status <> 'closed';
+create table pm_case_log (
+  id bigint generated always as identity primary key,
+  case_id uuid not null references pm_cases on delete cascade,
+  at timestamptz not null default now(), user_id uuid, text text not null
+);
+create index on pm_case_log (case_id);
+-- messages waiting to be sent by the email function
+create table pm_outbox (
+  id bigint generated always as identity primary key,
+  case_id uuid not null references pm_cases on delete cascade,
+  user_id uuid not null references auth.users on delete cascade,
+  subject text not null, created_at timestamptz not null default now(), sent_at timestamptz,
+  tries int not null default 0
+);
+create index on pm_outbox (created_at) where sent_at is null;
+
+-- ---------- who may do what
+create function pm_my_role(p uuid) returns pm_role language sql stable security definer set search_path = '' as
+$$ select role from public.pm_members where plant_id = p and user_id = auth.uid() $$;
+
+alter table pm_plants enable row level security;
+alter table pm_members enable row level security;
+alter table pm_invites enable row level security;
+alter table pm_signals enable row level security;
+alter table pm_readings enable row level security;
+alter table pm_response_times enable row level security;
+alter table pm_cases enable row level security;
+alter table pm_case_log enable row level security;
+alter table pm_outbox enable row level security;   -- no policy: only the email function can read it
+
+create policy r on pm_plants for select to authenticated using (pm_my_role(id) is not null);
+create policy r on pm_members for select to authenticated using (pm_my_role(plant_id) is not null);
+-- nobody is added directly: people join through an invitation to their confirmed email address
+create policy u on pm_members for update to authenticated using (pm_my_role(plant_id) = 'admin') with check (pm_my_role(plant_id) = 'admin');
+create policy d on pm_members for delete to authenticated using (pm_my_role(plant_id) = 'admin');
+create function pm_keep_admin() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if old.role = 'admin' and (tg_op = 'DELETE' or new.role <> 'admin' or new.plant_id <> old.plant_id or new.user_id <> old.user_id)
+     and exists (select 1 from public.pm_plants where id = old.plant_id for update)
+     and not exists (select 1 from public.pm_members where plant_id = old.plant_id and role = 'admin' and user_id <> old.user_id) then
+    raise exception 'A plant needs at least one admin';
+  end if;
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
+end $$;
+create trigger pm_keep_admin before update or delete on pm_members for each row execute function pm_keep_admin();
+create policy a on pm_invites for all to authenticated using (pm_my_role(plant_id) = 'admin') with check (pm_my_role(plant_id) = 'admin');
+create policy r on pm_signals for select to authenticated using (pm_my_role(plant_id) is not null);
+create policy i on pm_signals for insert to authenticated with check (pm_my_role(plant_id) >= 'technician');
+create policy u on pm_signals for update to authenticated using (pm_my_role(plant_id) >= 'technician') with check (pm_my_role(plant_id) >= 'technician');
+create policy d on pm_signals for delete to authenticated using (pm_my_role(plant_id) = 'admin');   -- also deletes its readings
+create policy r on pm_readings for select to authenticated using (pm_my_role(plant_id) is not null);
+create policy w on pm_readings for insert to authenticated with check (pm_my_role(plant_id) >= 'operator');
+create policy r on pm_response_times for select to authenticated using (pm_my_role(plant_id) is not null);
+create policy a on pm_response_times for update to authenticated using (pm_my_role(plant_id) = 'admin') with check (pm_my_role(plant_id) = 'admin');
+create policy r on pm_cases for select to authenticated using (pm_my_role(plant_id) is not null);
+create policy r on pm_case_log for select to authenticated using (exists (select 1 from pm_cases c where c.id = case_id and pm_my_role(c.plant_id) is not null));
+
+-- ---------- actions. Plans and cases change only through these functions
+create function pm_create_plant(plant_name text, first_plan jsonb default '{}') returns uuid language plpgsql security definer set search_path = '' as $$
+declare p uuid;
+begin
+  if auth.uid() is null then raise exception 'Please sign in'; end if;
+  insert into public.pm_plants (name, plan) values (plant_name, first_plan) returning id into p;
+  insert into public.pm_members (plant_id, user_id, role) values (p, auth.uid(), 'admin');
+  insert into public.pm_response_times values (p,1,15.0/1440,1,2),   -- priority 1: acknowledge within 15 minutes
+   (p,2,2,3,14),(p,3,7,14,60);
+  return p;
+end $$;
+
+create function pm_save_plan(p uuid, new_plan jsonb, my_rev int) returns int language plpgsql security definer set search_path = '' as $$
+declare r int;
+begin
+  if coalesce(public.pm_my_role(p) < 'planner', true) then raise exception 'Only planners, managers and admins can change the plan'; end if;
+  update public.pm_plants set plan = new_plan, rev = rev + 1, updated_at = now() where id = p and rev = my_rev returning rev into r;
+  if r is null then raise exception 'Someone else changed the plan. Load it again first.'; end if;
+  return r;
+end $$;
+
+-- a confirmed email address turns its invitations into memberships
+create function pm_accept_invites() returns int language plpgsql security definer set search_path = '' as $$
+declare e text; n int;
+begin
+  select lower(email) into e from auth.users where id = auth.uid() and email_confirmed_at is not null;
+  if e is null then return 0; end if;
+  insert into public.pm_members (plant_id, user_id, role) select plant_id, auth.uid(), role from public.pm_invites where email = e
+    on conflict (plant_id, user_id) do update set role = greatest(public.pm_members.role, excluded.role);
+  get diagnostics n = row_count;
+  delete from public.pm_invites where email = e;
+  return n;
+end $$;
+
+-- informs everyone with the role of this level; if nobody has it, the next higher role
+create function pm_inform(c uuid, reason text) returns void language plpgsql security definer set search_path = '' as $$
+declare k public.pm_cases; r public.pm_role; names public.pm_role[] := array['operator','technician','planner','manager','admin'];
+begin
+  select * into k from public.pm_cases where id = c;
+  for i in k.level + 1 .. 5 loop
+    r := names[i];
+    if exists (select 1 from public.pm_members where plant_id = k.plant_id and role = r and notify) then
+      insert into public.pm_outbox (case_id, user_id, subject)
+        select c, user_id, format('Priority %s: %s, %s. %s', k.priority, k.tag, k.diagnosis, reason) from public.pm_members where plant_id = k.plant_id and role = r and notify;
+      insert into public.pm_case_log (case_id, text) values (c, format('%s: %s informed', reason, r));
+      return;
+    end if;
+  end loop;
+  insert into public.pm_case_log (case_id, text) values (c, reason || ': nobody to inform');
+end $$;
+
+create function pm_clean(t text) returns text language sql immutable set search_path = '' as
+$$ select left(trim(regexp_replace(coalesce(t, ''), '[[:cntrl:]]+', ' ', 'g')), 200) $$;   -- one line, because tag and diagnosis become an email subject
+
+-- opens a case, or updates the open one of this machine. For the server only; people use pm_report.
+-- A less urgent finding never replaces a more urgent one. Every new diagnosis is logged and told once.
+create function pm_report_server(p uuid, machine text, machine_tag text, prio int, diag text, proof jsonb default '{}') returns uuid language plpgsql security definer set search_path = '' as $$
+declare k public.pm_cases; d text := public.pm_clean(diag); known boolean;
+begin
+  if d = '' or public.pm_clean(machine_tag) = '' or coalesce(machine, '') = '' then raise exception 'Machine, tag and diagnosis are needed'; end if;
+  insert into public.pm_cases (plant_id, machine_id, tag, priority, diagnosis, evidence) values (p, machine, public.pm_clean(machine_tag), prio, d, proof)
+    on conflict (plant_id, machine_id) where status <> 'closed' do nothing returning * into k;
+  if k.id is not null then perform public.pm_inform(k.id, 'Case opened'); return k.id; end if;
+  select * into k from public.pm_cases where plant_id = p and machine_id = machine and status <> 'closed' for update;
+  if k.id is null then raise exception 'The case was closed at the same moment. Report again.'; end if;
+  if prio < k.priority then
+    update public.pm_cases set priority = prio, diagnosis = d, evidence = proof, status = 'new', level = 0, waiting_since = now() where id = k.id;
+    if d <> k.diagnosis then insert into public.pm_case_log (case_id, text) values (k.id, 'Finding: ' || d); end if;
+    perform public.pm_inform(k.id, 'Priority raised');
+  elsif d = k.diagnosis then
+    if prio = k.priority then update public.pm_cases set evidence = proof where id = k.id; end if;
+  else
+    known := exists (select 1 from public.pm_case_log where case_id = k.id and text = 'Finding: ' || d);
+    if not known then
+      insert into public.pm_case_log (case_id, text) values (k.id, 'Finding: ' || d);
+      if prio = k.priority then
+        update public.pm_cases set diagnosis = d, evidence = proof, status = 'new', level = 0, waiting_since = now() where id = k.id;
+        perform public.pm_inform(k.id, 'New diagnosis');
+      end if;
+    end if;
+  end if;
+  return k.id;
+end $$;
+
+create function pm_report(p uuid, machine text, machine_tag text, prio int, diag text, proof jsonb default '{}') returns uuid language plpgsql security definer set search_path = '' as $$
+begin
+  if coalesce(public.pm_my_role(p) < 'operator', true) then raise exception 'You cannot report findings for this plant'; end if;
+  return public.pm_report_server(p, machine, machine_tag, prio, diag, proof);
+end $$;
+
+create function pm_case_step(c uuid, step text, what_was_found text default null) returns void language plpgsql security definer set search_path = '' as $$
+declare k public.pm_cases; r public.pm_role;
+begin
+  select * into k from public.pm_cases where id = c for update; r := public.pm_my_role(k.plant_id);
+  if r is null or r < 'operator' then raise exception 'You cannot change this case'; end if;
+  if step = 'acknowledge' and k.status = 'new' then update public.pm_cases set status = 'acknowledged', waiting_since = now() where id = c;
+  elsif step = 'order' and k.status = 'acknowledged' and r >= 'technician' then update public.pm_cases set status = 'ordered', waiting_since = now() where id = c;
+  elsif step = 'close' and k.status = 'ordered' and r >= 'technician' and length(trim(what_was_found)) > 0 then
+    update public.pm_cases set status = 'closed', closed_at = now(), found = trim(what_was_found) where id = c;
+  else raise exception 'This step is not possible now, or not with your role'; end if;
+  insert into public.pm_case_log (case_id, user_id, text) values (c, auth.uid(), step || coalesce(': ' || what_was_found, ''));
+end $$;
+
+-- run by the scheduler, also when no page is open. One level per overdue case and run.
+create function pm_escalate(at timestamptz default now()) returns int language plpgsql security definer set search_path = '' as $$
+declare k record; n int := 0;
+begin
+  for k in select c.id, c.status from public.pm_cases c join public.pm_response_times t on t.plant_id = c.plant_id and t.priority = c.priority
+    where c.level < 3 and c.status <> 'closed' and at - c.waiting_since >= make_interval(secs => 86400 * case c.status when 'new' then t.ack_days when 'acknowledged' then t.order_days else t.repair_days end)
+    for update of c skip locked loop
+    update public.pm_cases set level = level + 1, waiting_since = at where id = k.id;
+    perform public.pm_inform(k.id, case k.status when 'new' then 'Not acknowledged in time' when 'acknowledged' then 'No work order in time' else 'Repair not finished in time' end);
+    n := n + 1;
+  end loop;
+  return n;
+end $$;
+
+revoke all on function pm_inform(uuid,text), pm_escalate(timestamptz), pm_keep_admin(), pm_report_server(uuid,text,text,int,text,jsonb) from public, anon, authenticated;
+grant execute on function pm_report_server(uuid,text,text,int,text,jsonb) to service_role;
+revoke all on function pm_create_plant(text,jsonb), pm_save_plan(uuid,jsonb,int), pm_accept_invites(), pm_report(uuid,text,text,int,text,jsonb), pm_case_step(uuid,text,text) from public, anon;
+grant execute on function pm_create_plant(text,jsonb), pm_save_plan(uuid,jsonb,int), pm_accept_invites(), pm_report(uuid,text,text,int,text,jsonb), pm_case_step(uuid,text,text) to authenticated;
+
+-- how often each diagnosis was right
+create view pm_diagnosis_quality with (security_invoker = true) as
+  select plant_id, diagnosis, count(*) as cases, count(*) filter (where lower(found) = lower(diagnosis)) as confirmed from pm_cases where status = 'closed' group by plant_id, diagnosis;
