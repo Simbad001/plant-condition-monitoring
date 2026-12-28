@@ -251,7 +251,7 @@ def _():
         raw = n.ad.raw(f, 0.8, seed=101)
         ph = E.PortableMeter().reading(n.tag, n.ad, raw, 1)
         box = n.ad.judge(raw, n.refs["normal"]["features"])
-        assert ph["health"] == round(box["health"], 2) and ph["fault"] == box["fault"], (mid, ph, box)
+        assert ph["health"] == E.shown_health(box["health"]) and ph["fault"] == box["fault"], (mid, ph, box)
 
 
 @test("fallback: a dead box sends nothing and does not touch its tag")

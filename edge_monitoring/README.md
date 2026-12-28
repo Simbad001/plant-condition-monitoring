@@ -137,7 +137,9 @@ Run them with `python -I scenario.py` and `python -I test_edge.py`. The scenario
 
 On an alert the camera keeps a snapshot on the box and names it in the message. The snapshot keeps only the boxes: everything else is set to the background value, so a person walking past is never stored or sent. A covered lens (flat picture), a lost frame or a saturated picture is a sensor fault, not a machine fault.
 
-**72-hour story** (`camera_scenario.py`, `camera-report.md`): 31 of 31 healthy hours normal with the hall between 14 and 30 deg C and a person walking past every 5 hours. The bearing starts heating at hour 30 (+0.6 K an hour); first alert at hour 48, at 10.8 K above normal. A cloth over the lens at hours 44-45 opened a sensor task; the technician's handheld reading used the reference on the NFC tag and attached a photo; the task closed when the camera saw again. 26.8 kB of messages instead of 2.76 MB of pictures (103 times less); 24 masked snapshots (115.2 kB) stay on the box.
+**72-hour story** (`camera_scenario.py`, `camera-report.md`): 31 of 31 healthy hours normal with the hall between 14 and 30 deg C and a person walking past every 5 hours. The bearing starts heating at hour 30 (+0.6 K an hour); first alert at hour 47, at 10.2 K above normal. A cloth over the lens at hours 44-45 opened a sensor task; the technician's handheld reading used the reference on the NFC tag and attached a photo; the task closed when the camera saw again. 26.9 kB of messages instead of 2.76 MB of pictures (103 times less); 25 masked snapshots (120.0 kB) stay on the box.
+
+**Health as sent is rounded down** to 2 decimals (`shown_health`), and the status is decided from that value, so the number and the status always agree. Before, 0.697 was sent as 0.70 with status ok although the fault was already named. Shared cases in `docs/shared-cases` check the same limits as PlantPulse.
 
 **Tests:** `test_camera.py` 18 of 18. Breaking the masking, the background reference, the absolute limit or the duplicate-photo check each makes a test fail.
 
