@@ -10,6 +10,7 @@ create table pm_plants (
   name text not null check (length(name) between 1 and 120),
   plan jsonb not null default '{}',          -- the plan of the page: machines, areas, pipes, route
   rev int not null default 1,                -- rises with every save, so two people cannot overwrite each other
+  safety_after_min int not null default 30 check (safety_after_min > 0),   -- priority 1 still not acknowledged: tell safety
   updated_at timestamptz not null default now()
 );
 create table pm_members (
@@ -17,6 +18,7 @@ create table pm_members (
   user_id uuid not null references auth.users on delete cascade,
   role pm_role not null default 'viewer',
   notify boolean not null default true,
+  duty text not null default 'none' check (duty in ('none','shift manager','safety officer')),   -- extra messages, no extra rights
   primary key (plant_id, user_id)
 );
 create index on pm_members (user_id);
@@ -57,6 +59,8 @@ create table pm_cases (
   status pm_status not null default 'new',
   level int not null default 0 check (level between 0 and 3),   -- 0 operator, 1 technician, 2 planner, 3 manager
   diagnosis text not null, evidence jsonb not null default '{}',
+  class text check (class in ('A','B','C')),                    -- safety class of the machine, from evidence.class
+  p1_since timestamptz, safety_told boolean not null default false,   -- when it became priority 1; safety officer told
   opened_at timestamptz not null default now(), waiting_since timestamptz not null default now(),
   closed_at timestamptz, found text,
   check ((status = 'closed') = (closed_at is not null and found is not null))
@@ -154,7 +158,23 @@ begin
   return n;
 end $$;
 
--- informs everyone with the role of this level; if nobody has it, the next higher role
+-- extra messages by duty. Nobody gets the same case twice in one step.
+create function pm_tell_duty(c uuid, d text, reason text) returns void language plpgsql security definer set search_path = '' as $$
+declare k public.pm_cases;
+begin
+  select * into k from public.pm_cases where id = c;
+  if not exists (select 1 from public.pm_members where plant_id = k.plant_id and duty = d and notify) then
+    insert into public.pm_case_log (case_id, text) values (c, format('%s: no %s to inform', reason, d)); return;
+  end if;
+  insert into public.pm_outbox (case_id, user_id, subject)
+    select c, m.user_id, format('Priority %s: %s, %s. %s', k.priority, k.tag, k.diagnosis, reason) from public.pm_members m
+    where m.plant_id = k.plant_id and m.duty = d and m.notify
+      and not exists (select 1 from public.pm_outbox o where o.case_id = c and o.user_id = m.user_id and o.created_at = now());
+  insert into public.pm_case_log (case_id, text) values (c, format('%s: %s informed', reason, d));
+end $$;
+
+-- informs everyone with the role of this level; if nobody has it, the next higher role.
+-- Priority 1: the shift manager gets every message too; for a class A machine the safety officer at once.
 create function pm_inform(c uuid, reason text) returns void language plpgsql security definer set search_path = '' as $$
 declare k public.pm_cases; r public.pm_role; names public.pm_role[] := array['operator','technician','planner','manager','admin'];
 begin
@@ -165,10 +185,17 @@ begin
       insert into public.pm_outbox (case_id, user_id, subject)
         select c, user_id, format('Priority %s: %s, %s. %s', k.priority, k.tag, k.diagnosis, reason) from public.pm_members where plant_id = k.plant_id and role = r and notify;
       insert into public.pm_case_log (case_id, text) values (c, format('%s: %s informed', reason, r));
-      return;
+      exit;
     end if;
+    if i = 5 then insert into public.pm_case_log (case_id, text) values (c, reason || ': nobody to inform'); end if;
   end loop;
-  insert into public.pm_case_log (case_id, text) values (c, reason || ': nobody to inform');
+  if k.priority = 1 then
+    perform public.pm_tell_duty(c, 'shift manager', reason);
+    if k.class = 'A' and not k.safety_told then
+      perform public.pm_tell_duty(c, 'safety officer', reason || ', class A machine');
+      update public.pm_cases set safety_told = true where id = c;
+    end if;
+  end if;
 end $$;
 
 create function pm_clean(t text) returns text language sql immutable set search_path = '' as
@@ -178,15 +205,18 @@ $$ select left(trim(regexp_replace(coalesce(t, ''), '[[:cntrl:]]+', ' ', 'g')), 
 -- A less urgent finding never replaces a more urgent one. Every new diagnosis is logged and told once.
 create function pm_report_server(p uuid, machine text, machine_tag text, prio int, diag text, proof jsonb default '{}') returns uuid language plpgsql security definer set search_path = '' as $$
 declare k public.pm_cases; d text := public.pm_clean(diag); known boolean;
+  cl text := case when proof->>'class' in ('A','B','C') then proof->>'class' end;
 begin
   if d = '' or public.pm_clean(machine_tag) = '' or coalesce(machine, '') = '' then raise exception 'Machine, tag and diagnosis are needed'; end if;
-  insert into public.pm_cases (plant_id, machine_id, tag, priority, diagnosis, evidence) values (p, machine, public.pm_clean(machine_tag), prio, d, proof)
+  insert into public.pm_cases (plant_id, machine_id, tag, priority, diagnosis, evidence, class, p1_since)
+    values (p, machine, public.pm_clean(machine_tag), prio, d, proof, cl, case when prio = 1 then now() end)
     on conflict (plant_id, machine_id) where status <> 'closed' do nothing returning * into k;
   if k.id is not null then perform public.pm_inform(k.id, 'Case opened'); return k.id; end if;
   select * into k from public.pm_cases where plant_id = p and machine_id = machine and status <> 'closed' for update;
   if k.id is null then raise exception 'The case was closed at the same moment. Report again.'; end if;
   if prio < k.priority then
-    update public.pm_cases set priority = prio, diagnosis = d, evidence = proof, status = 'new', level = 0, waiting_since = now() where id = k.id;
+    update public.pm_cases set priority = prio, diagnosis = d, evidence = proof, status = 'new', level = 0, waiting_since = now(),
+      class = coalesce(cl, class), p1_since = case when prio = 1 then now() else p1_since end where id = k.id;
     if d <> k.diagnosis then insert into public.pm_case_log (case_id, text) values (k.id, 'Finding: ' || d); end if;
     perform public.pm_inform(k.id, 'Priority raised');
   elsif d = k.diagnosis then
@@ -234,10 +264,18 @@ begin
     perform public.pm_inform(k.id, case k.status when 'new' then 'Not acknowledged in time' when 'acknowledged' then 'No work order in time' else 'Repair not finished in time' end);
     n := n + 1;
   end loop;
+  -- priority 1 still not acknowledged after the plant's safety time (30 minutes unless changed): tell the safety officer once
+  for k in select c.id, p.safety_after_min from public.pm_cases c join public.pm_plants p on p.id = c.plant_id
+    where c.priority = 1 and c.status = 'new' and not c.safety_told and c.p1_since is not null
+      and at - c.p1_since >= make_interval(mins => p.safety_after_min)
+    for update of c skip locked loop
+    update public.pm_cases set safety_told = true where id = k.id;
+    perform public.pm_tell_duty(k.id, 'safety officer', format('Priority 1 not acknowledged in %s minutes', k.safety_after_min));
+  end loop;
   return n;
 end $$;
 
-revoke all on function pm_inform(uuid,text), pm_escalate(timestamptz), pm_keep_admin(), pm_report_server(uuid,text,text,int,text,jsonb) from public, anon, authenticated;
+revoke all on function pm_inform(uuid,text), pm_tell_duty(uuid,text,text), pm_escalate(timestamptz), pm_keep_admin(), pm_report_server(uuid,text,text,int,text,jsonb) from public, anon, authenticated;
 grant execute on function pm_report_server(uuid,text,text,int,text,jsonb) to service_role;
 revoke all on function pm_create_plant(text,jsonb), pm_save_plan(uuid,jsonb,int), pm_accept_invites(), pm_report(uuid,text,text,int,text,jsonb), pm_case_step(uuid,text,text) from public, anon;
 grant execute on function pm_create_plant(text,jsonb), pm_save_plan(uuid,jsonb,int), pm_accept_invites(), pm_report(uuid,text,text,int,text,jsonb), pm_case_step(uuid,text,text) to authenticated;
