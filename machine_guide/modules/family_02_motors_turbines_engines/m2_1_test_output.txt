@@ -19,7 +19,7 @@ voltage_unbalance  0.3    0.46   62.5   6.55   0.75  supply voltage unbalance (m
 voltage_unbalance  1.0     0.0   62.5  21.25   2.85  supply voltage unbalance (motor not at fault): check supply, connections, fuses
 turn_short         0.3    0.85   62.5   2.65   0.44  none
 turn_short         1.0    0.29   62.5   8.25   0.44  stator winding fault (current unbalance with balanced voltage): insulation tests
-cooling            0.3    0.56   62.5   0.25   0.44  winding hotter than load explains: cooling blocked (fan, fins, cowl) or high ambient
+cooling            0.3    0.56   62.5   0.25   0.44  winding hotter than load explains: cooling blocked (fan, fins, cowl) or high ambient (near the alert: repeat the winding temperature reading at once to confirm)
 cooling            1.0     0.0   62.5   0.25   0.44  winding hotter than load explains: cooling blocked (fan, fins, cowl) or high ambient
 
 19/19 cases named correctly (a mild fault still rated healthy counts as correct)

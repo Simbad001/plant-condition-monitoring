@@ -5,7 +5,7 @@ Simulates online partial discharge per phase, six stator RTDs and the cooler's c
 current sidebands (rotor bars), frame vibration at 2x line frequency (with 0.05 Hz resolution, to
 separate it from 2x running speed on a 2-pole machine) and shaft grounding current. Then detects
 the fault. All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): partial discharge (local and contamination), stator hot spot
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): partial discharge (local and contamination), stator hot spot
 
 Run:  python -I m2_2_mv_motor.py
 """
@@ -102,10 +102,14 @@ def detect(sig, base):
                 fault = "partial discharge up in all phases: contamination / end-winding tracking - check humidity, clean"
             else:
                 fault = "partial discharge up in one phase: local insulation defect (slot or end-winding) - offline tests"
+            if r_pdmax - 1 < 1.5 * 1.0:                             # safety: alert = PD ratio 2.0 (rise 1.0, pd health 0.7)
+                fault += " (near the alert: repeat the PD measurement at once to confirm)"
         elif d_air > 4.5:
             fault = "cooler fouling (cold-air temperature and all RTDs up): clean the air-water cooler"
         elif d_spread > 4.5:
             fault = "local hotspot (one RTD far above the others): blocked vent duct or RTD fault - check RTD first"
+            if d_spread < 1.5 * 4.5:                                # safety (stator hot spot): alert = 4.5 K RTD spread rise
+                fault += " (near the alert: repeat the RTD readings at once to confirm)"
         elif r["shaft"] > 2.5:
             fault = "bearing insulation failure (shaft current up): test pedestal insulation, check grounding brush"
         elif r["whirl"] > 2.5:
@@ -138,10 +142,14 @@ if __name__ == "__main__":
           f"whirl band {0.38 * FR:.1f}-{0.49 * FR:.1f} Hz")
     print(f"Baseline: PD max {base['pd_max']:.0f} mV, bow {base['bow']:.1f} um, bar sidebands {base['brb_db']:.1f} dB")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<20}{'sev':>4}  {'health':>6} {'PD mV':>6} {'bow um':>6}  detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<20}{s:>4}  {r['health']:>6} {r['pd']:>6} {r['bow']:>6}  {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

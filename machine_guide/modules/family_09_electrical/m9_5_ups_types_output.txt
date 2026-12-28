@@ -1,7 +1,7 @@
-online_vrla    main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 31 green 17 unclear 0 wrong 0
-lithium        main 21/21 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
-vented         main 21/21 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
-dc_system      main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
-flywheel       main  9/9  | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
+online_vrla    main named 20 of 20 faults, 0 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
+lithium        main named 22 of 22 faults, 0 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 30 green 18 unclear 0 wrong 0
+vented         main named 22 of 22 faults, 0 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 30 green 18 unclear 0 wrong 0
+dc_system      main named 15 of 16 faults, 1 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
+flywheel       main named  8 of 8  faults, 0 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
 
-All 5 types: main 85/85; fresh named 235/240, green 5, unclear 0; mild named 140/240; wrong (all) 0
+All 5 types: main 87/88; fresh named 236/240, green 4, unclear 0; mild named 141/240; wrong (all) 0

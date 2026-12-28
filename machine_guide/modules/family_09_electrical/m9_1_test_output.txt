@@ -16,6 +16,10 @@ bushing_fault        0.3    0.52  tand   bushing fault (tan delta +0.24 % points
 bushing_fault        1.0     0.0  tand   bushing fault (tan delta +0.80 % points): moisture or partial breakdown in the bushing - offline test, plan exchange
 tapchanger_wear      0.3    0.74  oltc   none
 tapchanger_wear      1.0     0.0  oltc   tap changer wear (drive signature +28 %): inspect OLTC contacts and mechanism, check the diverter oil
+paper_ageing         0.3    0.37  fur    paper ageing (2-FAL furan +0.42 mg/kg, CO normal): the paper is losing strength - estimate DP, check load history and hot-spot temperature, plan life assessment
+paper_ageing         1.0     0.0  fur    paper ageing (2-FAL furan +1.47 mg/kg, CO normal): the paper is losing strength - estimate DP, check load history and hot-spot temperature, plan life assessment
+buchholz_gas         0.3    0.47  buch   Buchholz gas collecting (+44 ml in the relay, little fault gas in the oil): most likely air - take a gas sample from the relay and analyse it, look for a leak on the suction side of the oil pumps or after oil filling; after a Buchholz trip do not re-energise before the gas is analysed
+buchholz_gas         1.0     0.0  buch   Buchholz gas collecting (+149 ml in the relay, little fault gas in the oil): most likely air - take a gas sample from the relay and analyse it, look for a leak on the suction side of the oil pumps or after oil filling; after a Buchholz trip do not re-energise before the gas is analysed
 
-17/17 cases named correctly (a mild fault still rated healthy counts as correct)
+21/21 cases named correctly (a mild fault still rated healthy counts as correct)
 type names missing from their messages: none

@@ -1,5 +1,5 @@
 """Machine 10.2 - PLC and DCS hardware (example base: modular PLC in a steel control cabinet 800 x 2000 x 600 mm, CPU on a
-backplane, 24 V DC power supply 20 A, 16 I/O cards (about 400 channels), Profinet to the field, cabinet filter fan; no
+backplane, 24 V DC power supply 20 A (two in parallel through a redundancy module, example), 16 I/O cards (about 400 channels), Profinet to the field, cabinet filter fan; no
 specific make assumed).  Sensors and transmitters: see 10.1.  Safety PLC and safety functions: see 10.3.  UPS feeding the
 cabinet: see 9.5.
 
@@ -13,6 +13,12 @@ example values):
   batt    backup battery / buffer voltage drop (%) - retentive memory and clock at risk on power loss
   clock   controller clock drift (s per day) - time sync (NTP / PTP) lost
   hum     cabinet relative humidity rise (% points) - condensation, corrosion of contacts and boards
+Gap fixes 27 Dec (audit item 18 / P2-09; drawn after the type sensor, so the old results stay the same):
+  unauth  program or firmware checksum changes per week with no matching approved change record (count) - unauthorised
+          change or intrusion (IEC 62443 change control; the controller's checksum / change log is compared with the
+          change register)
+  share   load-share imbalance between the two redundant 24 V supplies (% points from 50/50) - one supply failed or not
+          sharing, so the redundancy is gone
 Faults: power supply ageing, cabinet overtemperature, I/O channel failure, communication errors, cycle time overload,
 backup battery low, clock drift, humidity / corrosion.
 Hardware types (VALVES): modular PLC in a cabinet (base), redundant DCS controller (redundancy sync), remote I/O station
@@ -20,19 +26,22 @@ on Profinet (network latency; no CPU, battery or clock of its own), compact / mi
 soft PLC / SCADA server (storage wear; no I/O cards).
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
 Safety PLCs and safety functions are 10.3; nothing here replaces the proof tests of IEC 61511.  Simbad has no rules here.
+Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): unapproved program / firmware change
 
 Run:  python -I m10_2_plc_dcs.py
 """
 import numpy as np
 
 FAULTS = ["healthy", "psu_ageing", "cabinet_overtemp", "io_channel", "comm_errors", "cycle_overload", "backup_battery",
-          "clock_drift", "humidity_corrosion"]
+          "clock_drift", "humidity_corrosion", "program_change", "psu_redundancy"]
+NEW = dict(unauth=0.8, share=12.0)          # gap-fix alerts: changes per week, % points (example, 4 x scatter)
+NEW_OF = dict(unauth="program_change", share="psu_redundancy")
 BASE_FAULTS = FAULTS[1:]
 VALVES = {
     "modular":   dict(extra=None, drop=[]),
     "dcs_redundant": dict(extra="sync_loss", drop=[]),                                          # redundant controller pair
-    "remote_io": dict(extra="net_latency", drop=["cycle_overload", "backup_battery", "clock_drift"]),  # no own CPU
-    "micro_plc": dict(extra="relay_wear", drop=[]),                                             # compact PLC, relay outputs
+    "remote_io": dict(extra="net_latency", drop=["cycle_overload", "backup_battery", "clock_drift", "program_change"]),  # no own CPU
+    "micro_plc": dict(extra="relay_wear", drop=["psu_redundancy"]),                             # compact PLC, relay outputs, one supply
     "soft_plc":  dict(extra="storage_wear", drop=["io_channel"]),                               # PC / server, I/O elsewhere
 }
 EXTRA = {
@@ -65,6 +74,12 @@ def simulate(fault="healthy", sev=1.0, seed=0, kind="modular"):
         E = EXTRA[V["extra"]]
         sgn = -1 if E["mode"] == "drop" else 1
         sig[E["feat"]] = rng.normal(0, E["alert"] / 4) + (sgn * E["step"] * sev if is_(V["extra"]) else 0)
+    # gap-fix signals, drawn after everything else so the old results stay the same
+    new = dict(unauth=abs(rng.normal(0, 0.2)) + (4 * sev if is_("program_change") else 0),
+               share=abs(rng.normal(0, 3.0)) + (50 * sev if is_("psu_redundancy") else 0))
+    for k, v in new.items():
+        if NEW_OF[k] not in V["drop"]:
+            sig[k] = v
     return sig
 
 
@@ -78,8 +93,9 @@ def detect(sig, base, kind="modular"):
     h = {k: 1 - 0.3 * ch(k) / a for k, a in ALERT.items()}
     off = {"psu_ageing": "psu", "cabinet_overtemp": "cabT", "io_channel": "io", "comm_errors": "comm",
            "cycle_overload": "scan", "backup_battery": "batt", "clock_drift": "clock", "humidity_corrosion": "hum"}
+    h.update({k: 1 - 0.3 * ch(k) / a for k, a in NEW.items() if k in sig})
     for f in V["drop"]:
-        h.pop(off[f], None)
+        h.pop(off.get(f), None)                                    # gap-fix features are not measured when dropped
     if V["extra"]:
         E = EXTRA[V["extra"]]
         c = ch(E["feat"])
@@ -93,6 +109,14 @@ def detect(sig, base, kind="modular"):
             E = EXTRA[V["extra"]]
             c = ch(E["feat"])
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
+        elif g("unauth") < 0.7:
+            rt = " (near the alert: compare the checksum with the master copy again at once to confirm)" if ch("unauth") < 1.5 * NEW["unauth"] else ""
+            fault = (f"program or firmware changed without a change record ({ch('unauth'):+.1f} unapproved checksum changes per week): "
+                     f"compare with the approved master copy, find who changed what and why (change control, IEC 62443), check "
+                     f"for intrusion before restoring{rt}")
+        elif g("share") < 0.7:
+            fault = (f"redundant 24 V supply lost or not sharing (load share {ch('share'):+.0f} % points off 50/50): exchange the failed "
+                     f"supply, check its fuse and the redundancy module - the next supply failure stops the controller")
         elif g("psu") < 0.7:
             fault = f"power supply ageing (24 V ripple {ch('psu'):+.0f} mV): plan power supply exchange, check its temperature and load"
         elif g("hum") < 0.7:
@@ -121,7 +145,8 @@ def baseline(n=5, kind="modular"):
 
 WANT = {"healthy": "none", "psu_ageing": "power supply ageing", "cabinet_overtemp": "cabinet overtemperature",
         "io_channel": "I/O channel failure", "comm_errors": "communication errors", "cycle_overload": "cycle time overload",
-        "backup_battery": "backup battery low", "clock_drift": "clock drift", "humidity_corrosion": "humidity / corrosion"}
+        "backup_battery": "backup battery low", "clock_drift": "clock drift", "humidity_corrosion": "humidity / corrosion",
+        "program_change": "program or firmware changed", "psu_redundancy": "redundant 24 V supply"}
 WANT_ALL = dict(WANT, **{k: v["name"] for k, v in EXTRA.items()})
 
 
@@ -133,12 +158,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<20}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<20}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

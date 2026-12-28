@@ -1,11 +1,11 @@
-ball           main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
-gate           main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 27 green 21 unclear 0 wrong 0
-globe          main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
-butterfly      main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
-plug           main 15/15 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
-check          main  5/5  | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
-solenoid       main 11/11 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
-manual         main  7/7  | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
-electric       main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+ball           main named 10 of 12 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
+gate           main named 12 of 14 faults, 2 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 27 green 21 unclear 0 wrong 0
+globe          main named 10 of 12 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
+butterfly      main named 10 of 12 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
+plug           main named 11 of 14 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
+check          main named  2 of 4  faults, 2 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+solenoid       main named  8 of 10 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+manual         main named  4 of 6  faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+electric       main named  9 of 12 faults, 3 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
 
-All 9 types: main 105/105; fresh named 426/432, green 6, unclear 0; mild named 202/432; wrong (all) 0
+All 9 types: main 76/96; fresh named 426/432, green 6, unclear 0; mild named 202/432; wrong (all) 0

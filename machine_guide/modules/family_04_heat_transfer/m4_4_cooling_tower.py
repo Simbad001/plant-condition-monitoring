@@ -11,7 +11,7 @@ Feature-level simulation with noise:
 Faults: fill fouling (scale/biofilm), clogged distribution nozzles, low air flow (blade pitch / belt), blowdown
 failure (scaling risk), biological growth, basin leak or overflow.
 All values are *example* values. Simbad has no rules here; these follow CTI ATC-105 testing practice, VDI 2047-2
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): biological growth (Legionella health risk)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): biological growth (Legionella health risk)
 (hygiene) and water-treatment practice.
 
 Run:  python -I m4_4_cooling_tower.py
@@ -52,6 +52,8 @@ def detect(sig, base):
     if health < 0.7:
         if h["bio"] < 0.7:
             fault = f"biological growth (10^{sig['bio']:.1f} CFU/mL): shock-dose biocide, test for Legionella, check dead legs"
+            if sig["bio"] - base["bio"] < 1.5 * 1.0:               # safety (Legionella): alert = 1.0 log10 CFU/mL rise
+                fault += " (near the alert: repeat the dip-slide count at once to confirm)"
         elif h["cond"] < 0.7:
             fault = f"blowdown failure (conductivity {sig['cond']:+.0f} % over set point): check blowdown valve and controller - scaling risk"
         elif h["water"] < 0.7:
@@ -79,10 +81,14 @@ WANT = {"healthy": "none", "fill_fouling": "fill fouling", "nozzle_clog": "clogg
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<17}{'sev':>4}  {'health':>6} {'dev K':>6}  {'worst':<10} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<17}{s:>4}  {r['health']:>6} {r['dev']:>6}  {r['worst']:<10} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

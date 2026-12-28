@@ -1,30 +1,30 @@
 == 4.1 shell-and-tube heat exchanger
-  fixed_tubesheet      main 15/15 | fresh: named 42 green  6 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
-  u_tube               main 15/15 | fresh: named 42 green  6 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
-  kettle_reboiler      main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
-  surface_condenser    main 17/17 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
+  fixed_tubesheet      main named  9 of 14 faults, 5 mild still healthy | fresh: named 42 green  6 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
+  u_tube               main named  9 of 14 faults, 5 mild still healthy | fresh: named 42 green  6 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
+  kettle_reboiler      main named  9 of 12 faults, 3 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+  surface_condenser    main named 11 of 16 faults, 5 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
 == 4.2 plate heat exchanger
-  gasketed             main 13/13 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
-  brazed_or_welded     main 11/11 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+  gasketed             main named  9 of 12 faults, 3 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+  brazed_or_welded     main named  7 of 10 faults, 3 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
 == 4.3 air cooler
-  forced_draft         main 15/15 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 12 green 36 unclear 0 wrong 0
-  induced_draft        main 17/17 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
-  auto_variable_pitch  main 17/17 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
+  forced_draft         main named  9 of 14 faults, 5 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 12 green 36 unclear 0 wrong 0
+  induced_draft        main named 11 of 16 faults, 5 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
+  auto_variable_pitch  main named 11 of 16 faults, 5 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
 == 4.4 cooling tower
-  counterflow          main 13/13 | fresh: named 40 green  8 unclear 0 wrong 0 | mild: named  9 green 39 unclear 0 wrong 0
-  crossflow            main 13/13 | fresh: named 40 green  8 unclear 0 wrong 0 | mild: named  9 green 39 unclear 0 wrong 0
-  closed_circuit       main 15/15 | fresh: named 41 green  7 unclear 0 wrong 0 | mild: named 12 green 36 unclear 0 wrong 0
-  dry_cooler           main  5/5  | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+  counterflow          main named  6 of 12 faults, 6 mild still healthy | fresh: named 40 green  8 unclear 0 wrong 0 | mild: named  9 green 39 unclear 0 wrong 0
+  crossflow            main named  6 of 12 faults, 6 mild still healthy | fresh: named 40 green  8 unclear 0 wrong 0 | mild: named  9 green 39 unclear 0 wrong 0
+  closed_circuit       main named  8 of 14 faults, 6 mild still healthy | fresh: named 41 green  7 unclear 0 wrong 0 | mild: named 12 green 36 unclear 0 wrong 0
+  dry_cooler           main named  3 of 4  faults, 1 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
 == 4.5 boiler
-  fire_tube            main 15/15 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
-  water_tube           main 17/17 | fresh: named 41 green  7 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
-  hrsg_unfired         main 13/13 | fresh: named 39 green  9 unclear 0 wrong 0 | mild: named 11 green 37 unclear 0 wrong 0
-  thermal_oil_heater   main 11/11 | fresh: named 42 green  6 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
-  electrode_boiler     main 11/11 | fresh: named 36 green 12 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
+  fire_tube            main named 15 of 20 faults, 5 mild still healthy | fresh: named 41 green  7 unclear 0 wrong 0 | mild: named 18 green 30 unclear 0 wrong 0
+  water_tube           main named 17 of 22 faults, 5 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 16 green 32 unclear 0 wrong 0
+  hrsg_unfired         main named  9 of 12 faults, 3 mild still healthy | fresh: named 39 green  9 unclear 0 wrong 0 | mild: named 11 green 37 unclear 0 wrong 0
+  thermal_oil_heater   main named 12 of 16 faults, 4 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+  electrode_boiler     main named  8 of 10 faults, 2 mild still healthy | fresh: named 36 green 12 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
 == 4.6 fired heater
-  box_cabin            main 15/15 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 16 green 32 unclear 0 wrong 0
-  vertical_cylindrical main 15/15 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 16 green 32 unclear 0 wrong 0
-  steam_reformer       main 17/17 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
-  cracking_furnace     main 17/17 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
+  box_cabin            main named 16 of 24 faults, 8 mild still healthy | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+  vertical_cylindrical main named 16 of 24 faults, 8 mild still healthy | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+  steam_reformer       main named 18 of 26 faults, 8 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+  cracking_furnace     main named 18 of 26 faults, 8 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
 
-TOTAL: main 310/310; fresh named 942/1056, green 114, unclear 0; mild named 346/1056; wrong (all) 0
+TOTAL: main 237/346; fresh named 946/1056, green 110, unclear 0; mild named 376/1056; wrong (all) 0

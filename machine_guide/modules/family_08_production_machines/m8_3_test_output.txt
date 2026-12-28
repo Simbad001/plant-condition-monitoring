@@ -4,7 +4,7 @@ check_ring       0.3    0.67  shot   check ring wear (shot weight +1.1 % lower, 
 check_ring       1.0     0.0  shot   check ring wear (shot weight +3.9 % lower, cushion drifting): replace check ring, check screw tip and barrel
 heater_band      0.3    0.73  heat   none
 heater_band      1.0     0.1  heat   heater band failure (barrel zone +15 K off setpoint): check heater band current and thermocouple
-oil_overheat     0.3     0.7  oilT   oil overheating (hydraulic oil +4 K): check the oil cooler water and pump internal leakage
+oil_overheat     0.3     0.7  oilT   oil overheating (hydraulic oil +4 K): check the oil cooler water and pump internal leakage (near the alert: repeat the oil temperature reading at once to confirm)
 oil_overheat     1.0     0.0  oilT   oil overheating (hydraulic oil +15 K): check the oil cooler water and pump internal leakage
 toggle_wear      0.3    0.63  tie    toggle wear (tie-bar strain +5 % points apart): check toggle pins and bushes, platen parallelism
 toggle_wear      1.0     0.0  tie    toggle wear (tie-bar strain +13 % points apart): check toggle pins and bushes, platen parallelism

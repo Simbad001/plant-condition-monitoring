@@ -10,5 +10,7 @@ chatter          0.3    0.76  chatter  none
 chatter          1.0    0.13  chatter  chatter (6 cycles per lift): inlet loss over 3 % or valve oversized - check inlet line and sizing
 back_pressure    0.3    0.57  bp       back pressure high (7 % of set at relief): check discharge line and flare header - conventional valve: opening pressure rises with it
 back_pressure    1.0     0.0  bp       back pressure high (15 % of set at relief): check discharge line and flare header - conventional valve: opening pressure rises with it
+isolation_closed 0.3     0.0  iso      isolation closed or partly closed (block 30 % away from fully open): the relief path is blocked - open it and car-seal it open, find out who closed it, check the car-seal register
+isolation_closed 1.0     0.0  iso      isolation closed or partly closed (block 100 % away from fully open): the relief path is blocked - open it and car-seal it open, find out who closed it, check the car-seal register
 
-11/11 cases named correctly (a mild fault still rated healthy counts as correct)
+13/13 cases named correctly (a mild fault still rated healthy counts as correct)

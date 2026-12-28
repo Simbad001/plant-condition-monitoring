@@ -14,6 +14,8 @@ melt_overheat    0.3    0.65  meltT  melt overheating (melt +6 K at the die): lo
 melt_overheat    1.0    0.02  meltT  melt overheating (melt +16 K at the die): lower screw speed or barrel setpoints - polymer can degrade
 feed_cooling     0.3    0.64  feedT  feed throat cooling failure (feed throat +6 K): check cooling water flow - pellets stick and bridge
 feed_cooling     1.0     0.0  feedT  feed throat cooling failure (feed throat +20 K): check cooling water flow - pellets stick and bridge
+melt_overpressure 0.3    0.53  diep   melt overpressure (pressure after the screen +39 bar, screen dp -1 bar): blocked or cold die - slow or stop the screw before the pressure trip and the rupture disc, check die heaters and die
+melt_overpressure 1.0     0.0  diep   melt overpressure (pressure after the screen +144 bar, screen dp -1 bar): blocked or cold die - slow or stop the screw before the pressure trip and the rupture disc, check die heaters and die
 
-15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)
 type names missing from their messages: none

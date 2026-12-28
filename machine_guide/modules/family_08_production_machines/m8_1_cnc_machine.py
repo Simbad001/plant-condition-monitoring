@@ -18,7 +18,7 @@ fault, tool wear, tool breakage.
 Machine types (VALVES): machining centre (base), CNC lathe, grinding machine, 5-axis and 7-axis machining centres (a 6-axis
 machine is the same check with 3 rotary axes), mill-turn centre (6-9 axes, sub-spindle), EDM (spark erosion).
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): tool breakage (fragments - the enclosure must hold)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): tool breakage (fragments - the enclosure must hold)
 Acceptance and checks per ISO 230 / ISO 10791 (verify); holder balance per ISO 21940-11.
 
 Run:  python -I m8_1_cnc_machine.py
@@ -102,6 +102,8 @@ def detect(sig, base, kind="machining_centre"):
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
         elif h.get("spike", 1) < 0.7:
             fault = f"tool breakage ({sig['spike']:.0f} power spikes / drops per shift): stop, check the tool and the part, review feeds"
+            if ch("spike") < 1.5 * 1.5:                            # safety (fragments): alert = 1.5 spikes per shift
+                fault += " (near the alert: repeat the spike count over the next shift at once to confirm)"
         elif h.get("tc", 1) < 0.7:
             fault = f"tool changer fault (change {ch('tc'):+.2f} s slower): check gripper, magazine and air pressure"
         elif h.get("runout", 1) < 0.7:
@@ -142,12 +144,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<7} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<7} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

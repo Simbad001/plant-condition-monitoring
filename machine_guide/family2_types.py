@@ -51,7 +51,9 @@ def build(only=""):
             "brushless_synchronous": dict(drop=["pm_demag"]),
             "slip_ring_synchronous": dict(drop=["pm_demag", "exciter_diode"], extra=[X("slip_ring", "slip-ring temperature", "add", 10, 40,
                                           "slip ring or brush wear", "slip ring or brush wear (temperature {:+.0f} K): check brushes and ring")]),
-            "permanent_magnet": dict(drop=["exciter_diode", "rotor_ground", "shorted_turns", "damper_crack"], extra=[X("encoder",
+            # gap fix 27 Dec: PM motor on a drive (low voltage, soft start): no stator PD check and no synchronous-start torsionals
+            "permanent_magnet": dict(drop=["exciter_diode", "rotor_ground", "shorted_turns", "damper_crack", "stator_pd",
+                                           "start_torsional"], extra=[X("encoder",
                                      "rotor position error", "add", 2, 10, "position encoder fault",
                                      "position encoder fault (position error {:+.1f} deg): check encoder / resolver and cable")]),
         })
@@ -69,7 +71,9 @@ def build(only=""):
             "condensing": dict(extra=[X("vacuum", "condenser pressure", "add", 10, 40, "condenser vacuum loss",
                                         "condenser vacuum loss ({:+.0f} mbar): air in-leakage, ejector, cooling water - see 4.1")]),
             "back_pressure": dict(),
-            "mechanical_drive_single_stage": dict(extra=[X("trip_test", "overspeed trip response time", "pct", 20, 80, "trip response slow",
+            # gap fix 27 Dec: small single-stage drivers are usually ring-oiled with one short casing (example): no pressurised
+            # lube system and no differential expansion monitoring
+            "mechanical_drive_single_stage": dict(drop=["lube_header", "oil_filter", "expansion"], extra=[X("trip_test", "overspeed trip response time", "pct", 20, 80, "trip response slow",
                                                        "trip response slow (trip time {:+.0f} %): test and overhaul trip system before restart")]),
         })
     if want("2.6"):
@@ -77,7 +81,8 @@ def build(only=""):
             "heavy_duty": dict(),
             "aeroderivative": dict(extra=[X("chip", "chip detector count", "add", 1, 4, "chip detector",
                                             "chip detector alarm ({:+.1f} counts): rolling bearing or gear distress - oil analysis, borescope")]),
-            "microturbine": dict(extra=[X("recuperator", "recuperator approach temperature", "add", 10, 40, "recuperator fouling",
+            # gap fix 27 Dec: microturbine taken as air-bearing type (example; oil-lubricated ones keep these faults)
+            "microturbine": dict(drop=["lube_header", "oil_filter", "thrust_wear"], extra=[X("recuperator", "recuperator approach temperature", "add", 10, 40, "recuperator fouling",
                                           "recuperator fouling or leak (approach {:+.0f} K): clean or repair recuperator")]),
         })
     if want("2.7"):

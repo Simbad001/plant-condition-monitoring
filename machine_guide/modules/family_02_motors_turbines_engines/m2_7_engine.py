@@ -5,7 +5,7 @@ adds a torque pulse, so a weak cylinder raises the half-order), and logged value
 and peak pressure per cylinder, knock index per cylinder, blow-by, oil analysis (iron, glycol marker,
 bearing metals), boost pressure, main bearing temperature and torsional damper temperature.
 Then detects the fault. All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): knock, bearing wear (crankcase explosion risk), torsional damper
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): knock, bearing wear (crankcase explosion risk), torsional damper
 
 Run:  python -I m2_7_engine.py
 """
@@ -94,6 +94,8 @@ def detect(sig, base):
             fault = "coolant in oil (glycol marker up): stop soon - liner seals, head gasket, oil cooler"
         elif r["knock"] > 2.5:
             fault = f"knock on cylinder {sig['cyl_knock']}: retard timing / reduce load, check gas quality and charge temperature"
+            if r["knock"] - 1 < 1.5 * 1.5:                          # safety: alert = knock ratio 2.5 (rise 1.5, knock health 0.7)
+                fault += " (near the alert: repeat the knock sensor reading at once to confirm)"
         elif d_lo > 30 or (r["half"] > 2.5 and d_hi < 30):
             # cylinder from lowest peak pressure (changed 26 Dec, was coldest exhaust): sweep done twice - at severity 0.15-0.2
             # peak pressure found the right cylinder 38-40/40, exhaust 25-34/40 (exhaust scatter 6 K). Without cylinder
@@ -105,10 +107,14 @@ def detect(sig, base):
             fault = "turbocharger fouling or charge air leak (boost down, all exhaust temperatures up): wash turbo, check intercooler"
         elif d_tb > 4.5 or r["cupb"] > 2.5:
             fault = "main / big-end bearing wear (bearing metals or temperature up): oil analysis, inspect bearing shells"
+            if d_tb < 1.5 * 4.5 and r["cupb"] - 1 < 1.5 * 1.5:      # safety (crankcase explosion risk): alerts 4.5 K and metals ratio 2.5
+                fault += " (near the alert: repeat the bearing temperature reading and oil sample at once to confirm)"
         elif r["blowby"] > 1.5 or r["fe"] > 2.5:
             fault = "piston ring / liner wear (blow-by and iron up): compression test, borescope liners"
         elif d_td > 4.5:
             fault = "torsional vibration damper degrading (damper temperature up): sample damper fluid, check torsional vibration"
+            if d_td < 1.5 * 4.5:                                    # safety: alert = 4.5 K damper temperature rise
+                fault += " (near the alert: repeat the damper temperature reading at once to confirm)"
         elif d_p > 6:
             c, e = sig["cyl_p"], sig["exh_at_p"]       # exhaust scatter ~6 K, so 12 K is clear
             if e < -12:
@@ -134,7 +140,7 @@ if __name__ == "__main__":
     base = baseline()
     print(f"1x {F1:.1f} Hz, half order {F1 / 2:.1f} Hz, firing frequency {F_FIRE:.0f} Hz")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<14}{'sev':>4} cyl  {'health':>6}  detected")
     for f, s in cases:
         sig = simulate(f, s, seed=99)
@@ -143,5 +149,9 @@ if __name__ == "__main__":
         good = WANT[f] in r["fault"]
         if good and f in ("misfire", "injector", "knock"):
             good = f"cylinder {sig['k'] + 1}" in r["fault"]
-        ok += good or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly incl. cylinder (a mild fault still rated healthy counts as correct)")
+        good = bool(good)
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults incl. cylinder; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

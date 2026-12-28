@@ -14,5 +14,7 @@ cui                0.3    0.72   47.0  CUI       none
 cui                1.0    0.19   47.0  CUI       corrosion under insulation (wet-insulation anomaly 6.0 K): strip locally, UT, repair cladding
 leak               0.3    0.56   47.0  leak      leak (162 ppm along the line): locate, isolate, clamp or repair
 leak               1.0     0.0   47.0  leak      leak (512 ppm along the line): locate, isolate, clamp or repair
+bellows            0.3     0.7   47.0  bellows   none
+bellows            1.0     0.0   47.0  bellows   expansion joint movement out of range (108 % of rated movement, +47 % vs normal): inspect the bellows for squirm and cracks, check anchors, guides and tie rods, count cycles against the rated life
 
-15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+17/17 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -9,7 +9,10 @@ Notes and code for monitoring a whole process plant, machine by machine. We star
 ```
 machine_guide/     64 machine modules in modules/family_*, test harness, saved results, machine-catalogue.csv
 detection_logic/   how the modules detect and escalate today, and cm_engine, a tested upgrade of that chain
-plant_layout/      browser planner: draw the plant, get sensor points, cable estimate, walk route, criticality
+plant_layout/      browser planner: draw the plant, get sensor points, cable estimate, walk route, criticality,
+                   P&ID layer, labels, and a live health table fed from the edge boxes over MQTT
+edge_monitoring/   one edge box per machine: keeps its normal reference, judges each reading on the spot,
+                   sends only the condition, and keeps the latest condition on the machine's NFC tag
 audit/             review of the whole guide (findings, coverage against ISO 14224, fix list)
                    "the doc" there is the written guide, which is not part of this repository
 docs/              open checks (values still to verify) and the standards index
@@ -19,7 +22,7 @@ real_data/         module checks on real recordings (data not included)
 
 ## Running it
 
-Python 3 with numpy and scipy. Nothing to install beyond that.
+The machine guide needs Python 3 with numpy and scipy, nothing else.
 
 ```
 cd machine_guide
@@ -29,17 +32,30 @@ python -I _recheck.py 1.1                                               # random
 
 How the parts work together: `COLLABORATION.md`.
 
-The layout planner is a single HTML file, `plant_layout/platform/index.html`. Open it in a browser; it makes no network calls. Its own README explains the data format and the tests.
+The layout planner is `plant_layout/platform/index.html` with its scripts in `modules/` and `lib/`. Open it in a browser; it makes no network calls, except to an MQTT broker you enter yourself for the live health table. Its own README explains the data format and the tests (node, and Python for the cross-checks; set `PYTHON` if `python` is not on the path).
+
+Edge monitoring needs numpy and scipy as above, paho-mqtt for the broker link and pymodbus for the Modbus reader:
+
+```
+cd edge_monitoring
+python -I test_edge.py       # 24 tests of the edge box, tag, outbox and server
+python -I test_inputs.py     # 18 tests of the Modbus and phone inputs
+python -I scenario.py        # the 72-hour plant story, writes scenario-report.md
+```
 
 `detection_logic/demo.py` compares the current logic with the upgrade on three modules (about 80 s).
 
 ## Results
 
-Each module's main test names every fault at severity 0.3 and 1.0. The saved outputs are next to the modules. The random re-check (`machine_guide/recheck_all_modules.txt`) runs 96 more cases per module with other seeds, 6144 in total: 2 were named as the wrong fault, both mild cases (3.4 oil debris read as uneven load sharing, 8.1 tool wear read as thermal drift). Mild faults are often still rated healthy; that is a miss, and the per-chapter numbers are in `machine_guide/README.md`.
+Each module's main test names every fault at severity 1.0 and raises no false alarm on the healthy run; the faults it misses are mild ones (severity 0.3) still rated healthy, 192 of 1,002 over all 64 modules. Since 28 Dec the test prints both numbers and the harnesses score by fault key, so a message that names another fault first no longer counts as right. The saved outputs are next to the modules. The random re-check (`machine_guide/recheck_all_modules.txt`) runs 96 more cases per module with other seeds, 6144 in total: 2 were named as the wrong fault, both mild cases (3.4 oil debris read as uneven load sharing, 8.1 tool wear read as thermal drift). Mild faults are often still rated healthy; that is a miss, and the per-chapter numbers are in `machine_guide/README.md`.
 
-The modules also cover machine types (pipe materials, valve designs, conveyor kinds and so on), 287 types over the 10 families, each checked with the same tests. The type outputs are saved as `*_types_output.txt`.
+Those re-check seeds are close to the ones the limits were tuned on. On 28 Dec all modules and types were run on a new block of seeds with nothing tuned, 335,300 cases (`machine_guide/fresh_seed_summary.txt`). Strong faults were named in 94 % of the base-machine cases and 97 % of the type cases, mild faults in 54 % and 59 %. The "0 wrong" result does not hold there: 38 of 64 modules named a wrong fault at least once, 75 times in 106,800 base-machine cases (7 false alarms on 6,400 healthy runs) and 145 times in 228,500 type cases (13 false alarms on 14,500 healthy runs). The per-chapter numbers are in `machine_guide/README.md`.
+
+The modules also cover machine types (pipe materials, valve designs, conveyor kinds and so on), 287 types over the 10 families, each checked with the same tests. The type outputs are saved as `*_types_output.txt`. The failure-mode catalogue, `machine_guide/machine-catalogue.csv`, now has 861 rows.
 
 The detection demo is small but clear on two points. A one-day spike raised an alarm in every run with the current logic and in none with the upgrade, and a sensor frozen at a plausible value was read as a machine fault on every sample by the current logic, while the upgrade flagged the sensor after 2 days. See `detection_logic/comparison.md`.
+
+The edge monitoring story (`edge_monitoring/scenario-report.md`) runs five machines for 72 hours with a 10-hour network outage, a 4-hour server outage, a dead edge box and sensor faults: 0 messages lost, 0 false alarms in 280 healthy readings, and 110 kB of condition messages sent instead of 97 MB of raw signals. A gearbox pitting fault that starts at hour 12 raises its first alert at hour 16. The broker link was also tested against a real Mosquitto broker, and the planner's live table against the same broker from node and headless Chrome.
 
 ## Limits
 

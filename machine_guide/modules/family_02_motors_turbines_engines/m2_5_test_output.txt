@@ -20,5 +20,13 @@ governor         0.3    0.67  0.833  governor / valve hunting (speed oscillates)
 governor         1.0     0.0  0.833  governor / valve hunting (speed oscillates): check actuator, valve stem, servo oil, tuning
 varnish          0.3    0.84  0.833  none
 varnish          1.0    0.38  0.833  lube oil varnish potential up (MPC): varnish removal, check oil temperature hot spots
+thrust_wear      0.3    0.34  0.833  axial position / thrust wear (rotor moved +66 um, thrust pad +5.2 K): check thrust load, oil supply to the thrust pads, steam conditions - trip at the axial trip value
+thrust_wear      1.0     0.0  0.833  axial position / thrust wear (rotor moved +241 um, thrust pad +19.2 K): check thrust load, oil supply to the thrust pads, steam conditions - trip at the axial trip value
+expansion        0.3    0.66  0.833  differential expansion out of range (+0.69 mm vs the start-up curve): slow the loading, check casing sliding feet and keys, gland steam temperature - hold load until it returns
+expansion        1.0     0.0  0.833  differential expansion out of range (+2.09 mm vs the start-up curve): slow the loading, check casing sliding feet and keys, gland steam temperature - hold load until it returns
+lube_header      0.3    0.77  0.833  none
+lube_header      1.0     0.0  0.833  lube oil header pressure low (0.54 bar down): check the running pump, relief and pressure control, cooler and filter, and that the auxiliary pump starts - trip on the low-low switch
+oil_filter       0.3    0.65  0.833  lube oil filter dp high (+0.24 bar): change over to the clean filter and renew the element, check oil cleanliness
+oil_filter       1.0     0.0  0.833  lube oil filter dp high (+0.80 bar): change over to the clean filter and renew the element, check oil cleanliness
 
-19/19 cases named correctly (a mild fault still rated healthy counts as correct)
+27/27 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -4,7 +4,7 @@ Simulates the armature current waveform (thyristor ripple), a brush-holder accel
 out-of-round, high bar), a frame accelerometer (1x, bearing envelope), and logged values: brush wear
 rate, sparking grade, armature voltage/current/speed (flux estimate), cooling air filter pressure drop,
 armature temperature and insulation resistance. Then detects the fault. All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): field short / field loss (overspeed risk), insulation
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): field short / field loss (overspeed risk), insulation
 
 Run:  python -I m2_4_dc_motor.py
 """
@@ -102,6 +102,8 @@ def detect(sig, base):
     if health < 0.7:
         if d_logR > 0.7:
             fault = "insulation resistance falling (carbon dust / moisture): clean and dry, check brush dust extraction"
+            if d_logR < 1.5 * 0.7:                                  # safety: alert = 0.7 drop in log10(R) (ins health 0.7)
+                fault += " (near the alert: repeat the insulation resistance test at once to confirm)"
         elif r["kurt"] > 2.5:
             fault = "high or low commutator bar (impact once per turn at the brush): measure bar-to-bar profile"
         elif r["bh1x"] > 1.9:
@@ -110,6 +112,8 @@ def detect(sig, base):
             fault = "thyristor drive fault (50 Hz ripple in armature current): misfiring thyristor or gate circuit"
         elif d_kphi > 3:
             fault = "field weak (flux estimate down): field winding shorted turns or field supply fault"
+            if d_kphi < 1.5 * 3:                                    # safety (overspeed risk): alert = 3 % flux drop (kphi health 0.7)
+                fault += " (near the alert: repeat the field current and speed check at once to confirm)"
         elif r["env"] > 3:
             fault = "bearing defect (envelope at BPFO)"
         elif r["a1x"] > 1.9:
@@ -139,10 +143,14 @@ if __name__ == "__main__":
     print(f"Running speed {FR:.2f} Hz, bar pass {F_BAR:.0f} Hz, drive ripple {6 * F_LINE:.0f} Hz, "
           f"flux constant {base['kphi']:.3f} V s/rad")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<16}{'sev':>4}  {'health':>6}  detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

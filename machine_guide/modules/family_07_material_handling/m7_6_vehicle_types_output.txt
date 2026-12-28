@@ -1,7 +1,7 @@
-electric_cb    main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
-engine_cb      main 15/15 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
-reach          main 17/17 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
-vna            main 17/17 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
-agv            main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+electric_cb    main named 11 of 14 faults, 3 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+engine_cb      main named 11 of 14 faults, 3 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 19 green 29 unclear 0 wrong 0
+reach          main named 12 of 16 faults, 4 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+vna            main named 12 of 16 faults, 4 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+agv            main named 11 of 14 faults, 3 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
 
-All 5 types: main 79/79; fresh named 236/240, green 4, unclear 0; mild named 100/240; wrong (all) 0
+All 5 types: main 57/74; fresh named 236/240, green 4, unclear 0; mild named 100/240; wrong (all) 0

@@ -1,0 +1,17 @@
+line_no,from_tag,to_tag,medium,size_DN,line_class,insulation,flow_direction
+CW-101,CT-401,P-101A,cooling water,250,C1 carbon steel PN10 (example),none,forward
+CW-102,CT-401,P-101B,cooling water,250,C1 carbon steel PN10 (example),none,forward
+CW-103,P-101A,FS-101,cooling water,200,C1 carbon steel PN10 (example),none,forward
+CW-104,P-101B,FS-101,cooling water,200,C1 carbon steel PN10 (example),none,forward
+CW-105,FS-101,E-201,cooling water,200,C1 carbon steel PN10 (example),none,forward
+CW-106,E-201,XV-201,cooling water,200,C1 carbon steel PN10 (example),none,forward
+CW-107,XV-201,TCV-201,cooling water,200,C1 carbon steel PN10 (example),none,forward
+CW-108,TCV-201,CT-401,cooling water,200,C1 carbon steel PN10 (example),none,forward
+CW-109,E-201,CP-601,closed-loop water,50,C2 stainless PN16 (example),none,forward
+CW-110,E-201,CP-602,closed-loop water,50,C2 stainless PN16 (example),none,
+MU-401,,CT-401,make-up water,50,C1 carbon steel PN10 (example),none,forward
+IA-601,CP-601,R-601,compressed air,80,A1 galvanised PN16 (example),personnel protection (hot),forward
+IA-602,CP-602,R-601,compressed air,80,A1 galvanised PN16 (example),personnel protection (hot),forward
+IA-603,R-601,AF-601,compressed air,80,A1 galvanised PN16 (example),none,forward
+IA-604,AF-601,AIR-601,compressed air,80,A1 galvanised PN16 (example),none,forward
+,R-601,PSV-601,compressed air,50,A1 galvanised PN16 (example),none,forward

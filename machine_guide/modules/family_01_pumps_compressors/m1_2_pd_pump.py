@@ -6,7 +6,7 @@ its shape with the healthy baseline. A leaking valve changes the pattern of ONE 
 so the plunger and the valve can be named. Vibration finds knocks and cavitation.
 
 All machine values are EXAMPLES from the guide (3 plungers, 40 mm x 60 mm, 300 rpm).
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): packing wear / plunger leak (loss of containment at high pressure)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): packing wear / plunger leak (loss of containment at high pressure)
 Limits are rules of thumb and must be tuned on the plant's own repair results.
 
 Run:  python m1_2_pd_pump.py      (needs numpy and scipy)
@@ -122,8 +122,12 @@ def detect(sig, base, c=CFG):
                 else "crosshead or crank bearing knock"
         elif lead > 0.03:   # healthy runs give at most ~0.001
             fault = f"{names[k][0]} leak on plunger {names[k][1]}"
+            if "packing" in names[k][0] and lead < 1.5 * 0.09:    # safety (packing / plunger leak): alert = lead 0.09 (valve health 0.7)
+                fault += " (near the alert: repeat the pressure-pattern measurement at once to confirm)"
         elif eta_drop > 3:
             fault = "uniform flow loss: packing or valve wear on all plungers, or relief valve passing"
+            if eta_drop < 1.5 * 3:                                # safety (packing wear): alert = 3 points volumetric efficiency drop
+                fault += " (near the alert: repeat the flow measurement at once to confirm)"
         else:
             fault = "unclear: analyst review"
     return dict(health=round(health, 2), fault=fault, eta=round(sig["eta"], 3), lead=round(float(lead), 3),
@@ -136,7 +140,7 @@ if __name__ == "__main__":
     base = {k: (np.mean([r[k] for r in runs], axis=0)) for k in runs[0]}
     cases = [("healthy", 1, 1)] + [(f, s, pl) for f in ("suction_valve", "discharge_valve") for s in (0.3, 1.0) for pl in (0, 2)] + \
             [(f, s, 1) for f in ("packing_wear", "cavitation", "knock") for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<34}{'sev':>4}  {'health':>6}  {'eta':>6}  detected")
     for f, s, pl in cases:
         r = detect(features(*simulate(f, s, pl, seed=99)), base)
@@ -145,5 +149,9 @@ if __name__ == "__main__":
         want = {"healthy": "none", "suction_valve": f"suction valve / packing leak on plunger {pl + 1}",
                 "discharge_valve": f"discharge valve leak on plunger {pl + 1}", "packing_wear": "uniform flow loss",
                 "cavitation": "cavitation", "knock": "knock"}[f]
-        ok += want in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (plunger must match; a mild fault still rated healthy counts as correct)")
+        good = bool(want in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults (plunger must match); {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

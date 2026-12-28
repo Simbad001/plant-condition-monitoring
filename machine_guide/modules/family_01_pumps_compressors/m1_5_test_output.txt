@@ -1,7 +1,7 @@
 Baseline: polytropic efficiency 0.800, orbit 18.5 um p-p
 
 true condition sev  health   orbit     eta  detected
-healthy          1    0.98    18.7   0.799  none
+healthy          1    0.89    18.7   0.799  none
 unbalance      0.3     0.7    29.3   0.799  none
 unbalance      1.0     0.0    54.3   0.799  unbalance: 1x rise (check for fouling or erosion first)
 misalignment   0.3     0.0    26.8   0.799  misalignment: 2x forward and reverse (check thermal growth, pipe strain)
@@ -16,5 +16,13 @@ surge          0.3    0.26    18.7   0.803  surge: check anti-surge valve and co
 surge          1.0     0.0    18.7   0.803  surge: check anti-surge valve and controller, flow and process
 fouling        0.3    0.68    21.1   0.784  fouling: polytropic efficiency drop (plan wash or cleaning)
 fouling        1.0     0.0    26.7   0.749  fouling: polytropic efficiency drop (plan wash or cleaning)
+carry_over     0.3    0.62    18.7   0.807  liquid carry-over risk (suction scrubber level +13 %, apparent efficiency +0.7 pts from a cooler discharge): drain the scrubber, check level control and dump line - liquid slugs break impellers (near the alert: repeat the level reading with the gauge glass at once to confirm)
+carry_over     1.0     0.0    18.7   0.827  liquid carry-over risk (suction scrubber level +48 %, apparent efficiency +2.7 pts from a cooler discharge): drain the scrubber, check level control and dump line - liquid slugs break impellers
+lube_header    0.3    0.65    18.7   0.799  lube oil header pressure low (0.18 bar down): check the running pump, pressure control, cooler, and that the auxiliary pump starts - trip on the low-low switch (near the alert: repeat the header pressure reading at once to confirm)
+lube_header    1.0     0.0    18.7   0.799  lube oil header pressure low (0.60 bar down): check the running pump, pressure control, cooler, and that the auxiliary pump starts - trip on the low-low switch
+seal_oil       0.3    0.55    18.7   0.799  seal oil differential low (0.12 bar down over reference gas): check seal oil pumps, overhead tank level, reference gas line - process gas can escape to the bearings and outside (near the alert: repeat the seal oil dp reading at once to confirm)
+seal_oil       1.0     0.0    18.7   0.799  seal oil differential low (0.33 bar down over reference gas): check seal oil pumps, overhead tank level, reference gas line - process gas can escape to the bearings and outside
+oil_filter     0.3    0.68    18.7   0.799  lube oil filter dp high (+0.21 bar): change over to the clean filter, renew the element, check oil cleanliness
+oil_filter     1.0     0.0    18.7   0.799  lube oil filter dp high (+0.77 bar): change over to the clean filter, renew the element, check oil cleanliness
 
-15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+23/23 cases named correctly (a mild fault still rated healthy counts as correct)

@@ -1,0 +1,24 @@
+{
+ "method": "own Python decoder (ISO/IEC 18004: format BCH, version BCH, mask, zigzag, block split, Reed-Solomon syndromes, byte segment)",
+ "decoded_equal": 537,
+ "failed": 0,
+ "versions": {
+  "2": 516,
+  "3": 6,
+  "4": 5,
+  "5": 5,
+  "9": 5
+ },
+ "fails": [],
+ "segno": {
+  "available": true,
+  "same": 537,
+  "differ": 0,
+  "identical_grid": 1,
+  "version": "1.6.6"
+ },
+ "damaged": {
+  "total": 4,
+  "rejected": 4
+ }
+}

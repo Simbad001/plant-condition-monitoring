@@ -15,7 +15,7 @@ Faults: check ring wear, heater band failure, oil overheating, toggle wear, moul
 nozzle leak, ejector sticking.
 Machine types (VALVES): hydraulic toggle (base), all-electric, two-platen (large), multi-component, vertical (insert moulding).
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): oil overheating (hydraulic oil fire), nozzle leak (hot melt spray)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): oil overheating (hydraulic oil fire), nozzle leak (hot melt spray)
 Safety per EN ISO 20430 (verify); Simbad has no rules here.
 
 Run:  python -I m8_3_injection_moulding.py
@@ -92,12 +92,16 @@ def detect(sig, base, kind="hydraulic"):
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
         elif h["drool"] < 0.7:
             fault = f"nozzle leak ({sig['drool']:.0f} drool / leak events per shift): check nozzle seat, nozzle contact force and nozzle temperature"
+            if ch("drool") < 1.5 * 1.5:                            # safety (hot melt spray): alert = 1.5 events per shift
+                fault += " (near the alert: repeat the event count over the next shift at once to confirm)"
         elif h["heat"] < 0.7:
             fault = f"heater band failure (barrel zone {ch('heat'):+.0f} K off setpoint): check heater band current and thermocouple"
         elif h["hrun"] < 0.7:
             fault = f"hot-runner zone fault (zone {ch('hrun'):+.0f} K off setpoint): check the zone heater and thermocouple"
         elif h.get("oilT", 1) < 0.7:
             fault = f"oil overheating (hydraulic oil {ch('oilT'):+.0f} K): check the oil cooler water and pump internal leakage"
+            if ch("oilT") < 1.5 * 4:                               # safety (oil fire): alert = 4 K
+                fault += " (near the alert: repeat the oil temperature reading at once to confirm)"
         elif h.get("tie", 1) < 0.7:
             fault = f"toggle wear (tie-bar strain {ch('tie'):+.0f} % points apart): check toggle pins and bushes, platen parallelism"
         elif h["shot"] < 0.7:
@@ -130,12 +134,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

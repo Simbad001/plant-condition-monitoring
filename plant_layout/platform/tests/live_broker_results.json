@@ -1,0 +1,91 @@
+{
+ "steps": [
+  [
+   "node has a global WebSocket",
+   true
+  ],
+  [
+   "JS client connected over ws://127.0.0.1:9001 and subscribed",
+   true
+  ],
+  [
+   "Python paho published 3 messages (QoS 1, retained), broker confirmed all",
+   true
+  ],
+  [
+   "JS client received all 3",
+   true
+  ],
+  [
+   "live delivery to a subscribed client has the retain flag off",
+   true
+  ],
+  [
+   "JS client answered QoS 1 messages with PUBACK",
+   true
+  ],
+  [
+   "newer message (seq 3) kept; a late older one (seq 2) did not replace it",
+   true
+  ],
+  [
+   "client connecting later got the 3 retained messages",
+   true
+  ],
+  [
+   "those came with the retain flag on",
+   true
+  ],
+  [
+   "the retained copy is the newest retained message (seq 3)",
+   true
+  ],
+  [
+   "broker stopped",
+   true
+  ],
+  [
+   "client noticed the lost broker and waits to reconnect",
+   true
+  ],
+  [
+   "it kept trying with back-off while the broker was down (2 or more waits)",
+   true
+  ],
+  [
+   "broker started again",
+   true
+  ],
+  [
+   "client reconnected and subscribed again by itself",
+   true
+  ],
+  [
+   "the 3 retained messages survived the broker restart (persistence on) and came again after the new SUBSCRIBE",
+   true
+  ],
+  [
+   "a message published after the restart reaches the client (the subscription was renewed)",
+   true
+  ],
+  [
+   "clearing the 3 test topics removed them from the live table",
+   true
+  ],
+  [
+   "disconnect",
+   true
+  ],
+  [
+   "fresh client subscribed",
+   true
+  ],
+  [
+   "no retained test messages left on the broker",
+   true
+  ]
+ ],
+ "retainedAfterRestart": 3,
+ "pass": 21,
+ "fail": 0
+}

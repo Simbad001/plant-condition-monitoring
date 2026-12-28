@@ -6,7 +6,7 @@ lubrication     0.3    0.81       3.9   1.09  hf           none
 lubrication     1.0    0.52       9.3   1.21  temp         lubrication or preload fault (bearing warmer, HF up, no bearing line): check oil-air supply and preload
 unbalance       0.3     0.8       1.6   1.04  one_x        none
 unbalance       1.0    0.53       5.7   1.04  one_x        tool unbalance (1x up, runout and clamping normal): balance tool and holder (ISO 16084 / G2.5)
-clamping        0.3    0.62       0.4   1.04  clamp        clamping fault (drawbar force 21.7 kN, runout 3.0 um): check disc springs, clean taper
+clamping        0.3    0.62       0.4   1.04  clamp        clamping fault (drawbar force 21.7 kN, runout 3.0 um): check disc springs, clean taper (near the alert: repeat the drawbar force measurement at once to confirm)
 clamping        1.0     0.0       2.3   1.04  clamp        clamping fault (drawbar force 14.8 kN, runout 5.1 um): check disc springs, clean taper
 crash           0.3    0.76       1.1   1.04  runout       none
 crash           1.0     0.2       4.4   1.04  runout       crash damage (runout 6.1 um with normal clamping, 1x up): check spindle nose and shaft run-out

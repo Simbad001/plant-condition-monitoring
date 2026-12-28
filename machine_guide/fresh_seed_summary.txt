@@ -1,0 +1,184 @@
+Fresh seed block summary (335300 cases, seeds 900,000+; text-search scoring as in the harness)
+
+1.1 centrifugal pump             base  strong named 700 of 700 faults; 0 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+1.1 centrifugal pump             base  mild   named 639 of 700 faults; 61 mild faults still rated healthy; unclear 0; wrong 0
+1.2 PD pump                      base  strong named 500 of 500 faults; 0 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+1.2 PD pump                      base  mild   named 386 of 500 faults; 111 mild faults still rated healthy; unclear 0; wrong 3
+1.3 fan                          base  strong named 689 of 700 faults; 11 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+1.3 fan                          base  mild   named 585 of 700 faults; 115 mild faults still rated healthy; unclear 0; wrong 0
+1.4 axial fan                    base  strong named 658 of 700 faults; 42 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+1.4 axial fan                    base  mild   named 564 of 700 faults; 136 mild faults still rated healthy; unclear 0; wrong 0
+1.5 centrifugal compressor       base  strong named 1062 of 1100 faults; 38 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+1.5 centrifugal compressor       base  mild   named 721 of 1100 faults; 379 mild faults still rated healthy; unclear 0; wrong 0
+1.6 screw compressor             base  strong named 668 of 700 faults; 32 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+1.6 screw compressor             base  mild   named 382 of 700 faults; 318 mild faults still rated healthy; unclear 0; wrong 0
+1.7 recip compressor             base  strong named 825 of 900 faults; 69 faults still rated healthy; unclear 0; wrong 6 (false alarms 0 of 100 healthy)
+1.7 recip compressor             base  mild   named 330 of 900 faults; 568 mild faults still rated healthy; unclear 0; wrong 2
+1.8 vacuum pump                  base  strong named 776 of 800 faults; 23 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 100 healthy)
+1.8 vacuum pump                  base  mild   named 496 of 800 faults; 304 mild faults still rated healthy; unclear 0; wrong 0
+1.9 agitator                     base  strong named 886 of 900 faults; 12 faults still rated healthy; unclear 0; wrong 2 (false alarms 0 of 100 healthy)
+1.9 agitator                     base  mild   named 625 of 900 faults; 271 mild faults still rated healthy; unclear 0; wrong 4
+1.10 decanter centrifuge         base  strong named 647 of 700 faults; 53 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+1.10 decanter centrifuge         base  mild   named 336 of 700 faults; 364 mild faults still rated healthy; unclear 0; wrong 0
+2.1 induction motor              base  strong named 882 of 900 faults; 15 faults still rated healthy; unclear 1; wrong 2 (false alarms 0 of 100 healthy)
+2.1 induction motor              base  mild   named 588 of 900 faults; 301 mild faults still rated healthy; unclear 9; wrong 2
+2.2 MV motor                     base  strong named 844 of 900 faults; 55 faults still rated healthy; unclear 1; wrong 0 (false alarms 0 of 100 healthy)
+2.2 MV motor                     base  mild   named 417 of 900 faults; 483 mild faults still rated healthy; unclear 0; wrong 0
+2.3 synchronous motor            base  strong named 822 of 900 faults; 72 faults still rated healthy; unclear 6; wrong 0 (false alarms 0 of 100 healthy)
+2.3 synchronous motor            base  mild   named 363 of 900 faults; 525 mild faults still rated healthy; unclear 12; wrong 0
+2.4 DC motor                     base  strong named 875 of 900 faults; 25 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+2.4 DC motor                     base  mild   named 522 of 900 faults; 378 mild faults still rated healthy; unclear 0; wrong 0
+2.5 steam turbine                base  strong named 1250 of 1300 faults; 50 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+2.5 steam turbine                base  mild   named 762 of 1300 faults; 538 mild faults still rated healthy; unclear 0; wrong 0
+2.6 gas turbine                  base  strong named 1240 of 1400 faults; 159 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 100 healthy)
+2.6 gas turbine                  base  mild   named 553 of 1400 faults; 846 mild faults still rated healthy; unclear 0; wrong 1
+2.7 engine                       base  strong named 681 of 800 faults; 119 faults still rated healthy; unclear 0; wrong 1 (false alarms 1 of 100 healthy)
+2.7 engine                       base  mild   named 229 of 800 faults; 571 mild faults still rated healthy; unclear 0; wrong 0
+2.8 hydraulic motor              base  strong named 886 of 900 faults; 12 faults still rated healthy; unclear 2; wrong 1 (false alarms 1 of 100 healthy)
+2.8 hydraulic motor              base  mild   named 626 of 900 faults; 263 mild faults still rated healthy; unclear 11; wrong 0
+3.1 rolling bearing              base  strong named 685 of 700 faults; 14 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 100 healthy)
+3.1 rolling bearing              base  mild   named 433 of 700 faults; 265 mild faults still rated healthy; unclear 0; wrong 2
+3.2 plain bearing                base  strong named 726 of 800 faults; 74 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+3.2 plain bearing                base  mild   named 387 of 800 faults; 413 mild faults still rated healthy; unclear 0; wrong 0
+3.3 gearbox                      base  strong named 744 of 800 faults; 53 faults still rated healthy; unclear 0; wrong 3 (false alarms 0 of 100 healthy)
+3.3 gearbox                      base  mild   named 429 of 800 faults; 371 mild faults still rated healthy; unclear 0; wrong 0
+3.4 planetary gearbox            base  strong named 557 of 600 faults; 41 faults still rated healthy; unclear 0; wrong 5 (false alarms 3 of 100 healthy)
+3.4 planetary gearbox            base  mild   named 369 of 600 faults; 226 mild faults still rated healthy; unclear 0; wrong 5
+3.5 worm gearbox                 base  strong named 736 of 800 faults; 64 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+3.5 worm gearbox                 base  mild   named 303 of 800 faults; 497 mild faults still rated healthy; unclear 0; wrong 0
+3.6 coupling                     base  strong named 461 of 500 faults; 39 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+3.6 coupling                     base  mild   named 196 of 500 faults; 304 mild faults still rated healthy; unclear 0; wrong 0
+3.7 belt drive                   base  strong named 532 of 600 faults; 68 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+3.7 belt drive                   base  mild   named 165 of 600 faults; 435 mild faults still rated healthy; unclear 0; wrong 0
+3.8 chain drive                  base  strong named 582 of 600 faults; 18 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+3.8 chain drive                  base  mild   named 227 of 600 faults; 373 mild faults still rated healthy; unclear 0; wrong 0
+3.9 spindle                      base  strong named 528 of 600 faults; 72 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+3.9 spindle                      base  mild   named 268 of 600 faults; 332 mild faults still rated healthy; unclear 0; wrong 0
+4.1 shell-and-tube HX            base  strong named 623 of 700 faults; 77 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+4.1 shell-and-tube HX            base  mild   named 270 of 700 faults; 429 mild faults still rated healthy; unclear 0; wrong 1
+4.2 plate HX                     base  strong named 555 of 600 faults; 45 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+4.2 plate HX                     base  mild   named 318 of 600 faults; 282 mild faults still rated healthy; unclear 0; wrong 0
+4.3 air cooler                   base  strong named 630 of 700 faults; 70 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+4.3 air cooler                   base  mild   named 261 of 700 faults; 438 mild faults still rated healthy; unclear 0; wrong 1
+4.4 cooling tower                base  strong named 453 of 600 faults; 147 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+4.4 cooling tower                base  mild   named 125 of 600 faults; 475 mild faults still rated healthy; unclear 0; wrong 0
+4.5 boiler                       base  strong named 879 of 1000 faults; 121 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+4.5 boiler                       base  mild   named 435 of 1000 faults; 565 mild faults still rated healthy; unclear 0; wrong 0
+4.6 fired heater                 base  strong named 1128 of 1200 faults; 72 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+4.6 fired heater                 base  mild   named 567 of 1200 faults; 633 mild faults still rated healthy; unclear 0; wrong 0
+5.1 pressure vessel              base  strong named 764 of 800 faults; 36 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+5.1 pressure vessel              base  mild   named 389 of 800 faults; 410 mild faults still rated healthy; unclear 0; wrong 1
+5.2 storage tank                 base  strong named 671 of 700 faults; 29 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+5.2 storage tank                 base  mild   named 331 of 700 faults; 369 mild faults still rated healthy; unclear 0; wrong 0
+5.3 column and reactor           base  strong named 825 of 900 faults; 75 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+5.3 column and reactor           base  mild   named 335 of 900 faults; 564 mild faults still rated healthy; unclear 0; wrong 1
+5.4 filter and strainer          base  strong named 507 of 600 faults; 93 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+5.4 filter and strainer          base  mild   named 227 of 600 faults; 373 mild faults still rated healthy; unclear 0; wrong 0
+6.1 process piping               base  strong named 778 of 800 faults; 22 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+6.1 process piping               base  mild   named 441 of 800 faults; 359 mild faults still rated healthy; unclear 0; wrong 0
+6.1 process piping               types strong named 5705 of 5900 faults; 195 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 800 healthy)
+6.1 process piping               types mild   named 3385 of 5900 faults; 2515 mild faults still rated healthy; unclear 0; wrong 0
+6.2 control valve                base  strong named 681 of 700 faults; 19 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+6.2 control valve                base  mild   named 431 of 700 faults; 269 mild faults still rated healthy; unclear 0; wrong 0
+6.2 control valve                types strong named 3554 of 3700 faults; 146 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 500 healthy)
+6.2 control valve                types mild   named 2079 of 3700 faults; 1621 mild faults still rated healthy; unclear 0; wrong 0
+6.3 on/off valve                 base  strong named 593 of 600 faults; 7 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+6.3 on/off valve                 base  mild   named 331 of 600 faults; 269 mild faults still rated healthy; unclear 0; wrong 0
+6.3 on/off valve                 types strong named 4710 of 4800 faults; 89 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 900 healthy)
+6.3 on/off valve                 types mild   named 2721 of 4800 faults; 2078 mild faults still rated healthy; unclear 0; wrong 1
+6.4 safety relief valve          base  strong named 581 of 600 faults; 18 faults still rated healthy; unclear 0; wrong 3 (false alarms 2 of 100 healthy)
+6.4 safety relief valve          base  mild   named 376 of 600 faults; 222 mild faults still rated healthy; unclear 0; wrong 2
+6.4 safety relief valve          types strong named 3203 of 3300 faults; 93 faults still rated healthy; unclear 0; wrong 9 (false alarms 5 of 600 healthy)
+6.4 safety relief valve          types mild   named 1893 of 3300 faults; 1395 mild faults still rated healthy; unclear 0; wrong 12
+6.5 steam trap                   base  strong named 446 of 500 faults; 53 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 100 healthy)
+6.5 steam trap                   base  mild   named 307 of 500 faults; 185 mild faults still rated healthy; unclear 4; wrong 4
+6.5 steam trap                   types strong named 2737 of 3000 faults; 261 faults still rated healthy; unclear 0; wrong 2 (false alarms 0 of 600 healthy)
+6.5 steam trap                   types mild   named 1913 of 3000 faults; 1056 mild faults still rated healthy; unclear 11; wrong 20
+6.6 compressed-air network       base  strong named 678 of 700 faults; 22 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+6.6 compressed-air network       base  mild   named 393 of 700 faults; 306 mild faults still rated healthy; unclear 0; wrong 1
+6.6 compressed-air network       types strong named 2709 of 2800 faults; 91 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 400 healthy)
+6.6 compressed-air network       types mild   named 1550 of 2800 faults; 1250 mild faults still rated healthy; unclear 0; wrong 0
+7.1 belt conveyor                base  strong named 591 of 600 faults; 8 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 100 healthy)
+7.1 belt conveyor                base  mild   named 381 of 600 faults; 218 mild faults still rated healthy; unclear 0; wrong 1
+7.1 belt conveyor                types strong named 3057 of 3100 faults; 42 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 500 healthy)
+7.1 belt conveyor                types mild   named 2004 of 3100 faults; 1090 mild faults still rated healthy; unclear 0; wrong 6
+7.2 screw conveyor               base  strong named 563 of 600 faults; 37 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+7.2 screw conveyor               base  mild   named 277 of 600 faults; 318 mild faults still rated healthy; unclear 0; wrong 5
+7.2 screw conveyor               types strong named 2938 of 3100 faults; 156 faults still rated healthy; unclear 0; wrong 8 (false alarms 2 of 500 healthy)
+7.2 screw conveyor               types mild   named 1605 of 3100 faults; 1478 mild faults still rated healthy; unclear 0; wrong 17
+7.3 bucket elevator              base  strong named 682 of 700 faults; 14 faults still rated healthy; unclear 4; wrong 0 (false alarms 0 of 100 healthy)
+7.3 bucket elevator              base  mild   named 384 of 700 faults; 307 mild faults still rated healthy; unclear 9; wrong 0
+7.3 bucket elevator              types strong named 3621 of 3700 faults; 66 faults still rated healthy; unclear 13; wrong 2 (false alarms 2 of 500 healthy)
+7.3 bucket elevator              types mild   named 2031 of 3700 faults; 1628 mild faults still rated healthy; unclear 39; wrong 2
+7.4 crane and hoist              base  strong named 686 of 700 faults; 12 faults still rated healthy; unclear 0; wrong 2 (false alarms 0 of 100 healthy)
+7.4 crane and hoist              base  mild   named 412 of 700 faults; 286 mild faults still rated healthy; unclear 0; wrong 2
+7.4 crane and hoist              types strong named 3550 of 3600 faults; 50 faults still rated healthy; unclear 0; wrong 1 (false alarms 1 of 500 healthy)
+7.4 crane and hoist              types mild   named 2141 of 3600 faults; 1452 mild faults still rated healthy; unclear 0; wrong 7
+7.5a robot arm                   base  strong named 673 of 700 faults; 27 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+7.5a robot arm                   base  mild   named 318 of 700 faults; 380 mild faults still rated healthy; unclear 0; wrong 2
+7.5a robot arm                   types strong named 3670 of 3800 faults; 128 faults still rated healthy; unclear 0; wrong 2 (false alarms 0 of 500 healthy)
+7.5a robot arm                   types mild   named 1834 of 3800 faults; 1965 mild faults still rated healthy; unclear 0; wrong 1
+7.5b inspection robot            base  strong named 637 of 700 faults; 63 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+7.5b inspection robot            base  mild   named 245 of 700 faults; 454 mild faults still rated healthy; unclear 0; wrong 1
+7.5b inspection robot            types strong named 2769 of 3000 faults; 229 faults still rated healthy; unclear 0; wrong 3 (false alarms 1 of 400 healthy)
+7.5b inspection robot            types mild   named 1151 of 3000 faults; 1845 mild faults still rated healthy; unclear 0; wrong 4
+7.6 forklift and AGV             base  strong named 682 of 700 faults; 18 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+7.6 forklift and AGV             base  mild   named 359 of 700 faults; 341 mild faults still rated healthy; unclear 0; wrong 0
+7.6 forklift and AGV             types strong named 3610 of 3700 faults; 89 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 500 healthy)
+7.6 forklift and AGV             types mild   named 1899 of 3700 faults; 1801 mild faults still rated healthy; unclear 0; wrong 0
+8.1 CNC machine tool             base  strong named 766 of 800 faults; 33 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 100 healthy)
+8.1 CNC machine tool             base  mild   named 392 of 800 faults; 407 mild faults still rated healthy; unclear 0; wrong 1
+8.1 CNC machine tool             types strong named 5400 of 5600 faults; 198 faults still rated healthy; unclear 0; wrong 2 (false alarms 0 of 700 healthy)
+8.1 CNC machine tool             types mild   named 2887 of 5600 faults; 2710 mild faults still rated healthy; unclear 0; wrong 3
+8.2 press                        base  strong named 554 of 600 faults; 46 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+8.2 press                        base  mild   named 247 of 600 faults; 353 mild faults still rated healthy; unclear 0; wrong 0
+8.2 press                        types strong named 2896 of 3100 faults; 201 faults still rated healthy; unclear 0; wrong 4 (false alarms 1 of 500 healthy)
+8.2 press                        types mild   named 1344 of 3100 faults; 1752 mild faults still rated healthy; unclear 0; wrong 4
+8.3 injection moulding           base  strong named 775 of 800 faults; 25 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+8.3 injection moulding           base  mild   named 363 of 800 faults; 437 mild faults still rated healthy; unclear 0; wrong 0
+8.3 injection moulding           types strong named 4051 of 4200 faults; 148 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 500 healthy)
+8.3 injection moulding           types mild   named 1984 of 4200 faults; 2211 mild faults still rated healthy; unclear 0; wrong 5
+8.4 extruder                     base  strong named 783 of 800 faults; 17 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+8.4 extruder                     base  mild   named 482 of 800 faults; 318 mild faults still rated healthy; unclear 0; wrong 0
+8.4 extruder                     types strong named 4209 of 4300 faults; 89 faults still rated healthy; unclear 0; wrong 2 (false alarms 0 of 500 healthy)
+8.4 extruder                     types mild   named 2520 of 4300 faults; 1780 mild faults still rated healthy; unclear 0; wrong 0
+8.5 paper and printing rolls     base  strong named 664 of 700 faults; 36 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+8.5 paper and printing rolls     base  mild   named 297 of 700 faults; 402 mild faults still rated healthy; unclear 0; wrong 1
+8.5 paper and printing rolls     types strong named 3340 of 3500 faults; 160 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 500 healthy)
+8.5 paper and printing rolls     types mild   named 1471 of 3500 faults; 2028 mild faults still rated healthy; unclear 0; wrong 1
+8.6 hydraulic power unit         base  strong named 849 of 900 faults; 50 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 100 healthy)
+8.6 hydraulic power unit         base  mild   named 454 of 900 faults; 446 mild faults still rated healthy; unclear 0; wrong 0
+8.6 hydraulic power unit         types strong named 4396 of 4600 faults; 203 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 500 healthy)
+8.6 hydraulic power unit         types mild   named 2278 of 4600 faults; 2319 mild faults still rated healthy; unclear 0; wrong 3
+9.1 power transformer            base  strong named 994 of 1000 faults; 6 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+9.1 power transformer            base  mild   named 752 of 1000 faults; 248 mild faults still rated healthy; unclear 0; wrong 0
+9.1 power transformer            types strong named 4162 of 4200 faults; 37 faults still rated healthy; unclear 0; wrong 2 (false alarms 1 of 500 healthy)
+9.1 power transformer            types mild   named 3217 of 4200 faults; 983 mild faults still rated healthy; unclear 0; wrong 0
+9.2 switchgear and breaker       base  strong named 792 of 800 faults; 8 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+9.2 switchgear and breaker       base  mild   named 560 of 800 faults; 240 mild faults still rated healthy; unclear 0; wrong 0
+9.2 switchgear and breaker       types strong named 4931 of 5000 faults; 67 faults still rated healthy; unclear 0; wrong 2 (false alarms 0 of 600 healthy)
+9.2 switchgear and breaker       types mild   named 3423 of 5000 faults; 1568 mild faults still rated healthy; unclear 0; wrong 9
+9.3 variable-frequency drive     base  strong named 781 of 800 faults; 19 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+9.3 variable-frequency drive     base  mild   named 526 of 800 faults; 274 mild faults still rated healthy; unclear 0; wrong 0
+9.3 variable-frequency drive     types strong named 3971 of 4100 faults; 129 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 500 healthy)
+9.3 variable-frequency drive     types mild   named 2562 of 4100 faults; 1537 mild faults still rated healthy; unclear 0; wrong 1
+9.4 cables and busbars           base  strong named 591 of 600 faults; 9 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+9.4 cables and busbars           base  mild   named 399 of 600 faults; 201 mild faults still rated healthy; unclear 0; wrong 0
+9.4 cables and busbars           types strong named 2260 of 2300 faults; 40 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 500 healthy)
+9.4 cables and busbars           types mild   named 1470 of 2300 faults; 830 mild faults still rated healthy; unclear 0; wrong 0
+9.5 UPS and battery bank         base  strong named 991 of 1200 faults; 209 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+9.5 UPS and battery bank         base  mild   named 673 of 1200 faults; 527 mild faults still rated healthy; unclear 0; wrong 0
+9.5 UPS and battery bank         types strong named 4353 of 4400 faults; 47 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 500 healthy)
+9.5 UPS and battery bank         types mild   named 2962 of 4400 faults; 1438 mild faults still rated healthy; unclear 0; wrong 0
+10.1 sensors and transmitters    base  strong named 1085 of 1200 faults; 115 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+10.1 sensors and transmitters    base  mild   named 872 of 1200 faults; 328 mild faults still rated healthy; unclear 0; wrong 0
+10.1 sensors and transmitters    types strong named 4762 of 4900 faults; 137 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 500 healthy)
+10.1 sensors and transmitters    types mild   named 3567 of 4900 faults; 1331 mild faults still rated healthy; unclear 0; wrong 2
+10.2 PLC and DCS hardware        base  strong named 992 of 1000 faults; 8 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+10.2 PLC and DCS hardware        base  mild   named 708 of 1000 faults; 292 mild faults still rated healthy; unclear 0; wrong 0
+10.2 PLC and DCS hardware        types strong named 4770 of 4800 faults; 30 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 500 healthy)
+10.2 PLC and DCS hardware        types mild   named 3443 of 4800 faults; 1356 mild faults still rated healthy; unclear 0; wrong 1
+10.3 safety instrumented system  base  strong named 900 of 900 faults; 0 faults still rated healthy; unclear 0; wrong 0 (false alarms 0 of 100 healthy)
+10.3 safety instrumented system  base  mild   named 788 of 900 faults; 112 mild faults still rated healthy; unclear 0; wrong 0
+10.3 safety instrumented system  types strong named 4498 of 4500 faults; 1 faults still rated healthy; unclear 0; wrong 1 (false alarms 0 of 500 healthy)
+10.3 safety instrumented system  types mild   named 3881 of 4500 faults; 619 mild faults still rated healthy; unclear 0; wrong 0

@@ -14,7 +14,7 @@ changer_fault    0.3    0.55  tc      tool changer fault (change +0.30 s slower)
 changer_fault    1.0     0.0  tc      tool changer fault (change +0.86 s slower): check gripper, magazine and air pressure
 tool_wear        0.3    0.74  power   none
 tool_wear        1.0    0.14  power   tool wear (cutting power +20 % above earlier runs of the program): change the tool, check tool-life setting
-tool_break       0.3     0.7  spike   tool breakage (2 power spikes / drops per shift): stop, check the tool and the part, review feeds
+tool_break       0.3     0.7  spike   tool breakage (2 power spikes / drops per shift): stop, check the tool and the part, review feeds (near the alert: repeat the spike count over the next shift at once to confirm)
 tool_break       1.0     0.0  spike   tool breakage (5 power spikes / drops per shift): stop, check the tool and the part, review feeds
 
 17/17 cases named correctly (a mild fault still rated healthy counts as correct)

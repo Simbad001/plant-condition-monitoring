@@ -5,6 +5,7 @@ rules are invented for teaching, not taken from a real plant.
 
 Writes to  plant_layout/example/:
   areas.csv, assets.csv, connections.csv, sensors.csv  (the 4-table model)
+  lines.csv, inline.csv, loops.csv                     (P&ID tables, stage 1 addition 27 Dec)
   example-project.json                                 (same data + settings + function-block rules)
 
 sensors.csv is generated from machine-catalogue.csv with tools/sensor_rules.json:
@@ -56,12 +57,12 @@ ASSETS = [
     ('E-201', 'Plate heat exchanger', '4.2', 'gasketed plate HX (example)', 'A-PUMP', 18.5, 7.5, '', 'running', 4, 'online'),
     ('XV-201', 'HX outlet isolation valve', '6.3', 'butterfly valve DN200 (example)', 'A-PUMP', 22, 7.5, '', 'running', 2, 'route'),
     ('TCV-201', 'Tower return control valve', '6.2', 'globe control valve DN200 (example)', 'A-PUMP', 22, 11.5, '', 'running', 3, 'online'),
-    ('TT-201', 'HX outlet temperature transmitter', '10.1', 'RTD transmitter 4-20 mA (example)', 'A-PUMP', 18.5, 3, '', 'running', 2, 'online'),
+    ('TT-201', 'HX outlet temperature transmitter', '10.1', 'RTD transmitter 4-20 mA (example)', 'A-PUMP', 18.5, 3, 'E-201', 'running', 2, 'online'),
     ('CT-401', 'Cooling tower cell', '4.4', 'induced-draught counterflow cell (example)', 'A-CT', 40, 6, '', 'running', 4, 'route'),
     ('M-401', 'Motor tower fan', '2.1', 'LV induction motor 30 kW (example)', 'A-CT', 32, 12, 'FAN-401', 'running', 3, 'online'),
     ('GB-401', 'Tower fan gearbox', '3.3', 'right-angle fan gearbox (example)', 'A-CT', 36, 12, 'FAN-401', 'running', 3, 'online'),
     ('FAN-401', 'Tower fan', '1.4', 'axial fan 6 m diameter (example)', 'A-CT', 40, 12, 'CT-401', 'running', 4, 'online'),
-    ('LT-401', 'Basin level transmitter', '10.1', 'radar level 4-20 mA (example)', 'A-CT', 45, 4, '', 'running', 2, 'online'),
+    ('LT-401', 'Basin level transmitter', '10.1', 'radar level 4-20 mA (example)', 'A-CT', 45, 4, 'CT-401', 'running', 2, 'online'),
     ('M-601', 'Motor compressor 1', '2.1', 'LV induction motor 90 kW (example)', 'A-COMP', 3, 29, 'CP-601', 'running', 3, 'online'),
     ('CP-601', 'Screw compressor 1', '1.6', 'oil-injected screw, 90 kW (example)', 'A-COMP', 7, 29, '', 'running', 4, 'online'),
     ('M-602', 'Motor compressor 2', '2.1', 'LV induction motor 90 kW (example)', 'A-COMP', 3, 22, 'CP-602', 'standby', 3, 'online'),
@@ -70,7 +71,7 @@ ASSETS = [
     ('PSV-601', 'Receiver relief valve', '6.4', 'spring safety valve (example)', 'A-COMP', 12, 30, 'R-601', 'running', 4, 'route'),
     ('AF-601', 'Air filter + dryer filter', '5.4', 'coalescing filter (example)', 'A-COMP', 16.5, 25.5, '', 'running', 3, 'route'),
     ('AIR-601', 'Compressed-air header', '6.6', 'plant air header DN80 (example)', 'A-COMP', 21, 25.5, '', 'running', 5, 'route'),
-    ('PT-601', 'Header pressure transmitter', '10.1', 'pressure transmitter 0-16 bar (example)', 'A-COMP', 21, 30, '', 'running', 2, 'online'),
+    ('PT-601', 'Header pressure transmitter', '10.1', 'pressure transmitter 0-16 bar (example)', 'A-COMP', 21, 30, 'AIR-601', 'running', 2, 'online'),
 ]
 
 # from, to, kind, chapter of the joining element, length (blank = not measured), medium, size, route points
@@ -114,6 +115,75 @@ CONNECTIONS = [
     ('PT-601', 'PLC-01', 'signal', '9.4', '', '4-20 mA', '', '21,33;40.5,33'),
     ('PLC-01', 'TCV-201', 'signal', '9.4', '', '4-20 mA', '', '43,29;43,19;24,19;24,11.5'),
     ('PLC-01', 'VFD-401', 'signal', '9.4', '', 'fieldbus', '', ''),
+]
+
+# ---------- P&ID tables (stage 1 addition, 27 Dec). ALL EXAMPLE VALUES. ----------
+LINE_COLS = ['line_no', 'from_tag', 'to_tag', 'medium', 'size_DN', 'line_class', 'insulation', 'flow_direction']
+INLINE_COLS = ['tag', 'kind', 'line_no', 'position', 'chapter', 'watches_tag', 'name', 'location', 'normal_position']
+LOOP_COLS = ['loop_id', 'tags', 'type', 'chapter', 'description']
+CW1 = 'C1 carbon steel PN10 (example)'
+CW2 = 'C2 stainless PN16 (example)'
+IA = 'A1 galvanised PN16 (example)'
+# line_no, from, to, medium, size DN, class, insulation, flow direction ('' = not set: shows the check)
+LINES = [
+    ('CW-101', 'CT-401', 'P-101A', 'cooling water', 250, CW1, 'none', 'forward'),
+    ('CW-102', 'CT-401', 'P-101B', 'cooling water', 250, CW1, 'none', 'forward'),
+    ('CW-103', 'P-101A', 'FS-101', 'cooling water', 200, CW1, 'none', 'forward'),
+    ('CW-104', 'P-101B', 'FS-101', 'cooling water', 200, CW1, 'none', 'forward'),
+    ('CW-105', 'FS-101', 'E-201', 'cooling water', 200, CW1, 'none', 'forward'),
+    ('CW-106', 'E-201', 'XV-201', 'cooling water', 200, CW1, 'none', 'forward'),
+    ('CW-107', 'XV-201', 'TCV-201', 'cooling water', 200, CW1, 'none', 'forward'),
+    ('CW-108', 'TCV-201', 'CT-401', 'cooling water', 200, CW1, 'none', 'forward'),
+    ('CW-109', 'E-201', 'CP-601', 'closed-loop water', 50, CW2, 'none', 'forward'),
+    ('CW-110', 'E-201', 'CP-602', 'closed-loop water', 50, CW2, 'none', ''),          # example defect: no direction
+    ('MU-401', '', 'CT-401', 'make-up water', 50, CW1, 'none', 'forward'),            # from the battery limit
+    ('IA-601', 'CP-601', 'R-601', 'compressed air', 80, IA, 'personnel protection (hot)', 'forward'),
+    ('IA-602', 'CP-602', 'R-601', 'compressed air', 80, IA, 'personnel protection (hot)', 'forward'),
+    ('IA-603', 'R-601', 'AF-601', 'compressed air', 80, IA, 'none', 'forward'),
+    ('IA-604', 'AF-601', 'AIR-601', 'compressed air', 80, IA, 'none', 'forward'),
+    ('', 'R-601', 'PSV-601', 'compressed air', 50, IA, 'none', 'forward'),             # example defect: no line number
+]
+# tag, kind, line_no, position (0 = upstream end, 1 = downstream end), watches_tag, name, location, normal_position
+INLINE = [
+    ('HV-101A', 'manual_valve', 'CW-101', 0.8, '', 'Pump A suction isolation', '', 'open'),
+    ('HV-101B', 'manual_valve', 'CW-102', 0.85, '', 'Pump B suction isolation', '', 'open'),
+    ('NRV-101A', 'check_valve', 'CW-103', 0.2, '', 'Pump A discharge check valve', '', ''),
+    ('HV-103A', 'manual_valve', 'CW-103', 0.45, '', 'Pump A discharge isolation', '', 'open'),
+    ('NRV-101B', 'check_valve', 'CW-104', 0.2, '', 'Pump B discharge check valve', '', ''),
+    ('HV-103B', 'manual_valve', 'CW-104', 0.45, '', 'Pump B discharge isolation', '', 'open'),
+    ('PDT-101', 'instrument', 'CW-105', 0.15, 'FS-101', 'Strainer differential pressure', 'field', ''),
+    ('PT-105', 'instrument', 'CW-105', 0.4, 'P-101A', 'Pump discharge header pressure', 'field', ''),
+    ('AT-105', 'instrument', 'CW-105', 0.7, '', 'Cooling water conductivity analyser (example: left unlinked on purpose)', 'field', ''),
+    ('PIC-105', 'instrument', '', '', '', 'Discharge pressure controller', 'shared', ''),
+    ('TIC-201', 'instrument', '', '', '', 'HX outlet temperature controller', 'shared', ''),
+    ('HV-108', 'manual_valve', 'CW-108', 0.4, '', 'Tower return isolation', '', 'open'),
+    ('HV-109', 'manual_valve', 'CW-109', 0.2, '', 'Compressor 1 cooling inlet isolation', '', 'open'),
+    ('FT-109', 'instrument', 'CW-109', 0.4, 'CP-601', 'Compressor 1 cooling water flow', 'field', ''),
+    ('FCV-109', 'control_valve', 'CW-109', 0.65, '', 'Compressor 1 cooling flow valve (example: no downstream isolation on purpose)', '', ''),
+    ('FIC-109', 'instrument', '', '', '', 'Compressor 1 cooling flow controller', 'shared', ''),
+    ('HV-401A', 'manual_valve', 'MU-401', 0.2, '', 'Make-up isolation upstream', '', 'open'),
+    ('LV-401', 'control_valve', 'MU-401', 0.5, '', 'Basin make-up level valve', '', ''),
+    ('HV-401B', 'manual_valve', 'MU-401', 0.8, '', 'Make-up isolation downstream', '', 'open'),
+    ('LIC-401', 'instrument', '', '', '', 'Basin level controller', 'shared', ''),
+    ('TT-601', 'instrument', 'IA-601', 0.12, 'CP-601', 'Compressor 1 discharge temperature (safety)', 'field', ''),
+    ('TSH-601', 'instrument', '', '', 'CP-601', 'Compressor 1 high temperature trip logic (in the SIS)', 'plc', ''),
+    ('PSV-602', 'relief_valve', 'IA-601', 0.3, '', 'Compressor 1 discharge relief valve', '', 'closed'),
+    ('NRV-601', 'check_valve', 'IA-601', 0.6, '', 'Compressor 1 discharge check valve', '', ''),
+    ('PSV-603', 'relief_valve', 'IA-602', 0.3, '', 'Compressor 2 discharge relief valve', '', 'closed'),
+    ('NRV-602', 'check_valve', 'IA-602', 0.6, '', 'Compressor 2 discharge check valve', '', ''),
+    ('VT-601', 'instrument', '', '', 'CP-601', 'Compressor 1 vibration', 'field', ''),
+    ('VT-602', 'instrument', '', '', 'CP-602', 'Compressor 2 vibration', 'field', ''),
+    ('VSH-602', 'instrument', '', '', 'CP-602', 'Compressor 2 high vibration trip logic (example: no final element on purpose)', 'plc', ''),
+]
+INLINE_CHAPTER = {'control_valve': '6.2', 'onoff_valve': '6.3', 'relief_valve': '6.4', 'check_valve': '6.3', 'manual_valve': '6.3', 'strainer': '5.4', 'instrument': '10.1'}
+# loop_id, tags in order (sensor > controller / logic > final element), type, description
+LOOPS = [
+    ('LIC-401', 'LT-401 > LIC-401 > LV-401', 'control', 'Cooling tower basin level by the make-up valve (example)'),
+    ('PIC-105', 'PT-105 > PIC-105 > VFD-101A', 'control', 'Pump discharge pressure by drive speed (example)'),
+    ('TIC-201', 'TT-201 > TIC-201 > TCV-201', 'control', 'HX outlet temperature by the tower return valve (example)'),
+    ('FIC-109', 'FT-109 > FIC-109 > FCV-109', 'control', 'Compressor 1 cooling water flow (example)'),
+    ('SIF-601', 'TT-601 > TSH-601 > M-601', 'safety', 'Compressor 1 high discharge temperature trip: stops motor M-601 (example)'),
+    ('SIF-602', 'VT-602 > VSH-602', 'safety', 'Compressor 2 high vibration trip (example: final element missing on purpose)'),
 ]
 
 SETTINGS = {
@@ -203,6 +273,24 @@ def main():
     write_csv('connections.csv', CONN_COLS, conns)
     write_csv('sensors.csv', SENSOR_COLS, sensors)
 
+    lines = [dict(zip(LINE_COLS, l)) for l in LINES]
+    for l in lines:
+        assert (l['from_tag'] in tags or l['from_tag'] == '') and (l['to_tag'] in tags or l['to_tag'] == ''), l
+    inline = []
+    for t, kind, ln, pos, watch, name, loc, norm in INLINE:
+        assert t not in tags, t
+        inline.append({'tag': t, 'kind': kind, 'line_no': ln, 'position': pos, 'chapter': INLINE_CHAPTER[kind],
+                       'watches_tag': watch, 'name': name, 'location': loc, 'normal_position': norm})
+    loops = [{'loop_id': i, 'tags': t, 'type': ty, 'chapter': '10.3' if ty == 'safety' else '10.2', 'description': d}
+             for i, t, ty, d in LOOPS]
+    known = tags | {i['tag'] for i in inline}
+    for lp in loops:
+        for t in lp['tags'].split(' > '):
+            assert t in known, (lp['loop_id'], t)
+    write_csv('lines.csv', LINE_COLS, lines)
+    write_csv('inline.csv', INLINE_COLS, inline)
+    write_csv('loops.csv', LOOP_COLS, loops)
+
     project = {
         'format': 'plant-cm-project', 'version': 1,
         'name': 'EXAMPLE: cooling water + compressed air utility block',
@@ -210,10 +298,12 @@ def main():
         'notes': 'All positions, sizes, consequences, settings and rules are EXAMPLE values for learning, not a real plant.',
         'areas': areas, 'assets': assets, 'connections': conns, 'sensors': sensors,
         'rules': RULES, 'settings': SETTINGS,
+        'lines': lines, 'inline': inline, 'loops': loops, 'pid_layout': [],
     }
     with open(os.path.join(OUT, 'example-project.json'), 'w', encoding='utf-8') as f:
         json.dump(project, f, indent=1, ensure_ascii=False)
-    print('areas', len(areas), 'assets', len(assets), 'connections', len(conns), 'sensor points', len(sensors))
+    print('areas', len(areas), 'assets', len(assets), 'connections', len(conns), 'sensor points', len(sensors),
+          '| P&ID: lines', len(lines), 'inline', len(inline), 'loops', len(loops))
 
 
 if __name__ == '__main__':

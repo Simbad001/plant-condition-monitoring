@@ -7,6 +7,7 @@ import sys, importlib, numpy as np
 import os, glob
 _here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [_here] + sorted(glob.glob(os.path.join(_here, 'modules', 'family_*')))
+from _fault_key import fault_key
 modname, dictname, kw = sys.argv[1:4]
 m = importlib.import_module(modname)
 types = getattr(m, dictname)
@@ -17,8 +18,10 @@ for ty in types:
     run = lambda f, s, sd: m.detect(m.features(m.simulate(f, s, seed=sd, **{kw: ty})), base, **{kw: ty})
     names = m.faults_for(ty)
     main = [("healthy", 1)] + [(f, s) for f in names[1:] for s in (0.3, 1.0)]
-    mok = sum(want[f] in run(f, s, 99)["fault"] or (s < 0.5 and run(f, s, 99)["fault"] == "none") for f, s in main)
-    line = f"{ty:<14} main {mok:>2}/{len(main):<2}"
+    res = [(f, s, run(f, s, 99)["fault"]) for f, s in main]
+    mok = sum(fault_key(r, want) == f for f, s, r in res if f != "healthy")              # faults named (by fault key)
+    mmiss = sum(s < 0.5 and r == "none" for f, s, r in res if f != "healthy")           # mild faults still rated healthy
+    line = f"{ty:<14} main named {mok:>2} of {len(main) - 1:<2} faults, {mmiss} mild still healthy" + ("" if res[0][2] == "none" else ", FALSE ALARM")
     for label, lo, hi, n0, rs in (("fresh", 0.3, 1.0, 200, 7), ("mild", 0.12, 0.45, 500, 11)):
         rng = np.random.default_rng(rs)
         ok = green = unclear = wrong = 0
@@ -26,7 +29,7 @@ for ty in types:
             f = names[i % len(names)] if lo == 0.3 else names[1 + i % (len(names) - 1)]
             s = float(rng.uniform(lo, hi)); rng.integers(0, 3)
             r = run(f, s, n0 + i)
-            if want[f] in r["fault"]: ok += 1
+            if fault_key(r["fault"], want) == f: ok += 1
             elif r["fault"] == "none" and f != "healthy": green += 1
             elif "unclear" in r["fault"]: unclear += 1
             else:
@@ -36,7 +39,7 @@ for ty in types:
             tot["ok"] += ok; tot["green"] += green; tot["unclear"] += unclear; tot["wrong"] += wrong
         else:
             tot["mild"] += ok; tot["wrong"] += wrong
-    tot["main"] += mok; tot["mainn"] += len(main)
+    tot["main"] += mok; tot["mainn"] += len(main) - 1
     print(line)
 n = len(types)
 print(f"\nAll {n} types: main {tot['main']}/{tot['mainn']}; fresh named {tot['ok']}/{48 * n}, green {tot['green']}, "

@@ -14,5 +14,11 @@ blowdown_failure       0.3    0.61    -0.02  cond      blowdown failure (conduct
 blowdown_failure       1.0     0.0    -0.02  cond      blowdown failure (conductivity +35 % over set point): check blowdown valve and controller - foaming and carry-over risk
 softener               0.3    0.57    -0.02  hardness  softener breakthrough (feed hardness 0.036 mmol/L): regenerate softener, check salt - scale risk
 softener               1.0     0.0    -0.02  hardness  softener breakthrough (feed hardness 0.106 mmol/L): regenerate softener, check salt - scale risk
+fuel_tightness         0.3    0.32    -0.02  vps       fuel shut-off tightness test failing (pressure change +4.5 mbar between the shut-off valves): do not restart - service or replace the passing shut-off valve, then repeat the proving test
+fuel_tightness         1.0     0.0    -0.02  vps       fuel shut-off tightness test failing (pressure change +15.0 mbar between the shut-off valves): do not restart - service or replace the passing shut-off valve, then repeat the proving test
+purge_flow             0.3    0.69    -0.02  purge     purge air flow low (10 % below the purge set point): check fan, damper position and air flow switch - an incomplete purge can leave gas in the furnace (near the alert: repeat the purge air flow check at once to confirm)
+purge_flow             1.0    0.06    -0.02  purge     purge air flow low (31 % below the purge set point): check fan, damper position and air flow switch - an incomplete purge can leave gas in the furnace
+flame_signal           0.3    0.74    -0.02  flame     none
+flame_signal           1.0    0.04    -0.02  flame     flame signal weak (scanner intensity 48 % down): clean the scanner sight glass and cooling air, check ignition and burner head - flame failure lockouts will follow
 
-15/15 cases named correctly (a mild fault still rated healthy counts as correct)
+21/21 cases named correctly (a mild fault still rated healthy counts as correct)

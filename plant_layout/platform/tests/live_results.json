@@ -1,0 +1,90 @@
+{
+ "rows": [
+  [
+   "GB103P1",
+   "alert",
+   "phone",
+   0,
+   false,
+   "label = point"
+  ],
+  [
+   "MO102P1",
+   "warn",
+   "box",
+   2.02,
+   true,
+   "same tag, no label"
+  ],
+  [
+   "PU101P1",
+   "ok",
+   "box",
+   2,
+   false,
+   "label = machine"
+  ],
+  [
+   "TR105P1",
+   "none",
+   "box",
+   null,
+   true,
+   null
+  ]
+ ],
+ "pyDumpsLength": 69147,
+ "ndef": [
+  [
+   "ok with reference",
+   389,
+   398,
+   "short",
+   true
+  ],
+  [
+   "health exactly 1.0",
+   183,
+   190,
+   "short",
+   true
+  ],
+  [
+   "sensor fault, no health, no reference",
+   224,
+   231,
+   "short",
+   true
+  ],
+  [
+   "non-ASCII fault text",
+   299,
+   308,
+   "short",
+   true
+  ],
+  [
+   "fault longer than 120 characters (cut by _tag_update)",
+   392,
+   401,
+   "short",
+   true
+  ],
+  [
+   "no_reference band",
+   211,
+   218,
+   "short",
+   true
+  ],
+  [
+   "long record (payload over 255 bytes, TLV over 254)",
+   628,
+   637,
+   "short",
+   true
+  ]
+ ],
+ "pass": 128,
+ "fail": 0
+}

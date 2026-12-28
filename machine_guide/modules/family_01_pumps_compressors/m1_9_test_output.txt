@@ -10,7 +10,7 @@ output_bearing   0.3    0.46   5.49  output bearing defect (envelope at BPFO, lo
 output_bearing   1.0     0.0   5.49  output bearing defect (envelope at BPFO, low speed)
 unbalance        0.3     0.7   5.49  none
 unbalance        1.0     0.0   5.49  impeller unbalance (build-up or erosion) or bent shaft: check runout
-blade_loss       0.3     0.6   5.29  impeller blade loss or damage (1x up, power down): stop and inspect
+blade_loss       0.3     0.6   5.29  impeller blade loss or damage (1x up, power down): stop and inspect (near the alert: repeat the vibration and power reading at once to confirm)
 blade_loss       1.0     0.0   4.83  impeller blade loss or damage (1x up, power down): stop and inspect
 steady_bearing   0.3     0.0   5.46  steady (bottom) bearing wear or loose baffle (broadband low-frequency rattling)
 steady_bearing   1.0     0.0   5.46  steady (bottom) bearing wear or loose baffle (broadband low-frequency rattling)

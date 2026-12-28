@@ -1,0 +1,203 @@
+point_id,tag,sensor,x_m,y_m,z_m,junction_box
+TR-01-TMP,TR-01,Temperature (RTD / thermocouple),31,29,0,PLC-01
+TR-01-PRS,TR-01,Pressure / differential pressure,31,29,0,PLC-01
+TR-01-FLW,TR-01,Flow,31,29,0,PLC-01
+TR-01-ELE,TR-01,"Electrical (current, power, voltage, insulation)",31,29,0,PLC-01
+TR-01-ANA,TR-01,"Analyser (oil, water, gas, humidity)",31,29,0,PLC-01
+TR-01-OIL,TR-01,Oil / lab sample (taken on the walk),31,29,0,
+TR-01-VIS,TR-01,Visual inspection / NDT / test (on the walk),31,29,0,
+SWG-01-TMP,SWG-01,Temperature (RTD / thermocouple),35.5,29,0,PLC-01
+SWG-01-ELE,SWG-01,"Electrical (current, power, voltage, insulation)",35.5,29,0,PLC-01
+SWG-01-ANA,SWG-01,"Analyser (oil, water, gas, humidity)",35.5,29,0,PLC-01
+SWG-01-OIL,SWG-01,Oil / lab sample (taken on the walk),35.5,29,0,
+SWG-01-THM,SWG-01,Thermography (IR camera),35.5,29,0,
+SWG-01-VIS,SWG-01,Visual inspection / NDT / test (on the walk),35.5,29,0,
+PLC-01-TMP,PLC-01,Temperature (RTD / thermocouple),40.5,29,0,PLC-01
+PLC-01-ELE,PLC-01,"Electrical (current, power, voltage, insulation)",40.5,29,0,PLC-01
+PLC-01-ANA,PLC-01,"Analyser (oil, water, gas, humidity)",40.5,29,0,PLC-01
+VFD-101A-TMP,VFD-101A,Temperature (RTD / thermocouple),31,23,0,PLC-01
+VFD-101A-SPD,VFD-101A,Speed / position,31,23,0,PLC-01
+VFD-101A-ELE,VFD-101A,"Electrical (current, power, voltage, insulation)",31,23,0,PLC-01
+VFD-101A-ANA,VFD-101A,"Analyser (oil, water, gas, humidity)",31,23,0,PLC-01
+VFD-101A-VIS,VFD-101A,Visual inspection / NDT / test (on the walk),31,23,0,
+VFD-101B-TMP,VFD-101B,Temperature (RTD / thermocouple),35.5,23,0,PLC-01
+VFD-101B-SPD,VFD-101B,Speed / position,35.5,23,0,PLC-01
+VFD-101B-ELE,VFD-101B,"Electrical (current, power, voltage, insulation)",35.5,23,0,PLC-01
+VFD-101B-ANA,VFD-101B,"Analyser (oil, water, gas, humidity)",35.5,23,0,PLC-01
+VFD-101B-VIS,VFD-101B,Visual inspection / NDT / test (on the walk),35.5,23,0,
+VFD-401-TMP,VFD-401,Temperature (RTD / thermocouple),40.5,23,0,PLC-01
+VFD-401-SPD,VFD-401,Speed / position,40.5,23,0,PLC-01
+VFD-401-ELE,VFD-401,"Electrical (current, power, voltage, insulation)",40.5,23,0,PLC-01
+VFD-401-ANA,VFD-401,"Analyser (oil, water, gas, humidity)",40.5,23,0,PLC-01
+VFD-401-VIS,VFD-401,Visual inspection / NDT / test (on the walk),40.5,23,0,
+M-101A-VIB,M-101A,Vibration (accelerometer),3,10,0,PLC-01
+M-101A-TMP,M-101A,Temperature (RTD / thermocouple),3,10,0,PLC-01
+M-101A-SPD,M-101A,Speed / position,3,10,0,PLC-01
+M-101A-ELE,M-101A,"Electrical (current, power, voltage, insulation)",3,10,0,PLC-01
+M-101A-THM,M-101A,Thermography (IR camera),3,10,0,
+M-101A-VIS,M-101A,Visual inspection / NDT / test (on the walk),3,10,0,
+C-101A-VIB,C-101A,Vibration (accelerometer),6.5,10,0,PLC-01
+C-101A-TMP,C-101A,Temperature (RTD / thermocouple),6.5,10,0,PLC-01
+C-101A-SPD,C-101A,Speed / position,6.5,10,0,PLC-01
+C-101A-THM,C-101A,Thermography (IR camera),6.5,10,0,
+C-101A-VIS,C-101A,Visual inspection / NDT / test (on the walk),6.5,10,0,
+P-101A-VIB,P-101A,Vibration (accelerometer),10,10,0,PLC-01
+P-101A-PRX,P-101A,Shaft proximity probe / key phasor,10,10,0,PLC-01
+P-101A-TMP,P-101A,Temperature (RTD / thermocouple),10,10,0,PLC-01
+P-101A-PRS,P-101A,Pressure / differential pressure,10,10,0,PLC-01
+P-101A-FLW,P-101A,Flow,10,10,0,PLC-01
+P-101A-SPD,P-101A,Speed / position,10,10,0,PLC-01
+P-101A-ELE,P-101A,"Electrical (current, power, voltage, insulation)",10,10,0,PLC-01
+P-101A-ULT,P-101A,Ultrasound / acoustic (portable),10,10,0,
+P-101A-VIS,P-101A,Visual inspection / NDT / test (on the walk),10,10,0,
+M-101B-VIB,M-101B,Vibration (accelerometer),3,5,0,PLC-01
+M-101B-TMP,M-101B,Temperature (RTD / thermocouple),3,5,0,PLC-01
+M-101B-SPD,M-101B,Speed / position,3,5,0,PLC-01
+M-101B-ELE,M-101B,"Electrical (current, power, voltage, insulation)",3,5,0,PLC-01
+M-101B-THM,M-101B,Thermography (IR camera),3,5,0,
+M-101B-VIS,M-101B,Visual inspection / NDT / test (on the walk),3,5,0,
+C-101B-VIB,C-101B,Vibration (accelerometer),6.5,5,0,PLC-01
+C-101B-TMP,C-101B,Temperature (RTD / thermocouple),6.5,5,0,PLC-01
+C-101B-SPD,C-101B,Speed / position,6.5,5,0,PLC-01
+C-101B-THM,C-101B,Thermography (IR camera),6.5,5,0,
+C-101B-VIS,C-101B,Visual inspection / NDT / test (on the walk),6.5,5,0,
+P-101B-VIB,P-101B,Vibration (accelerometer),10,5,0,PLC-01
+P-101B-PRX,P-101B,Shaft proximity probe / key phasor,10,5,0,PLC-01
+P-101B-TMP,P-101B,Temperature (RTD / thermocouple),10,5,0,PLC-01
+P-101B-PRS,P-101B,Pressure / differential pressure,10,5,0,PLC-01
+P-101B-FLW,P-101B,Flow,10,5,0,PLC-01
+P-101B-SPD,P-101B,Speed / position,10,5,0,PLC-01
+P-101B-ELE,P-101B,"Electrical (current, power, voltage, insulation)",10,5,0,PLC-01
+P-101B-ULT,P-101B,Ultrasound / acoustic (portable),10,5,0,
+P-101B-VIS,P-101B,Visual inspection / NDT / test (on the walk),10,5,0,
+FS-101-TMP,FS-101,Temperature (RTD / thermocouple),14.5,7.5,0,PLC-01
+FS-101-PRS,FS-101,Pressure / differential pressure,14.5,7.5,0,PLC-01
+FS-101-FLW,FS-101,Flow,14.5,7.5,0,PLC-01
+FS-101-ANA,FS-101,"Analyser (oil, water, gas, humidity)",14.5,7.5,0,PLC-01
+FS-101-OIL,FS-101,Oil / lab sample (taken on the walk),14.5,7.5,0,
+FS-101-VIS,FS-101,Visual inspection / NDT / test (on the walk),14.5,7.5,0,
+FS-101-OTH,FS-101,Other (read the catalogue text),14.5,7.5,0,
+E-201-TMP,E-201,Temperature (RTD / thermocouple),18.5,7.5,0,PLC-01
+E-201-PRS,E-201,Pressure / differential pressure,18.5,7.5,0,PLC-01
+E-201-FLW,E-201,Flow,18.5,7.5,0,PLC-01
+E-201-LVL,E-201,Level,18.5,7.5,0,PLC-01
+E-201-FRC,E-201,Force / strain / weight,18.5,7.5,0,PLC-01
+E-201-ANA,E-201,"Analyser (oil, water, gas, humidity)",18.5,7.5,0,PLC-01
+E-201-VIS,E-201,Visual inspection / NDT / test (on the walk),18.5,7.5,0,
+E-201-OTH,E-201,Other (read the catalogue text),18.5,7.5,0,
+XV-201-VIB,XV-201,Vibration (accelerometer),22,7.5,0,PLC-01
+XV-201-TMP,XV-201,Temperature (RTD / thermocouple),22,7.5,0,PLC-01
+XV-201-PRS,XV-201,Pressure / differential pressure,22,7.5,0,PLC-01
+XV-201-FLW,XV-201,Flow,22,7.5,0,PLC-01
+XV-201-SPD,XV-201,Speed / position,22,7.5,0,PLC-01
+XV-201-ELE,XV-201,"Electrical (current, power, voltage, insulation)",22,7.5,0,PLC-01
+XV-201-ULT,XV-201,Ultrasound / acoustic (portable),22,7.5,0,
+XV-201-VIS,XV-201,Visual inspection / NDT / test (on the walk),22,7.5,0,
+TCV-201-VIB,TCV-201,Vibration (accelerometer),22,11.5,0,PLC-01
+TCV-201-PRS,TCV-201,Pressure / differential pressure,22,11.5,0,PLC-01
+TCV-201-FLW,TCV-201,Flow,22,11.5,0,PLC-01
+TCV-201-SPD,TCV-201,Speed / position,22,11.5,0,PLC-01
+TCV-201-ELE,TCV-201,"Electrical (current, power, voltage, insulation)",22,11.5,0,PLC-01
+TCV-201-ULT,TCV-201,Ultrasound / acoustic (portable),22,11.5,0,
+TCV-201-VIS,TCV-201,Visual inspection / NDT / test (on the walk),22,11.5,0,
+TT-201-TMP,TT-201,Temperature (RTD / thermocouple),18.5,3,0,PLC-01
+TT-201-PRS,TT-201,Pressure / differential pressure,18.5,3,0,PLC-01
+TT-201-FLW,TT-201,Flow,18.5,3,0,PLC-01
+TT-201-LVL,TT-201,Level,18.5,3,0,PLC-01
+TT-201-ELE,TT-201,"Electrical (current, power, voltage, insulation)",18.5,3,0,PLC-01
+TT-201-VIS,TT-201,Visual inspection / NDT / test (on the walk),18.5,3,0,
+CT-401-TMP,CT-401,Temperature (RTD / thermocouple),40,6,0,PLC-01
+CT-401-PRS,CT-401,Pressure / differential pressure,40,6,0,PLC-01
+CT-401-FLW,CT-401,Flow,40,6,0,PLC-01
+CT-401-LVL,CT-401,Level,40,6,0,PLC-01
+CT-401-SPD,CT-401,Speed / position,40,6,0,PLC-01
+CT-401-ELE,CT-401,"Electrical (current, power, voltage, insulation)",40,6,0,PLC-01
+CT-401-FRC,CT-401,Force / strain / weight,40,6,0,PLC-01
+CT-401-ANA,CT-401,"Analyser (oil, water, gas, humidity)",40,6,0,PLC-01
+CT-401-OIL,CT-401,Oil / lab sample (taken on the walk),40,6,0,
+CT-401-THM,CT-401,Thermography (IR camera),40,6,0,
+CT-401-VIS,CT-401,Visual inspection / NDT / test (on the walk),40,6,0,
+CT-401-OTH,CT-401,Other (read the catalogue text),40,6,0,
+M-401-VIB,M-401,Vibration (accelerometer),32,12,0,PLC-01
+M-401-TMP,M-401,Temperature (RTD / thermocouple),32,12,0,PLC-01
+M-401-SPD,M-401,Speed / position,32,12,0,PLC-01
+M-401-ELE,M-401,"Electrical (current, power, voltage, insulation)",32,12,0,PLC-01
+M-401-THM,M-401,Thermography (IR camera),32,12,0,
+M-401-VIS,M-401,Visual inspection / NDT / test (on the walk),32,12,0,
+GB-401-VIB,GB-401,Vibration (accelerometer),36,12,0,PLC-01
+GB-401-PRX,GB-401,Shaft proximity probe / key phasor,36,12,0,PLC-01
+GB-401-TMP,GB-401,Temperature (RTD / thermocouple),36,12,0,PLC-01
+GB-401-ANA,GB-401,"Analyser (oil, water, gas, humidity)",36,12,0,PLC-01
+GB-401-OIL,GB-401,Oil / lab sample (taken on the walk),36,12,0,
+GB-401-VIS,GB-401,Visual inspection / NDT / test (on the walk),36,12,0,
+FAN-401-VIB,FAN-401,Vibration (accelerometer),40,12,0,PLC-01
+FAN-401-TMP,FAN-401,Temperature (RTD / thermocouple),40,12,0,PLC-01
+FAN-401-PRS,FAN-401,Pressure / differential pressure,40,12,0,PLC-01
+FAN-401-LVL,FAN-401,Level,40,12,0,PLC-01
+FAN-401-SPD,FAN-401,Speed / position,40,12,0,PLC-01
+FAN-401-ELE,FAN-401,"Electrical (current, power, voltage, insulation)",40,12,0,PLC-01
+FAN-401-OIL,FAN-401,Oil / lab sample (taken on the walk),40,12,0,
+FAN-401-VIS,FAN-401,Visual inspection / NDT / test (on the walk),40,12,0,
+LT-401-TMP,LT-401,Temperature (RTD / thermocouple),45,4,0,PLC-01
+LT-401-PRS,LT-401,Pressure / differential pressure,45,4,0,PLC-01
+LT-401-FLW,LT-401,Flow,45,4,0,PLC-01
+LT-401-LVL,LT-401,Level,45,4,0,PLC-01
+LT-401-ELE,LT-401,"Electrical (current, power, voltage, insulation)",45,4,0,PLC-01
+LT-401-VIS,LT-401,Visual inspection / NDT / test (on the walk),45,4,0,
+M-601-VIB,M-601,Vibration (accelerometer),3,29,0,PLC-01
+M-601-TMP,M-601,Temperature (RTD / thermocouple),3,29,0,PLC-01
+M-601-SPD,M-601,Speed / position,3,29,0,PLC-01
+M-601-ELE,M-601,"Electrical (current, power, voltage, insulation)",3,29,0,PLC-01
+M-601-THM,M-601,Thermography (IR camera),3,29,0,
+M-601-VIS,M-601,Visual inspection / NDT / test (on the walk),3,29,0,
+CP-601-VIB,CP-601,Vibration (accelerometer),7,29,0,PLC-01
+CP-601-TMP,CP-601,Temperature (RTD / thermocouple),7,29,0,PLC-01
+CP-601-PRS,CP-601,Pressure / differential pressure,7,29,0,PLC-01
+CP-601-FLW,CP-601,Flow,7,29,0,PLC-01
+CP-601-ELE,CP-601,"Electrical (current, power, voltage, insulation)",7,29,0,PLC-01
+CP-601-VIS,CP-601,Visual inspection / NDT / test (on the walk),7,29,0,
+M-602-VIB,M-602,Vibration (accelerometer),3,22,0,PLC-01
+M-602-TMP,M-602,Temperature (RTD / thermocouple),3,22,0,PLC-01
+M-602-SPD,M-602,Speed / position,3,22,0,PLC-01
+M-602-ELE,M-602,"Electrical (current, power, voltage, insulation)",3,22,0,PLC-01
+M-602-THM,M-602,Thermography (IR camera),3,22,0,
+M-602-VIS,M-602,Visual inspection / NDT / test (on the walk),3,22,0,
+CP-602-VIB,CP-602,Vibration (accelerometer),7,22,0,PLC-01
+CP-602-TMP,CP-602,Temperature (RTD / thermocouple),7,22,0,PLC-01
+CP-602-PRS,CP-602,Pressure / differential pressure,7,22,0,PLC-01
+CP-602-FLW,CP-602,Flow,7,22,0,PLC-01
+CP-602-ELE,CP-602,"Electrical (current, power, voltage, insulation)",7,22,0,PLC-01
+CP-602-VIS,CP-602,Visual inspection / NDT / test (on the walk),7,22,0,
+R-601-TMP,R-601,Temperature (RTD / thermocouple),12,25.5,0,PLC-01
+R-601-PRS,R-601,Pressure / differential pressure,12,25.5,0,PLC-01
+R-601-FLW,R-601,Flow,12,25.5,0,PLC-01
+R-601-LVL,R-601,Level,12,25.5,0,PLC-01
+R-601-ANA,R-601,"Analyser (oil, water, gas, humidity)",12,25.5,0,PLC-01
+R-601-ULT,R-601,Ultrasound / acoustic (portable),12,25.5,0,
+R-601-THM,R-601,Thermography (IR camera),12,25.5,0,
+R-601-VIS,R-601,Visual inspection / NDT / test (on the walk),12,25.5,0,
+PSV-601-TMP,PSV-601,Temperature (RTD / thermocouple),12,30,0,PLC-01
+PSV-601-PRS,PSV-601,Pressure / differential pressure,12,30,0,PLC-01
+PSV-601-FLW,PSV-601,Flow,12,30,0,PLC-01
+PSV-601-ANA,PSV-601,"Analyser (oil, water, gas, humidity)",12,30,0,PLC-01
+PSV-601-ULT,PSV-601,Ultrasound / acoustic (portable),12,30,0,
+PSV-601-VIS,PSV-601,Visual inspection / NDT / test (on the walk),12,30,0,
+AF-601-TMP,AF-601,Temperature (RTD / thermocouple),16.5,25.5,0,PLC-01
+AF-601-PRS,AF-601,Pressure / differential pressure,16.5,25.5,0,PLC-01
+AF-601-FLW,AF-601,Flow,16.5,25.5,0,PLC-01
+AF-601-ANA,AF-601,"Analyser (oil, water, gas, humidity)",16.5,25.5,0,PLC-01
+AF-601-OIL,AF-601,Oil / lab sample (taken on the walk),16.5,25.5,0,
+AF-601-VIS,AF-601,Visual inspection / NDT / test (on the walk),16.5,25.5,0,
+AF-601-OTH,AF-601,Other (read the catalogue text),16.5,25.5,0,
+AIR-601-PRS,AIR-601,Pressure / differential pressure,21,25.5,0,PLC-01
+AIR-601-FLW,AIR-601,Flow,21,25.5,0,PLC-01
+AIR-601-ELE,AIR-601,"Electrical (current, power, voltage, insulation)",21,25.5,0,PLC-01
+AIR-601-ANA,AIR-601,"Analyser (oil, water, gas, humidity)",21,25.5,0,PLC-01
+AIR-601-ULT,AIR-601,Ultrasound / acoustic (portable),21,25.5,0,
+AIR-601-VIS,AIR-601,Visual inspection / NDT / test (on the walk),21,25.5,0,
+PT-601-TMP,PT-601,Temperature (RTD / thermocouple),21,30,0,PLC-01
+PT-601-PRS,PT-601,Pressure / differential pressure,21,30,0,PLC-01
+PT-601-FLW,PT-601,Flow,21,30,0,PLC-01
+PT-601-LVL,PT-601,Level,21,30,0,PLC-01
+PT-601-ELE,PT-601,"Electrical (current, power, voltage, insulation)",21,30,0,PLC-01
+PT-601-VIS,PT-601,Visual inspection / NDT / test (on the walk),21,30,0,

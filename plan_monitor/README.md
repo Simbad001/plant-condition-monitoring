@@ -32,7 +32,7 @@ Both sets are examples. The owner has to choose one set with the plant. Until th
 
 ## Folders
 
-`app` the page, `database` tables, access rules and escalation for Supabase or Lovable, `tests`, `prompts` for Lovable, `example_layout` invented drawings for the import (`make_example.py` writes only the two `layout` files).
+`app` the page, `database` tables, access rules and escalation for Supabase or Lovable, `tests`, `example_layout` invented drawings for the import (`make_example.py` writes only the two `layout` files).
 
 In the database, people report findings with `pm_report()`. A server job uses `pm_report_server()`, which only the service role may call.
 

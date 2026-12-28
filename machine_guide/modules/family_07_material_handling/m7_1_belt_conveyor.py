@@ -12,7 +12,7 @@ Faults: idler bearing failure, mistracking, lagging wear (slip with take-up norm
 slip follows), belt damage (cord, splice, rip), high running resistance (seized idlers, skirt drag, misaligned idlers).
 Conveyor types (VALVES): troughed (base), pipe, inclined / overland, underground mining, light flat belt.
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): idler bearing failure, high running resistance (belt fire risk), mistracking (spillage)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): idler bearing failure, high running resistance (belt fire risk), mistracking (spillage)
 Simbad has bearing rules for the drive (3.1); idler rolls are judged by temperature here. Power formula per DIN 22101 / ISO 5048.
 
 Run:  python -I m7_1_belt_conveyor.py
@@ -83,8 +83,12 @@ def detect(sig, base, kind="troughed"):
             fault = f"belt damage (scanner anomaly {ch('scan'):+.0f} dB): cord damage, splice or rip - inspect the marked length before restart"
         elif h["idler"] < 0.7:
             fault = f"idler bearing failure (roll {ch('idler'):+.0f} K hotter than its neighbours): change the roll - fire and belt damage risk"
+            if ch("idler") < 1.5 * 10:                             # safety (fire): alert = 10 K
+                fault += " (near the alert: repeat the thermal scan of the roll at once to confirm)"
         elif h.get("track", 1) < 0.7:
             fault = f"mistracking (belt edge {ch('track'):+.0f} mm off centre): check loading point, training idlers, pulley alignment"
+            if abs(ch("track")) < 1.5 * 15:                        # safety (spillage): alert = 15 mm
+                fault += " (near the alert: repeat the edge position reading at once to confirm)"
         elif h["take"] < 0.7:
             fault = f"tension loss (take-up moved {ch('take'):+.0f} mm, slip {sig['slip']:.1f} %): belt stretch or take-up stuck - check take-up and splices"
         elif h["slip"] < 0.7 and TAKE_HINT and ch("take") > TAKE_HINT:
@@ -93,6 +97,8 @@ def detect(sig, base, kind="troughed"):
             fault = f"lagging wear (drive slip {sig['slip']:.1f} %, take-up normal): worn or wet lagging - inspect pulley lagging"
         elif h["power"] < 0.7:
             fault = f"high running resistance (power per tonne {ch('power'):+.0f} %): seized idlers, skirt drag or idler misalignment - walk the belt"
+            if ch("power") < 1.5 * 5:                              # safety (belt fire): alert = 5 % power per tonne
+                fault += " (near the alert: repeat the power reading at once to confirm)"
         else:
             fault = "unclear: analyst review"
     return dict(health=round(health, 2), fault=fault, worst=min(h, key=h.get))
@@ -116,10 +122,14 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

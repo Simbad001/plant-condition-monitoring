@@ -1,0 +1,977 @@
+{
+ "layout.dxf": {
+  "lines": [],
+  "stats": {
+   "arrows": 0,
+   "arrows_used": 0,
+   "crossings_ignored": 0,
+   "crossings_joined": 0,
+   "dots": 0,
+   "symbols": 13,
+   "t_junctions": 0
+  },
+  "unconnected": [
+   [
+    12800.0,
+    8000.0,
+    "process"
+   ],
+   [
+    12000.0,
+    8800.0,
+    "process"
+   ]
+  ]
+ },
+ "layout.pdf p1": {
+  "lines": [],
+  "stats": {
+   "arrows": 0,
+   "arrows_used": 0,
+   "crossings_ignored": 0,
+   "crossings_joined": 0,
+   "dots": 0,
+   "symbols": 13,
+   "t_junctions": 0
+  },
+  "unconnected": []
+ },
+ "layout.pdf p2": {
+  "lines": [],
+  "stats": {
+   "arrows": 0,
+   "arrows_used": 0,
+   "crossings_ignored": 0,
+   "crossings_joined": 0,
+   "dots": 0,
+   "symbols": 0,
+   "t_junctions": 0
+  },
+  "unconnected": []
+ },
+ "pump_diagram.pdf p1": {
+  "lines": [],
+  "stats": {
+   "arrows": 0,
+   "arrows_used": 0,
+   "crossings_ignored": 0,
+   "crossings_joined": 0,
+   "dots": 0,
+   "symbols": 6,
+   "t_junctions": 0
+  },
+  "unconnected": []
+ },
+ "pump_diagram.pdf p2": {
+  "lines": [],
+  "stats": {
+   "arrows": 0,
+   "arrows_used": 0,
+   "crossings_ignored": 0,
+   "crossings_joined": 0,
+   "dots": 0,
+   "symbols": 0,
+   "t_junctions": 0
+  },
+  "unconnected": []
+ },
+ "raster_1deg": {
+  "lines": [
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "unknown",
+    "from": "FCV-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FIC-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.72,
+    "flow": "unknown",
+    "from": "FIC-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FT-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "K-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "C-101",
+    "via": [
+     "FCV-102",
+     "(untagged symbol)"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.72,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "TK-101",
+    "layer": "process",
+    "line_no": "50-PW-201",
+    "to": "P-101",
+    "via": [
+     "HV-101"
+    ]
+   },
+   {
+    "branches": [
+     "FT-101"
+    ],
+    "confidence": 0.56,
+    "flow": "forward",
+    "from": "P-101",
+    "layer": "process",
+    "line_no": "80-CW-101-A1",
+    "to": "E-101",
+    "via": [
+     "NRV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.48,
+    "flow": "forward",
+    "from": "TK-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "P-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.56,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.56,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "E-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "V-101",
+    "via": [
+     "FCV-101"
+    ]
+   }
+  ],
+  "stats": {
+   "arrows": 14,
+   "arrows_used": 14,
+   "crossings_ignored": 2,
+   "crossings_joined": 0,
+   "dots": 2,
+   "symbols": 21,
+   "t_junctions": 148
+  },
+  "unconnected": [
+   [
+    1606.428,
+    747.455,
+    "process"
+   ]
+  ]
+ },
+ "raster_2deg": {
+  "lines": [
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "unknown",
+    "from": "FCV-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FIC-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.72,
+    "flow": "unknown",
+    "from": "FIC-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FT-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "K-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "C-101",
+    "via": [
+     "FCV-102",
+     "(untagged symbol)"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.72,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "TK-101",
+    "layer": "process",
+    "line_no": "50-PW-201",
+    "to": "P-101",
+    "via": [
+     "HV-101"
+    ]
+   },
+   {
+    "branches": [
+     "FT-101"
+    ],
+    "confidence": 0.56,
+    "flow": "forward",
+    "from": "P-101",
+    "layer": "process",
+    "line_no": "80-CW-101-A1",
+    "to": "E-101",
+    "via": [
+     "NRV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.48,
+    "flow": "forward",
+    "from": "TK-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "P-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.56,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.56,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.64,
+    "flow": "forward",
+    "from": "E-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "V-101",
+    "via": [
+     "FCV-101"
+    ]
+   }
+  ],
+  "stats": {
+   "arrows": 14,
+   "arrows_used": 14,
+   "crossings_ignored": 2,
+   "crossings_joined": 0,
+   "dots": 2,
+   "symbols": 21,
+   "t_junctions": 144
+  },
+  "unconnected": [
+   [
+    1606.169,
+    747.478,
+    "process"
+   ]
+  ]
+ },
+ "synthetic.dxf": {
+  "lines": [
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "TK-101",
+    "layer": "process",
+    "line_no": "50-PW-201",
+    "to": "P-101",
+    "via": [
+     "HV-101"
+    ]
+   },
+   {
+    "branches": [
+     "FT-101"
+    ],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "P-101",
+    "layer": "process",
+    "line_no": "80-CW-101-A1",
+    "to": "E-101",
+    "via": [
+     "NRV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "E-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "V-101",
+    "via": [
+     "FCV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "unknown",
+    "from": "FIC-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FT-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "unknown",
+    "from": "FCV-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FIC-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "P-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.6,
+    "flow": "forward",
+    "from": "TK-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "K-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "C-101",
+    "via": [
+     "FCV-102",
+     "(untagged symbol)"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   }
+  ],
+  "stats": {
+   "arrows": 14,
+   "arrows_used": 14,
+   "crossings_ignored": 2,
+   "crossings_joined": 1,
+   "dots": 1,
+   "symbols": 19,
+   "t_junctions": 2
+  },
+  "unconnected": [
+   [
+    402.0,
+    110.0,
+    "process"
+   ]
+  ]
+ },
+ "synthetic.json": {
+  "lines": [
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "TK-101",
+    "layer": "process",
+    "line_no": "50-PW-201",
+    "to": "P-101",
+    "via": [
+     "HV-101"
+    ]
+   },
+   {
+    "branches": [
+     "FT-101"
+    ],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "P-101",
+    "layer": "process",
+    "line_no": "80-CW-101-A1",
+    "to": "E-101",
+    "via": [
+     "NRV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "E-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "V-101",
+    "via": [
+     "FCV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "unknown",
+    "from": "FIC-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FT-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "unknown",
+    "from": "FCV-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FIC-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "P-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.6,
+    "flow": "forward",
+    "from": "TK-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "K-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "C-101",
+    "via": [
+     "FCV-102",
+     "(untagged symbol)"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   }
+  ],
+  "stats": {
+   "arrows": 14,
+   "arrows_used": 14,
+   "crossings_ignored": 2,
+   "crossings_joined": 1,
+   "dots": 1,
+   "symbols": 19,
+   "t_junctions": 2
+  },
+  "unconnected": [
+   [
+    402.0,
+    110.0,
+    "process"
+   ]
+  ]
+ },
+ "synthetic.pdf": {
+  "lines": [
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "TK-101",
+    "layer": "process",
+    "line_no": "50-PW-201",
+    "to": "P-101",
+    "via": [
+     "HV-101"
+    ]
+   },
+   {
+    "branches": [
+     "FT-101"
+    ],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "P-101",
+    "layer": "process",
+    "line_no": "80-CW-101-A1",
+    "to": "E-101",
+    "via": [
+     "NRV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "E-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "V-101",
+    "via": [
+     "FCV-101"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "unknown",
+    "from": "FIC-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FT-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "unknown",
+    "from": "FCV-101",
+    "layer": "signal",
+    "line_no": "",
+    "to": "FIC-101",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "forward",
+    "from": "V-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "P-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.6,
+    "flow": "forward",
+    "from": "TK-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "K-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "C-101",
+    "via": [
+     "FCV-102",
+     "(untagged symbol)"
+    ]
+   },
+   {
+    "branches": [],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.7,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-103",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.8,
+    "flow": "forward",
+    "from": "P-104",
+    "layer": "process",
+    "line_no": "",
+    "to": "TK-103",
+    "via": []
+   }
+  ],
+  "stats": {
+   "arrows": 14,
+   "arrows_used": 14,
+   "crossings_ignored": 2,
+   "crossings_joined": 1,
+   "dots": 1,
+   "symbols": 21,
+   "t_junctions": 3
+  },
+  "unconnected": [
+   [
+    402.0,
+    110.0,
+    "process"
+   ]
+  ]
+ },
+ "system_diagram.pdf p1": {
+  "lines": [
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "unknown",
+    "from": "C-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "E-102",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "unknown",
+    "from": "E-102",
+    "layer": "process",
+    "line_no": "",
+    "to": "V-777",
+    "via": []
+   },
+   {
+    "branches": [],
+    "confidence": 0.9,
+    "flow": "unknown",
+    "from": "C-101",
+    "layer": "process",
+    "line_no": "",
+    "to": "P-101",
+    "via": []
+   }
+  ],
+  "stats": {
+   "arrows": 0,
+   "arrows_used": 0,
+   "crossings_ignored": 0,
+   "crossings_joined": 0,
+   "dots": 0,
+   "symbols": 4,
+   "t_junctions": 0
+  },
+  "unconnected": []
+ }
+}

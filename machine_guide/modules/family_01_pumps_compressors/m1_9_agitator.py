@@ -4,7 +4,7 @@ Simulates a gearbox housing accelerometer (mesh lines, sidebands, low-speed outp
 motor axial accelerometer, a low-frequency velocity sensor at the drive top (shaft 1x, blade pass,
 broadband), motor power, tank level and seal pot pressure; then detects the fault.
 All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): seal leak, blade loss (loss of mixing in reactive batches)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): seal leak, blade loss (loss of mixing in reactive batches)
 
 Run:  python -I m1_9_agitator.py
 """
@@ -109,6 +109,8 @@ def detect(sig, base):
     if health < 0.7:
         if dseal < -0.3:
             fault = "mechanical seal leak (seal pot pressure falling)"
+            if -dseal < 1.5 * 0.3:                                  # safety: alert = 0.3 bar seal pot pressure drop (seal health 0.7)
+                fault += " (near the alert: repeat the seal pot pressure reading at once to confirm)"
         elif dlev < -0.3 or (dlev < -0.1 and (r["vbb"] > 2.5 or dP < -4.5)):   # level noise ~0.0125 m
             fault = "low liquid level: impeller near the surface (power down, sloshing) - process, not machine"
         elif r["env"] > 3:
@@ -121,12 +123,16 @@ def detect(sig, base):
             fault = "motor-gearbox coupling misalignment (axial 2x motor)"
         elif r["v1x"] > 1.9 and dP < -3.0:   # was -4.5 (26 Dec): sweep done twice - unbalance never below -3 %, blade loss missed 17 -> 4 of 100
             fault = "impeller blade loss or damage (1x up, power down): stop and inspect"
+            if r["v1x"] - 1 < 1.5 * 0.9:                            # safety: alert = 1x ratio 1.9 (rise 0.9, v1x health 0.7)
+                fault += " (near the alert: repeat the vibration and power reading at once to confirm)"
         elif r["vbb"] > 2.5:
             fault = "steady (bottom) bearing wear or loose baffle (broadband low-frequency rattling)"
         elif r["v1x"] > 1.9:
             fault = "impeller unbalance (build-up or erosion) or bent shaft: check runout"
         elif dP < -4.5:
             fault = "power down with normal level: blade loss / damage, or lighter / thinner product, or gas flooding"
+            if -dP < 1.5 * 4.5:                                     # safety (blade loss): alert = 4.5 % power drop (P health 0.7)
+                fault += " (near the alert: repeat the vibration and power reading at once to confirm)"
         elif dP > 4.5:
             fault = "power up: build-up on the impeller, more viscous product, or gear / bearing friction"
         else:
@@ -148,10 +154,14 @@ if __name__ == "__main__":
     print(f"Frequencies, Hz: motor {FM:.2f}, intermediate {F_INT:.3f}, output {F_OUT:.3f}, mesh1 {GM1:.1f}, "
           f"mesh2 {GM2:.1f}, blade pass {BLADES * F_OUT:.1f}, output BPFO {BPFO_OUT:.1f}")
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<16}{'sev':>4}  {'health':>6}  {'P kW':>5}  detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['P']:>5}  {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

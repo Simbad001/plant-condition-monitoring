@@ -16,28 +16,37 @@ discharge test once a year; example values):
   xfer    static bypass transfer time rise (ms)
   openc   string current shortfall in the UPS's automatic battery test (% of expected) - open string (broken connector,
           blown string fuse, open string breaker): no backup at the next mains loss
-Faults: battery ageing, weak cell, loose connector, thermal runaway, room overtemperature, capacitor ageing, fan fault,
-slow bypass transfer, open string (added 27 Dec, audit A4).
+Gap fixes 27 Dec (audit item 19 / P2-10; drawn after all others, so the old results stay the same):
+  chg     charger / rectifier output voltage deviation from its set point incl. temperature compensation (%) - over- or
+          undercharging; on the DC system type this is the charger check
+  cellv   BMS cell voltage spread within a module (mV) - lithium cell imbalance (lithium type only)
+  gas     electrolyte vapour (off-gas) detector in the battery cabinet (ppm) - the earliest sign of a lithium cell
+          venting before thermal runaway (lithium type only)
+  The lithium type no longer uses the lead-acid signals block float voltage spread (weak cell) and float current
+  (thermal runaway): a lithium string has no float current; cell imbalance and off-gas take their place.Faults: battery ageing, weak cell, loose connector, thermal runaway, room overtemperature, capacitor ageing, fan fault,
+slow bypass transfer, open string (added 27 Dec, audit A4), charger voltage off, lithium cell imbalance, lithium off-gas.
 UPS types (VALVES): online VRLA (base), lithium-ion with BMS (cell temperature spread), vented lead-acid / NiCd
 (electrolyte level), DC battery system 110 V with charger (DC earth fault; no inverter, fan or bypass), rotary flywheel
 UPS (flywheel bearing; no battery).
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Thermal runaway, loose connectors (fire), open string and bypass transfer (load drop) are safety-related: their alerts are not raised
-to hide scatter.  Simbad has no rules here.
+Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): thermal runaway, lithium off-gas, loose connector (fire), open string, bypass transfer (load drop)
+Simbad has no rules here.
 
 Run:  python -I m9_5_ups_battery.py
 """
 import numpy as np
 
 FAULTS = ["healthy", "battery_ageing", "weak_cell", "loose_connector", "thermal_runaway", "room_overtemp",
-          "capacitor_ageing", "fan_fault", "bypass_slow", "open_string"]
+          "capacitor_ageing", "fan_fault", "bypass_slow", "open_string", "charger_fault", "cell_imbalance", "li_offgas"]
 BASE_FAULTS = FAULTS[1:]
-BATTERY = ["battery_ageing", "weak_cell", "loose_connector", "thermal_runaway", "room_overtemp", "open_string"]
+LIONLY = ["cell_imbalance", "li_offgas"]                       # lithium type only
+BATTERY = ["battery_ageing", "weak_cell", "loose_connector", "thermal_runaway", "room_overtemp", "open_string",
+           "charger_fault"] + LIONLY
 VALVES = {
-    "online_vrla": dict(extra=None, drop=[]),
-    "lithium":     dict(extra="cell_temp", drop=[]),                                          # Li-ion with BMS
-    "vented":      dict(extra="electrolyte", drop=[]),                                        # flooded lead-acid or NiCd
-    "dc_system":   dict(extra="dc_earth", drop=["capacitor_ageing", "fan_fault", "bypass_slow"]),  # 110 V DC, charger only
+    "online_vrla": dict(extra=None, drop=LIONLY),
+    "lithium":     dict(extra="cell_temp", drop=["weak_cell", "thermal_runaway"]),           # Li-ion with BMS: own signals (27 Dec)
+    "vented":      dict(extra="electrolyte", drop=LIONLY),                                    # flooded lead-acid or NiCd
+    "dc_system":   dict(extra="dc_earth", drop=["capacitor_ageing", "fan_fault", "bypass_slow"] + LIONLY),  # 110 V DC, charger only
     "flywheel":    dict(extra="flywheel_bearing", drop=BATTERY),                              # rotary UPS, no battery
 }
 EXTRA = {
@@ -51,7 +60,9 @@ EXTRA = {
                              text="flywheel bearing wear (vibration {:+.1f} mm/s): plan bearing exchange (3.1), check vacuum and temperature"),
 }
 WEAK_HINT = 12.0   # voltage spread (mV) naming a weak cell when only the worst-block resistance alarms (capacity normal); 27 Dec wide sweep: off 12 wrong (mild weak cell read as ageing), 10/12/15 mV all 0 - middle value kept
-ALERT = dict(capf=5.0, rint=10.0, vspread=30.0, conn=20.0, fcur=30.0, battT=3.0, dccap=5.0, fan=10.0, xfer=2.0, openc=15.0)
+ALERT = dict(capf=5.0, rint=10.0, vspread=30.0, conn=20.0, fcur=30.0, battT=3.0, dccap=5.0, fan=10.0, xfer=2.0, openc=15.0,
+             chg=1.2, cellv=12.0, gas=2.0)       # gap-fix alerts: % voltage, mV, ppm (example, 4 x scatter)
+CHG_ALERT = 1.2    # charger voltage alert (%), read in detect so the sweep tool can vary it (not a safety alert); 1.2 chosen by sweep: 1.0 gave 25 healthy-scatter wrong names
 
 
 def simulate(fault="healthy", sev=1.0, seed=0, kind="online_vrla"):
@@ -75,6 +86,14 @@ def simulate(fault="healthy", sev=1.0, seed=0, kind="online_vrla"):
         sgn = -1 if E["mode"] == "drop" else 1
         sig[E["feat"]] = rng.normal(0, E["alert"] / 4) + (sgn * E["step"] * sev if is_(V["extra"]) else 0)
     sig["openc"] = abs(rng.normal(0, 2.0)) + (100 * sev if is_("open_string") else 0)   # drawn after all others
+    # gap-fix signals (27 Dec), drawn after openc so every older result stays the same
+    sgn = 1 if rng.uniform() < 0.5 else -1                                               # over- or undercharge
+    new = dict(chg=rng.normal(0, 0.25) + (4 * sev * sgn if is_("charger_fault") else 0),
+               cellv=abs(rng.normal(0, 3.0)) + (60 * sev if is_("cell_imbalance") else 0),
+               gas=abs(rng.normal(0, 0.5)) + (20 * sev if is_("li_offgas") else 0))
+    for k, f in (("chg", "charger_fault"), ("cellv", "cell_imbalance"), ("gas", "li_offgas")):
+        if f not in V["drop"]:
+            sig[k] = new[k]
     return sig
 
 
@@ -85,10 +104,11 @@ def features(sig):
 def detect(sig, base, kind="online_vrla"):
     V = VALVES[kind]
     ch = lambda k: sig[k] - base[k]
-    h = {k: 1 - 0.3 * ch(k) / a for k, a in ALERT.items()}
+    h = {k: 1 - 0.3 * (abs(ch(k)) if k == "chg" else ch(k)) / (CHG_ALERT if k == "chg" else a) for k, a in ALERT.items() if k in sig}
     off = {"battery_ageing": ["capf", "rint"], "weak_cell": ["vspread"], "loose_connector": ["conn"],
            "thermal_runaway": ["fcur"], "room_overtemp": ["battT"], "capacitor_ageing": ["dccap"], "fan_fault": ["fan"],
-           "bypass_slow": ["xfer"], "open_string": ["openc"]}
+           "bypass_slow": ["xfer"], "open_string": ["openc"], "charger_fault": ["chg"], "cell_imbalance": ["cellv"],
+           "li_offgas": ["gas"]}
     for f in V["drop"]:
         for k in off[f]:
             h.pop(k, None)
@@ -105,6 +125,11 @@ def detect(sig, base, kind="online_vrla"):
             E = EXTRA[V["extra"]]
             c = ch(E["feat"])
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
+        elif g("gas") < 0.7:
+            rt = " (near the alert: check the detector reading again at once to confirm)" if ch('gas') < 1.5 * ALERT['gas'] else ""
+            fault = (f"lithium off-gas detected (electrolyte vapour {ch('gas'):+.1f} ppm in the battery cabinet): a cell is venting - "
+                     f"stop charging, isolate the rack, find the module from the BMS cell temperatures, keep people away - "
+                     f"thermal runaway can follow within minutes{rt}")
         elif g("fcur") < 0.7:
             rt = " (near the alert: repeat the float current and temperature check at once to confirm)" if ch('fcur') < 1.5 * ALERT['fcur'] else ""
             fault = f"thermal runaway starting (float current {ch('fcur'):+.0f} %, battery {ch('battT'):+.1f} K): reduce float voltage or disconnect the string, ventilate - do not leave unattended{rt}"
@@ -114,12 +139,20 @@ def detect(sig, base, kind="online_vrla"):
         elif g("conn") < 0.7:
             note = " (near the alert: repeat the measurement at once to confirm)" if ch("conn") < 1.5 * ALERT["conn"] else ""
             fault = f"loose connector (intercell connector {ch('conn'):+.0f} micro-ohm): retighten to maker torque, check for corrosion - fire risk{note}"
+        elif g("cellv") < 0.7:
+            fault = (f"lithium cell imbalance (BMS cell voltage spread {ch('cellv'):+.0f} mV): check cell balancing and the module, "
+                     f"exchange the module if it does not balance - weak cells overcharge first")
         elif g("vspread") < 0.7:
             fault = f"weak cell (block float voltage spread {ch('vspread'):+.0f} mV, worst block resistance {ch('rint'):+.0f} %): exchange the block"
         elif WEAK_HINT and g("capf") >= 0.7 and g("rint") < 0.7 and "vspread" in h and ch("vspread") > WEAK_HINT:
             fault = f"weak cell starting (worst block resistance {ch('rint'):+.0f} %, float voltage spread {ch('vspread'):+.0f} mV, capacity normal): measure the block, plan exchange"
         elif g("capf") < 0.7 or g("rint") < 0.7:
             fault = f"battery ageing (capacity {ch('capf'):.0f} % down, internal resistance {ch('rint'):+.0f} %): plan string replacement - autonomy is shrinking"
+        elif g("chg") < 0.7:
+            c = ch("chg")
+            fault = (f"charger voltage off ({c:+.1f} % from the set point, {'overcharging' if c > 0 else 'undercharging'}): check the "
+                     f"charger / rectifier setting, temperature compensation and voltage sensing - overcharge heats and dries the "
+                     f"battery, undercharge sulphates it and shortens autonomy")
         elif g("battT") < 0.7:
             fault = f"room overtemperature (battery {ch('battT'):+.1f} K above set point, float current normal): fix the room cooling - every 10 K halves VRLA life"
         elif g("dccap") < 0.7:
@@ -141,7 +174,8 @@ def baseline(n=5, kind="online_vrla"):
 
 WANT = {"healthy": "none", "battery_ageing": "battery ageing", "weak_cell": "weak cell", "loose_connector": "loose connector",
         "thermal_runaway": "thermal runaway", "room_overtemp": "room overtemperature", "capacitor_ageing": "capacitor ageing",
-        "fan_fault": "fan fault", "bypass_slow": "slow bypass transfer", "open_string": "open string"}
+        "fan_fault": "fan fault", "bypass_slow": "slow bypass transfer", "open_string": "open string",
+        "charger_fault": "charger voltage off", "cell_imbalance": "lithium cell imbalance", "li_offgas": "lithium off-gas"}
 WANT_ALL = dict(WANT, **{k: v["name"] for k, v in EXTRA.items()})
 
 
@@ -152,13 +186,17 @@ def faults_for(kind):
 
 if __name__ == "__main__":
     base = baseline()
-    cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    cases = [("healthy", 1)] + [(f, s) for f in faults_for("online_vrla")[1:] for s in (0.3, 1.0)]   # lithium faults: lithium type
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<20}{'sev':>4}  {'health':>6}  {'worst':<7} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<20}{s:>4}  {r['health']:>6}  {r['worst']:<7} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

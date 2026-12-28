@@ -1,0 +1,2337 @@
+{
+ "format": "plant-cm-project",
+ "version": 1,
+ "name": "pid-rules fixture: PC-01 (EXAMPLE)",
+ "example": true,
+ "notes": "Planted defect: minimum-flow line 50-GA-005 of P-101A removed.",
+ "expect": "PC-01",
+ "areas": [
+  {
+   "area_id": "A1",
+   "name": "Test area",
+   "x_m": 0,
+   "y_m": 0,
+   "w_m": 50,
+   "h_m": 30,
+   "level": 0,
+   "hazard_zone": "",
+   "access": "walk"
+  }
+ ],
+ "assets": [
+  {
+   "tag": "TK-101",
+   "name": "Gasoline storage tank",
+   "chapter": "5.2",
+   "type_variant": "fixed-roof tank, gasoline (example)",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 4,
+   "monitoring": "online"
+  },
+  {
+   "tag": "PVV-101",
+   "name": "Pressure/vacuum vent valve with flame arrester",
+   "chapter": "6.4",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "TK-101",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "route"
+  },
+  {
+   "tag": "P-101A",
+   "name": "Transfer pump A",
+   "chapter": "1.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "P-101B",
+   "name": "Transfer pump B",
+   "chapter": "1.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "standby",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "M-101A",
+   "name": "Motor pump A",
+   "chapter": "2.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "P-101A",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "M-101B",
+   "name": "Motor pump B",
+   "chapter": "2.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "P-101B",
+   "duty": "standby",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "P-401",
+   "name": "Dosing pump (PD)",
+   "chapter": "1.2",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "M-401",
+   "name": "Motor dosing pump",
+   "chapter": "2.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "P-401",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "V-201",
+   "name": "Day vessel",
+   "chapter": "5.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 4,
+   "monitoring": "online"
+  },
+  {
+   "tag": "E-301",
+   "name": "Product cooler",
+   "chapter": "4.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online",
+   "tube_rupture": "LP side design pressure >= 10/13 of HP side (example)"
+  },
+  {
+   "tag": "K-501",
+   "name": "Gas compressor",
+   "chapter": "1.5",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 5,
+   "monitoring": "online"
+  },
+  {
+   "tag": "M-501",
+   "name": "Motor gas compressor",
+   "chapter": "2.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "K-501",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "CP-601",
+   "name": "Screw compressor",
+   "chapter": "1.6",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "M-601",
+   "name": "Motor screw compressor",
+   "chapter": "2.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "CP-601",
+   "duty": "running",
+   "consequence": 3,
+   "monitoring": "online"
+  },
+  {
+   "tag": "V-502",
+   "name": "Gas buffer vessel",
+   "chapter": "5.1",
+   "type_variant": "",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 4,
+   "monitoring": "online"
+  },
+  {
+   "tag": "SIS-01",
+   "name": "Safety logic solver",
+   "chapter": "10.3",
+   "type_variant": "certified safety PLC (example)",
+   "area_id": "A1",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "parent_tag": "",
+   "duty": "running",
+   "consequence": 5,
+   "monitoring": "online"
+  }
+ ],
+ "connections": [
+  {
+   "from_tag": "M-101A",
+   "to_tag": "P-101A",
+   "kind": "shaft",
+   "chapter": "",
+   "length_m": "",
+   "medium": "",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "M-101B",
+   "to_tag": "P-101B",
+   "kind": "shaft",
+   "chapter": "",
+   "length_m": "",
+   "medium": "",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "M-401",
+   "to_tag": "P-401",
+   "kind": "shaft",
+   "chapter": "",
+   "length_m": "",
+   "medium": "",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "M-501",
+   "to_tag": "K-501",
+   "kind": "shaft",
+   "chapter": "",
+   "length_m": "",
+   "medium": "",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "M-601",
+   "to_tag": "CP-601",
+   "kind": "shaft",
+   "chapter": "",
+   "length_m": "",
+   "medium": "",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "TK-101",
+   "to_tag": "P-101A",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "gasoline",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "TK-101",
+   "to_tag": "P-101B",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "gasoline",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "P-101A",
+   "to_tag": "V-201",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "gasoline",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "P-101B",
+   "to_tag": "V-201",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "gasoline",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "TK-101",
+   "to_tag": "P-401",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "gasoline",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "P-401",
+   "to_tag": "V-201",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "gasoline",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "V-201",
+   "to_tag": "E-301",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "gasoline",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "K-501",
+   "to_tag": "V-502",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "natural gas",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "CP-601",
+   "to_tag": "V-502",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "natural gas",
+   "size": "",
+   "route_points": ""
+  },
+  {
+   "from_tag": "V-502",
+   "to_tag": "K-501",
+   "kind": "pipe",
+   "chapter": "",
+   "length_m": "",
+   "medium": "natural gas",
+   "size": "",
+   "route_points": ""
+  }
+ ],
+ "sensors": [
+  {
+   "point_id": "TK-101-TMP",
+   "tag": "TK-101",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "TK-101-PRS",
+   "tag": "TK-101",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "TK-101-LVL",
+   "tag": "TK-101",
+   "sensor": "Level",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "TK-101-ANA",
+   "tag": "TK-101",
+   "sensor": "Analyser (oil, water, gas, humidity)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "TK-101-ULT",
+   "tag": "TK-101",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "TK-101-VIS",
+   "tag": "TK-101",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "TK-101-OTH",
+   "tag": "TK-101",
+   "sensor": "Other (read the catalogue text)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "PVV-101-TMP",
+   "tag": "PVV-101",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "PVV-101-PRS",
+   "tag": "PVV-101",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "PVV-101-FLW",
+   "tag": "PVV-101",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "PVV-101-SPD",
+   "tag": "PVV-101",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "PVV-101-ANA",
+   "tag": "PVV-101",
+   "sensor": "Analyser (oil, water, gas, humidity)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "PVV-101-ULT",
+   "tag": "PVV-101",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "PVV-101-VIS",
+   "tag": "PVV-101",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "PVV-101-OTH",
+   "tag": "PVV-101",
+   "sensor": "Other (read the catalogue text)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "P-101A-VIB",
+   "tag": "P-101A",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101A-PRX",
+   "tag": "P-101A",
+   "sensor": "Shaft proximity probe / key phasor",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101A-TMP",
+   "tag": "P-101A",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101A-PRS",
+   "tag": "P-101A",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101A-FLW",
+   "tag": "P-101A",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101A-SPD",
+   "tag": "P-101A",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101A-ELE",
+   "tag": "P-101A",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101A-ULT",
+   "tag": "P-101A",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "P-101A-VIS",
+   "tag": "P-101A",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "P-101B-VIB",
+   "tag": "P-101B",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101B-PRX",
+   "tag": "P-101B",
+   "sensor": "Shaft proximity probe / key phasor",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101B-TMP",
+   "tag": "P-101B",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101B-PRS",
+   "tag": "P-101B",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101B-FLW",
+   "tag": "P-101B",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101B-SPD",
+   "tag": "P-101B",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101B-ELE",
+   "tag": "P-101B",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-101B-ULT",
+   "tag": "P-101B",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "P-101B-VIS",
+   "tag": "P-101B",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-101A-VIB",
+   "tag": "M-101A",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101A-TMP",
+   "tag": "M-101A",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101A-SPD",
+   "tag": "M-101A",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101A-ELE",
+   "tag": "M-101A",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101A-THM",
+   "tag": "M-101A",
+   "sensor": "Thermography (IR camera)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-101A-VIS",
+   "tag": "M-101A",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-101B-VIB",
+   "tag": "M-101B",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101B-TMP",
+   "tag": "M-101B",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101B-SPD",
+   "tag": "M-101B",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101B-ELE",
+   "tag": "M-101B",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-101B-THM",
+   "tag": "M-101B",
+   "sensor": "Thermography (IR camera)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-101B-VIS",
+   "tag": "M-101B",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "P-401-VIB",
+   "tag": "P-401",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-401-TMP",
+   "tag": "P-401",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-401-PRS",
+   "tag": "P-401",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-401-FLW",
+   "tag": "P-401",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-401-SPD",
+   "tag": "P-401",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-401-ELE",
+   "tag": "P-401",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-401-ANA",
+   "tag": "P-401",
+   "sensor": "Analyser (oil, water, gas, humidity)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "P-401-ULT",
+   "tag": "P-401",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "P-401-VIS",
+   "tag": "P-401",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-401-VIB",
+   "tag": "M-401",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-401-TMP",
+   "tag": "M-401",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-401-SPD",
+   "tag": "M-401",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-401-ELE",
+   "tag": "M-401",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-401-THM",
+   "tag": "M-401",
+   "sensor": "Thermography (IR camera)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-401-VIS",
+   "tag": "M-401",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "V-201-TMP",
+   "tag": "V-201",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-201-PRS",
+   "tag": "V-201",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-201-FLW",
+   "tag": "V-201",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-201-LVL",
+   "tag": "V-201",
+   "sensor": "Level",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-201-ANA",
+   "tag": "V-201",
+   "sensor": "Analyser (oil, water, gas, humidity)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-201-ULT",
+   "tag": "V-201",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "V-201-THM",
+   "tag": "V-201",
+   "sensor": "Thermography (IR camera)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "V-201-VIS",
+   "tag": "V-201",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "E-301-VIB",
+   "tag": "E-301",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-PRX",
+   "tag": "E-301",
+   "sensor": "Shaft proximity probe / key phasor",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-TMP",
+   "tag": "E-301",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-PRS",
+   "tag": "E-301",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-FLW",
+   "tag": "E-301",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-LVL",
+   "tag": "E-301",
+   "sensor": "Level",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-ELE",
+   "tag": "E-301",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-FRC",
+   "tag": "E-301",
+   "sensor": "Force / strain / weight",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-ANA",
+   "tag": "E-301",
+   "sensor": "Analyser (oil, water, gas, humidity)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "E-301-ULT",
+   "tag": "E-301",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "E-301-VIS",
+   "tag": "E-301",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "K-501-VIB",
+   "tag": "K-501",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-PRX",
+   "tag": "K-501",
+   "sensor": "Shaft proximity probe / key phasor",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-TMP",
+   "tag": "K-501",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-PRS",
+   "tag": "K-501",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-FLW",
+   "tag": "K-501",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-LVL",
+   "tag": "K-501",
+   "sensor": "Level",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-SPD",
+   "tag": "K-501",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-ELE",
+   "tag": "K-501",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "K-501-VIS",
+   "tag": "K-501",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-501-VIB",
+   "tag": "M-501",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-501-TMP",
+   "tag": "M-501",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-501-SPD",
+   "tag": "M-501",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-501-ELE",
+   "tag": "M-501",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-501-THM",
+   "tag": "M-501",
+   "sensor": "Thermography (IR camera)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-501-VIS",
+   "tag": "M-501",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "CP-601-VIB",
+   "tag": "CP-601",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "CP-601-TMP",
+   "tag": "CP-601",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "CP-601-PRS",
+   "tag": "CP-601",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "CP-601-FLW",
+   "tag": "CP-601",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "CP-601-ELE",
+   "tag": "CP-601",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "CP-601-VIS",
+   "tag": "CP-601",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-601-VIB",
+   "tag": "M-601",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-601-TMP",
+   "tag": "M-601",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-601-SPD",
+   "tag": "M-601",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-601-ELE",
+   "tag": "M-601",
+   "sensor": "Electrical (current, power, voltage, insulation)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "M-601-THM",
+   "tag": "M-601",
+   "sensor": "Thermography (IR camera)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "M-601-VIS",
+   "tag": "M-601",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "V-502-TMP",
+   "tag": "V-502",
+   "sensor": "Temperature (RTD / thermocouple)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-502-PRS",
+   "tag": "V-502",
+   "sensor": "Pressure / differential pressure",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-502-FLW",
+   "tag": "V-502",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-502-LVL",
+   "tag": "V-502",
+   "sensor": "Level",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-502-ANA",
+   "tag": "V-502",
+   "sensor": "Analyser (oil, water, gas, humidity)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "V-502-ULT",
+   "tag": "V-502",
+   "sensor": "Ultrasound / acoustic (portable)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "V-502-THM",
+   "tag": "V-502",
+   "sensor": "Thermography (IR camera)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "V-502-VIS",
+   "tag": "V-502",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "SIS-01-VIB",
+   "tag": "SIS-01",
+   "sensor": "Vibration (accelerometer)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "SIS-01-FLW",
+   "tag": "SIS-01",
+   "sensor": "Flow",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "SIS-01-SPD",
+   "tag": "SIS-01",
+   "sensor": "Speed / position",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "SIS-01-ANA",
+   "tag": "SIS-01",
+   "sensor": "Analyser (oil, water, gas, humidity)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": "JB-1"
+  },
+  {
+   "point_id": "SIS-01-VIS",
+   "tag": "SIS-01",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 0,
+   "y_m": 0,
+   "z_m": 0,
+   "junction_box": ""
+  }
+ ],
+ "lines": [
+  {
+   "line_no": "100-GA-001",
+   "from_tag": "TK-101",
+   "to_tag": "P-101A",
+   "medium": "gasoline",
+   "size_DN": 100,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "100-GA-002",
+   "from_tag": "TK-101",
+   "to_tag": "P-101B",
+   "medium": "gasoline",
+   "size_DN": 100,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "80-GA-003",
+   "from_tag": "P-101A",
+   "to_tag": "V-201",
+   "medium": "gasoline",
+   "size_DN": 80,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "80-GA-004",
+   "from_tag": "P-101B",
+   "to_tag": "V-201",
+   "medium": "gasoline",
+   "size_DN": 80,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "50-GA-006",
+   "from_tag": "P-101B",
+   "to_tag": "TK-101",
+   "medium": "gasoline (minimum flow)",
+   "size_DN": 50,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "80-GA-007",
+   "from_tag": "V-201",
+   "to_tag": "E-301",
+   "medium": "gasoline",
+   "size_DN": 80,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "80-GA-008",
+   "from_tag": "E-301",
+   "to_tag": "",
+   "medium": "gasoline",
+   "size_DN": 80,
+   "line_class": "B1 (example)",
+   "insulation": "heat traced (electric)",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "40-GA-009",
+   "from_tag": "TK-101",
+   "to_tag": "P-401",
+   "medium": "gasoline",
+   "size_DN": 40,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "25-GA-010",
+   "from_tag": "P-401",
+   "to_tag": "V-201",
+   "medium": "gasoline",
+   "size_DN": 25,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "150-NG-011",
+   "from_tag": "K-501",
+   "to_tag": "V-502",
+   "medium": "natural gas",
+   "size_DN": 150,
+   "line_class": "B1 (example)",
+   "insulation": "P (personnel protection)",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "100-NG-012",
+   "from_tag": "V-502",
+   "to_tag": "K-501",
+   "medium": "natural gas (anti-surge recycle)",
+   "size_DN": 100,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "25-CW-013",
+   "from_tag": "",
+   "to_tag": "K-501",
+   "medium": "cooling water",
+   "size_DN": 25,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "80-NG-014",
+   "from_tag": "CP-601",
+   "to_tag": "V-502",
+   "medium": "natural gas",
+   "size_DN": 80,
+   "line_class": "B1 (example)",
+   "insulation": "P (personnel protection)",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  },
+  {
+   "line_no": "100-GA-015",
+   "from_tag": "",
+   "to_tag": "TK-101",
+   "medium": "gasoline",
+   "size_DN": 100,
+   "line_class": "B1 (example)",
+   "insulation": "none",
+   "flow_direction": "forward",
+   "isolation": "DBB (example)"
+  }
+ ],
+ "inline": [
+  {
+   "tag": "HV-101D",
+   "kind": "manual_valve",
+   "line_no": "100-GA-001",
+   "position": 0.02,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "TK-101 drain",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "HV-001A",
+   "kind": "manual_valve",
+   "line_no": "100-GA-001",
+   "position": 0.3,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "STR-001A",
+   "kind": "strainer",
+   "line_no": "100-GA-001",
+   "position": 0.6,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-002A",
+   "kind": "manual_valve",
+   "line_no": "100-GA-001",
+   "position": 0.8,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "HV-001B",
+   "kind": "manual_valve",
+   "line_no": "100-GA-002",
+   "position": 0.3,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "STR-001B",
+   "kind": "strainer",
+   "line_no": "100-GA-002",
+   "position": 0.6,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-002B",
+   "kind": "manual_valve",
+   "line_no": "100-GA-002",
+   "position": 0.8,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "PSV-003A",
+   "kind": "relief_valve",
+   "line_no": "80-GA-003",
+   "position": 0.1,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "NRV-003A",
+   "kind": "check_valve",
+   "line_no": "80-GA-003",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-003A",
+   "kind": "manual_valve",
+   "line_no": "80-GA-003",
+   "position": 0.4,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "PSV-003B",
+   "kind": "relief_valve",
+   "line_no": "80-GA-004",
+   "position": 0.1,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "NRV-003B",
+   "kind": "check_valve",
+   "line_no": "80-GA-004",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-003B",
+   "kind": "manual_valve",
+   "line_no": "80-GA-004",
+   "position": 0.4,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "NRV-005B",
+   "kind": "check_valve",
+   "line_no": "50-GA-006",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-005B",
+   "kind": "manual_valve",
+   "line_no": "50-GA-006",
+   "position": 0.5,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "PSV-201",
+   "kind": "relief_valve",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "V-201",
+   "name": "V-201 relief valve (on the vessel)",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "HV-007D",
+   "kind": "manual_valve",
+   "line_no": "80-GA-007",
+   "position": 0.05,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "V-201 drain",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "HV-007",
+   "kind": "manual_valve",
+   "line_no": "80-GA-007",
+   "position": 0.5,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "PSV-301",
+   "kind": "relief_valve",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "E-301",
+   "name": "E-301 shell relief valve",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "TT-008",
+   "kind": "instrument",
+   "line_no": "80-GA-008",
+   "position": 0.3,
+   "chapter": "",
+   "watches_tag": "E-301",
+   "name": "Cooler outlet temperature",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-008A",
+   "kind": "manual_valve",
+   "line_no": "80-GA-008",
+   "position": 0.4,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "HV-008C",
+   "kind": "manual_valve",
+   "line_no": "80-GA-008",
+   "position": 0.45,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "bleed between blocks",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "TCV-008",
+   "kind": "control_valve",
+   "line_no": "80-GA-008",
+   "position": 0.6,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "",
+   "fail_position": "FC"
+  },
+  {
+   "tag": "TSV-008",
+   "kind": "relief_valve",
+   "line_no": "80-GA-008",
+   "position": 0.7,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "thermal relief",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "HV-008B",
+   "kind": "manual_valve",
+   "line_no": "80-GA-008",
+   "position": 0.8,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "TIC-008",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "",
+   "name": "Cooler outlet temperature controller",
+   "location": "shared",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-009",
+   "kind": "manual_valve",
+   "line_no": "40-GA-009",
+   "position": 0.3,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "STR-009",
+   "kind": "strainer",
+   "line_no": "40-GA-009",
+   "position": 0.6,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-009B",
+   "kind": "manual_valve",
+   "line_no": "40-GA-009",
+   "position": 0.8,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "PSV-010",
+   "kind": "relief_valve",
+   "line_no": "25-GA-010",
+   "position": 0.1,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "NRV-010",
+   "kind": "check_valve",
+   "line_no": "25-GA-010",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-010",
+   "kind": "manual_valve",
+   "line_no": "25-GA-010",
+   "position": 0.5,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "TT-011",
+   "kind": "instrument",
+   "line_no": "150-NG-011",
+   "position": 0.05,
+   "chapter": "",
+   "watches_tag": "K-501",
+   "name": "Compressor discharge temperature",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "PSV-011",
+   "kind": "relief_valve",
+   "line_no": "150-NG-011",
+   "position": 0.1,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "NRV-011",
+   "kind": "check_valve",
+   "line_no": "150-NG-011",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-011",
+   "kind": "manual_valve",
+   "line_no": "150-NG-011",
+   "position": 0.5,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "FT-011",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "K-501",
+   "name": "Compressor suction flow (anti-surge)",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "UIC-011",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "",
+   "name": "Anti-surge controller",
+   "location": "shared",
+   "normal_position": ""
+  },
+  {
+   "tag": "TSHH-011",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "K-501",
+   "name": "High-high discharge temperature trip logic",
+   "location": "sis",
+   "normal_position": ""
+  },
+  {
+   "tag": "PSV-502",
+   "kind": "relief_valve",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "V-502",
+   "name": "V-502 relief valve",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "HV-012D",
+   "kind": "manual_valve",
+   "line_no": "100-NG-012",
+   "position": 0.05,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "V-502 drain",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "HV-012A",
+   "kind": "manual_valve",
+   "line_no": "100-NG-012",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "FV-012",
+   "kind": "control_valve",
+   "line_no": "100-NG-012",
+   "position": 0.5,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "Anti-surge recycle valve",
+   "location": "",
+   "normal_position": "",
+   "fail_position": "FO"
+  },
+  {
+   "tag": "HV-012B",
+   "kind": "manual_valve",
+   "line_no": "100-NG-012",
+   "position": 0.8,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "HV-013",
+   "kind": "manual_valve",
+   "line_no": "25-CW-013",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "FT-013",
+   "kind": "instrument",
+   "line_no": "25-CW-013",
+   "position": 0.5,
+   "chapter": "",
+   "watches_tag": "K-501",
+   "name": "Cooling water flow",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-013B",
+   "kind": "manual_valve",
+   "line_no": "25-CW-013",
+   "position": 0.8,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "TT-014",
+   "kind": "instrument",
+   "line_no": "80-NG-014",
+   "position": 0.05,
+   "chapter": "",
+   "watches_tag": "CP-601",
+   "name": "Screw compressor discharge temperature",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "PSV-014",
+   "kind": "relief_valve",
+   "line_no": "80-NG-014",
+   "position": 0.1,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "NRV-014",
+   "kind": "check_valve",
+   "line_no": "80-NG-014",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-014",
+   "kind": "manual_valve",
+   "line_no": "80-NG-014",
+   "position": 0.5,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "TSH-014",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "CP-601",
+   "name": "High discharge temperature trip logic",
+   "location": "sis",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-015A",
+   "kind": "manual_valve",
+   "line_no": "100-GA-015",
+   "position": 0.2,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "LV-101",
+   "kind": "control_valve",
+   "line_no": "100-GA-015",
+   "position": 0.4,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "",
+   "fail_position": "FC"
+  },
+  {
+   "tag": "HV-015B",
+   "kind": "manual_valve",
+   "line_no": "100-GA-015",
+   "position": 0.6,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "XV-101",
+   "kind": "onoff_valve",
+   "line_no": "100-GA-015",
+   "position": 0.8,
+   "chapter": "",
+   "watches_tag": "",
+   "name": "",
+   "location": "",
+   "normal_position": "open",
+   "fail_position": "FC"
+  },
+  {
+   "tag": "LT-101",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "TK-101",
+   "name": "Tank level (gauging)",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "LIC-101",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "",
+   "name": "Tank level controller",
+   "location": "shared",
+   "normal_position": ""
+  },
+  {
+   "tag": "LSHH-101",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "TK-101",
+   "name": "Independent high-high level switch",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "LY-101",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "",
+   "watches_tag": "TK-101",
+   "name": "Overfill trip logic",
+   "location": "sis",
+   "normal_position": ""
+  }
+ ],
+ "loops": [
+  {
+   "loop_id": "LIC-101",
+   "tags": "LT-101 > LIC-101 > LV-101",
+   "type": "control",
+   "chapter": "10.2",
+   "description": "Tank filling level control (example)"
+  },
+  {
+   "loop_id": "TIC-008",
+   "tags": "TT-008 > TIC-008 > TCV-008",
+   "type": "control",
+   "chapter": "10.2",
+   "description": "Cooler outlet temperature (example)"
+  },
+  {
+   "loop_id": "UIC-011",
+   "tags": "FT-011 > UIC-011 > FV-012",
+   "type": "control",
+   "chapter": "10.2",
+   "description": "Anti-surge control by recycle valve (example)"
+  },
+  {
+   "loop_id": "SIF-101",
+   "tags": "LSHH-101 > LY-101 > XV-101",
+   "type": "safety",
+   "chapter": "10.3",
+   "description": "Tank overfill trip closes the inlet valve (example)"
+  },
+  {
+   "loop_id": "SIF-501",
+   "tags": "TT-011 > TSHH-011 > M-501",
+   "type": "safety",
+   "chapter": "10.3",
+   "description": "Gas compressor high discharge temperature trip (example)"
+  },
+  {
+   "loop_id": "SIF-601",
+   "tags": "TT-014 > TSH-014 > M-601",
+   "type": "safety",
+   "chapter": "10.3",
+   "description": "Screw compressor high discharge temperature trip (example)"
+  }
+ ]
+}

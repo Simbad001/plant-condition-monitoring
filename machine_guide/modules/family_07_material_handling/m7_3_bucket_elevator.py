@@ -14,7 +14,7 @@ Faults: belt slip, belt misalignment (rubbing), bucket damage or loss, bearing w
 back down the leg), belt stretch.
 Elevator types (VALVES): centrifugal belt (base), continuous belt, chain, high-temperature, ATEX grain.
 Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): belt slip, belt misalignment / rubbing, bearing wear (ignition sources for dust explosions), boot choke
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): belt slip, belt misalignment / rubbing, bearing wear (ignition sources for dust explosions), boot choke
 Simbad has no rules here; hazard monitoring per ATEX / NFPA 61 practice (verify), capacity per DIN 15201 / CEMA practice.
 
 Run:  python -I m7_3_bucket_elevator.py
@@ -93,14 +93,22 @@ def detect(sig, base, kind="centrifugal"):
             fault = E["text"].format(-c if E["mode"] == "drop" else c)
         elif h["boot"] < 0.7:
             fault = f"boot choke ({sig['boot']:.0f} boot high-level trips per hour, current {ch('amps'):+.0f} %): cut feed, clear the boot - chokes cause belt slip and fires"
+            if ch("boot") < 1.5 * 1.5:                             # safety: alert = 1.5 trips per hour
+                fault += " (near the alert: repeat the boot level trip count at once to confirm)"
         elif h["miss"] < 0.7:
             fault = f"bucket damage or loss ({ch('miss'):.0f} missing buckets per 1000): inspect buckets and bolts - a loose bucket can jam the boot"
         elif h["rub"] < 0.7:
             fault = f"belt misalignment, rubbing ({ch('rub'):+.0f} K at the alignment sensor): re-track at head and tail pulley - rubbing is an ignition source"
+            if ch("rub") < 1.5 * 8:                                # safety (ignition source): alert = 8 K
+                fault += " (near the alert: repeat the alignment sensor reading at once to confirm)"
         elif h["brg"] < 0.7:
             fault = f"bearing wear (head/boot bearing {ch('brg'):+.0f} K): regrease, check vibration (3.1) - hot bearings ignite dust"
+            if ch("brg") < 1.5 * 8:                                # safety (ignition source): alert = 8 K
+                fault += " (near the alert: repeat the temperature reading at once to confirm)"
         elif h.get("slip", 1) < 0.7:
             fault = f"belt slip ({ch('slip'):+.1f} % head-to-tail speed difference): check take-up tension and pulley lagging"
+            if ch("slip") < 1.5 * 1.2:                             # safety (friction heat): alert = 1.2 %
+                fault += " (near the alert: repeat the speed comparison at once to confirm)"
         elif h.get("takeup", 1) < 0.7:
             fault = f"belt stretch (take-up {ch('takeup'):+.0f} mm): plan belt shortening / re-splice before the take-up runs out"
         elif h["thru"] < 0.7 or h["amps"] < 0.7:
@@ -133,12 +141,16 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")
     E = [k for k, v in EXTRA.items() if WANT_ALL[k] not in v["text"]]
     print("type names missing from their messages:", E or "none")

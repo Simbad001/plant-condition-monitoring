@@ -7,7 +7,7 @@ blade resonance; sideband spacing around each gear-mesh frequency names the dama
 drop plus broad low-frequency energy flags stall.
 
 All machine values are EXAMPLES from the guide (1480 rpm, bevel 14:43, helical 17:62, 6 blades,
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): blade resonance (blade failure, thrown parts)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): blade resonance (blade failure, thrown parts)
 blade flap 9.5 Hz). Limits are rules of thumb.
 
 Run:  python m1_4_axial_fan.py      (needs numpy and scipy)
@@ -92,6 +92,8 @@ def detect(sig, base):
             fault = "stall: check fill/filter blockage, blade pitch and operating point"
         elif r["blade"] > 2.5:
             fault = "blade resonance: check speed vs blade natural frequency, inspect blades for cracks"
+            if r["blade"] - 1 < 1.5 * (2.5 - 1):                  # safety: alert = blade-line ratio 2.5 (rise 1.5 over baseline)
+                fault += " (near the alert: repeat the vibration measurement at once to confirm)"
         elif r["sb1"] > 2.5 and r["sb1"] >= r["sb2"]:
             fault = "gear damage on the bevel pinion (input shaft): sidebands at input speed around GMF1"
         elif r["sb2"] > 2.5:
@@ -116,10 +118,14 @@ if __name__ == "__main__":
     runs = [features(*simulate("healthy", seed=s)) for s in range(5)]
     base = {k: float(np.mean([x[k] for x in runs])) for k in runs[0]}
     cases = [("healthy", 1)] + [(f, s) for f in list(WANT)[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<20}{'sev':>4}  {'health':>6}  detected")
     for f, s in cases:
         r = detect(features(*simulate(f, s, seed=99)), base)
         print(f"{f:<20}{s:>4}  {r['health']:>6}  {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

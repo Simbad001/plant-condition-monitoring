@@ -1,7 +1,7 @@
-lv_6pulse      main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
-afe            main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
-mv_liquid      main 17/17 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 27 green 21 unclear 0 wrong 0
-servo          main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
-dc_bus         main 15/15 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
+lv_6pulse      main named 14 of 16 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+afe            main named 16 of 18 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+mv_liquid      main named 14 of 16 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 27 green 21 unclear 0 wrong 0
+servo          main named 16 of 18 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
+dc_bus         main named 12 of 14 faults, 2 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 21 green 27 unclear 0 wrong 0
 
-All 5 types: main 87/87; fresh named 235/240, green 5, unclear 0; mild named 124/240; wrong (all) 0
+All 5 types: main 72/82; fresh named 235/240, green 5, unclear 0; mild named 124/240; wrong (all) 0

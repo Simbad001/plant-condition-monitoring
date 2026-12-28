@@ -10,7 +10,7 @@ camera_dirty     0.3    0.61  img    dirty or failed camera (sharpness 10 % down
 camera_dirty     1.0     0.0  img    dirty or failed camera (sharpness 28 % down on the test chart): clean the window, check focus
 thermal_drift    0.3    0.83  irT    none
 thermal_drift    1.0    0.13  irT    thermal camera drift (+3.5 K at the black body): recalibrate - mark this robot's temperature readings since the last good check
-gas_drift        0.3    0.67  gas    gas sensor drift (+9 % at the bump test): calibrate or replace the cell - gas alarms are not reliable
+gas_drift        0.3    0.67  gas    gas sensor drift (+9 % at the bump test): calibrate or replace the cell - gas alarms are not reliable (near the alert: repeat the bump test at once to confirm)
 gas_drift        1.0    0.15  gas    gas sensor drift (+23 % at the bump test): calibrate or replace the cell - gas alarms are not reliable
 docking_fault    0.3    0.73  dock   none
 docking_fault    1.0    0.03  dock   docking fault (5 failed dockings per day, position normal): clean charge contacts, check the dock alignment

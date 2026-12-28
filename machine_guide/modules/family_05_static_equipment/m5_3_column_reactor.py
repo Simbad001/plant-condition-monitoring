@@ -10,9 +10,12 @@ Feature-level simulation with noise (process historian data):
   bedp    reactor bed pressure drop normalised to flow squared / baseline
   radial  largest temperature spread across bed thermocouples at one height (K) - maldistribution
   ua      coolant heat-removal UA / baseline; runaway margin = UA / (dQgen/dT) (Semenov)
+  tcpair  largest disagreement between the two thermocouples of a redundant pair at the same bed point (K) - a drifting
+          or failed thermocouple can hide a hot spot (gap fix 27 Dec, audit item 16; drawn last, old results unchanged;
+          the wiring / signal checks of 10.1 apply to every bed thermocouple)
 Faults: tray flooding, tray fouling, tray damage, reboiler fouling, catalyst deactivation, bed plugging,
 maldistribution, cooling loss.  All values are *example* values. Simbad has no rules here; these follow process
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): cooling loss (reactor runaway), bed plugging (pressure rise)
+Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): cooling loss (reactor runaway), bed plugging (pressure rise), thermocouple disagreement (hot spot missed)
 monitoring practice (Kister for columns, Semenov / Arrhenius for reactors).
 
 Run:  python -I m5_3_column_reactor.py
@@ -20,7 +23,8 @@ Run:  python -I m5_3_column_reactor.py
 import numpy as np
 
 FAULTS = ["healthy", "tray_flooding", "tray_fouling", "tray_damage", "reboiler_fouling", "catalyst_deactivation",
-          "bed_plugging", "maldistribution", "cooling_loss"]
+          "bed_plugging", "maldistribution", "cooling_loss", "tc_fault"]
+TC_ALERT = 5.0                                                   # K between redundant thermocouples (example; scatter 0.6 K + offset)
 EA, R, T_IN, Q_GEN, UA0 = 80e3, 8.314, 573.15, 500.0, 30.0      # J/mol, J/mol/K, K, kW, kW/K (example)
 DQDT = Q_GEN * EA / (R * T_IN ** 2)                              # kW/K, slope of heat generation
 
@@ -39,7 +43,8 @@ def simulate(fault="healthy", sev=1.0, seed=0):
     bedp = g(0.03) * (1 + 1.0 * sev if is_("bed_plugging") else 1)
     radial = 3 + abs(rng.normal(0, 1.5)) + (25 * sev if is_("maldistribution") else 0)
     ua = (1 + rng.normal(0, 0.02)) * (1 - 0.5 * sev if is_("cooling_loss") else 1)
-    return dict(dpn=dpn, dpsd=dpsd, imp=imp, ureb=ureb, tneed=tneed, bedp=bedp, radial=radial, ua=ua)
+    tcpair = 1.0 + abs(rng.normal(0, 1.0)) + (20 * sev if is_("tc_fault") else 0)      # K, drawn last
+    return dict(dpn=dpn, dpsd=dpsd, imp=imp, ureb=ureb, tneed=tneed, bedp=bedp, radial=radial, ua=ua, tcpair=tcpair)
 
 
 def features(sig):
@@ -53,7 +58,7 @@ def detect(sig, base):
          "radial": 1 - 0.3 * (sig["radial"] - base["radial"]) / 8, "bed_dp": 1 - 0.3 * (r("bedp") - 1) / 0.3,
          "activity": 1 - 0.3 * (sig["tneed"] - base["tneed"]) / 5, "dp_low": 1 - 0.3 * (1 - r("dpn")) / 0.2,
          "dp_high": 1 - 0.3 * (r("dpn") - 1) / 0.2, "reboiler": 1 - 0.3 * (1 - r("ureb")) / 0.15,
-         "impurity": 1 - 0.3 * dB("imp") / 6}
+         "impurity": 1 - 0.3 * dB("imp") / 6, "tc_pair": 1 - 0.3 * (sig["tcpair"] - base["tcpair"]) / TC_ALERT}
     h = {k: float(np.clip(v, 0, 1)) for k, v in h.items()}
     health = min(h.values())
     margin = UA0 * r("ua") / DQDT                                    # > 1 stable (Semenov), design about 2
@@ -61,6 +66,11 @@ def detect(sig, base):
     if health < 0.7:
         if h["cooling"] < 0.7:
             fault = f"cooling loss (UA {r('ua'):.0%} of design, runaway margin {margin:.2f}): check coolant flow and fouling, reduce feed"
+        elif h["tc_pair"] < 0.7:
+            dt = sig["tcpair"] - base["tcpair"]
+            fault = (f"thermocouple disagreement (redundant pair {sig['tcpair']:.0f} K apart, {dt:+.0f} K vs normal): one bed "
+                     f"thermocouple drifting or failed - a hot spot can be missed; compare with neighbours, run the 10.1 checks, "
+                     f"replace" + (" (near the alert: read both again at once to confirm)" if dt < 1.5 * TC_ALERT else ""))
         elif h["dp_fluct"] < 0.7:
             fault = f"tray flooding (dp fluctuation {dB('dpsd'):+.0f} dB, dp x{r('dpn'):.2f}): reduce vapour load or reflux"
         elif h["radial"] < 0.7:
@@ -89,15 +99,20 @@ def baseline(n=5):
 
 WANT = {"healthy": "none", "tray_flooding": "tray flooding", "tray_fouling": "tray fouling", "tray_damage": "tray damage",
         "reboiler_fouling": "reboiler fouling", "catalyst_deactivation": "catalyst deactivation",
-        "bed_plugging": "bed plugging", "maldistribution": "maldistribution", "cooling_loss": "cooling loss"}
+        "bed_plugging": "bed plugging", "maldistribution": "maldistribution", "cooling_loss": "cooling loss",
+        "tc_fault": "thermocouple disagreement"}
 
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<22}{'sev':>4}  {'health':>6} {'margin':>6}  {'worst':<9} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<22}{s:>4}  {r['health']:>6} {r['margin']:>6}  {r['worst']:<9} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

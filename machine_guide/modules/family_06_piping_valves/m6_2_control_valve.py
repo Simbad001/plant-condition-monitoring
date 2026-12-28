@@ -12,7 +12,7 @@ Feature-level simulation with noise (positioner diagnostics + process data):
 Faults: stiction, packing leak, actuator air leak, positioner drift, seat leak, trim erosion, cavitation.
 Fault keys avoid the word "valve" (the re-check harness reserves it for 1.2-style plunger checks).
 All values are *example* values. Simbad has no rules here; these follow control valve diagnostics practice
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): packing leak (emissions, fire), cavitation (erosion through the body)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): packing leak (emissions, fire), cavitation (erosion through the body)
 (IEC 60534, ISO 15848, positioner signature tests).
 
 Run:  python -I m6_2_control_valve.py
@@ -89,6 +89,8 @@ def detect(sig, base, kind="globe"):
             fault = E["text"].format(20 * np.log10(sig[k] / base[k]) if E["mode"] == "ratio" else sig[k])
         elif h.get("emission", 1) < 0.7:
             fault = f"packing leak ({sig['ppm']:.0f} ppm at the stem): re-tighten to procedure or repack (low-emission packing)"
+            if sig["ppm"] - base["ppm"] < 1.5 * 100:               # safety (emissions, fire): alert = 100 ppm
+                fault += " (near the alert: repeat the sniffer measurement at once to confirm)"
         elif h.get("air", 1) < 0.7:
             fault = f"actuator air leak (air use x{sig['air'] / base['air']:.1f}): check diaphragm, tubing, positioner relay"
         elif h["stiction"] < 0.7:
@@ -99,6 +101,8 @@ def detect(sig, base, kind="globe"):
             fault = f"seat leak ({sig['closed']:.2f} % of rated flow when closed): lap or replace seat/plug at next opportunity"
         elif h["noise"] < 0.7:
             fault = f"cavitation (body noise {sig['noise'] - base['noise']:+.0f} dB): check dp against choked limit, raise back pressure or anti-cavitation trim"
+            if sig["noise"] - base["noise"] < 1.5 * 6:             # safety (body erosion): alert = 6 dB
+                fault += " (near the alert: repeat the body noise measurement at once to confirm)"
         elif h["kv"] < 0.7:
             fault = f"trim erosion (flow x{sig['kvr'] / base['kvr']:.2f} at same travel): inspect plug and seat, check cavitation and solids"
         else:
@@ -125,10 +129,14 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<18}{'sev':>4}  {'health':>6}  {'worst':<9} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<18}{s:>4}  {r['health']:>6}  {r['worst']:<9} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

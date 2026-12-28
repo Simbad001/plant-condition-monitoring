@@ -98,13 +98,14 @@ def build(only=""):
             M[mname] = Machine(lambda f, s, sd, m=m, B=B: m.detect(m.features(*m.simulate(f, s, seed=sd)), B), m.WANT, types)
     if "1.5".startswith(only) or only == "":
         Be = base_of([e.features(e.simulate("healthy", seed=x)) for x in range(5)])
+        # gap fix 27 Dec: the base machine has oil film seals; dry gas seal, integrally geared and plant air types have no seal oil
         M["1.5 centrifugal compressor"] = Machine(lambda f, s, sd: e.detect(e.features(e.simulate(f, s, seed=sd)), Be), e.WANT, {
             "inline_multistage": dict(),
-            "integrally_geared": dict(extra=[X("gear_mesh", "gear-mesh vibration", "db", 6, 18, "gear mesh wear",
+            "integrally_geared": dict(drop=["seal_oil"], extra=[X("gear_mesh", "gear-mesh vibration", "db", 6, 18, "gear mesh wear",
                                                "gear mesh wear (mesh vibration {:+.1f} dB): check bull gear, pinion and pinion bearings")]),
-            "dry_gas_seal": dict(extra=[X("gas_seal", "primary vent flow", "pct", 50, 200, "dry gas seal wear",
+            "dry_gas_seal": dict(drop=["seal_oil"], extra=[X("gas_seal", "primary vent flow", "pct", 50, 200, "dry gas seal wear",
                                           "dry gas seal wear (primary vent flow {:+.0f} %): check seal gas filtration; plan seal change")]),
-            "plant_air_intercooled": dict(extra=[X("intercooler", "stage inlet minus cooling water", "add", 5, 20, "intercooler fouling",
+            "plant_air_intercooled": dict(drop=["seal_oil"], extra=[X("intercooler", "stage inlet minus cooling water", "add", 5, 20, "intercooler fouling",
                                                    "intercooler fouling (stage inlet {:+.0f} K): clean intercooler, check water flow")]),
         })
     if "1.7".startswith(only) or only == "":
@@ -144,6 +145,11 @@ def build(only=""):
             "disc_stack_separator": dict(drop=["scroll_wear"], extra=[X("discharge", "sludge space fill after discharge", "pct", 20, 80,
                                          "bowl discharge incomplete", "bowl discharge incomplete (sludge space {:+.0f} %): check operating water and piston")]),
             "basket_peeler": dict(drop=["scroll_wear", "gearbox"]),
+            # gap fix 27 Dec (audit item 16): gas-tight decanter for solvents, inerted with nitrogen (safety-related: the
+            # 1 % O2 alert is not raised to hide scatter; the message carries the retest note)
+            "gas_tight_inerted": dict(extra=[X("inert_purge", "oxygen in the casing", "add", 1.0, 6.0, "inert purge loss",
+                                               "inert purge loss (oxygen in the casing {:+.1f} % points): check nitrogen supply, purge flow and "
+                                               "seals - stop the feed before the oxygen limit (explosion risk); near the alert repeat the O2 reading at once to confirm")]),
         })
     return M
 

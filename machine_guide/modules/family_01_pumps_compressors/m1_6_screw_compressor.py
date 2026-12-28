@@ -7,7 +7,7 @@ falls on 3x female, so radial 2x alone is ambiguous); discharge temperature, sep
 specific power separate the oil/air-circuit faults that vibration cannot see.
 
 All machine values are EXAMPLES from the guide (male 4 lobes at 2970 rpm, female 6 lobes, 75 kW,
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): cooler fouling, thermostat stuck open (high discharge temperature - oil fire risk), separator (oil carry-over)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): cooler fouling, thermostat stuck open (high discharge temperature - oil fire risk), separator (oil carry-over)
 12.5 m3/min). Bearing: angular contact, N=12, d=15 mm, D=75 mm, 40 deg (example). Limits are rules of thumb.
 
 Run:  python m1_6_screw_compressor.py      (needs numpy and scipy)
@@ -98,10 +98,16 @@ def detect(sig, base):
             fault = "coupling / motor misalignment (axial 2x)"
         elif dT > 4.5:
             fault = "high discharge temperature: cooler fouling or thermostatic valve stuck"
+            if dT < 1.5 * 4.5:                                     # safety (oil fire risk): alert = 4.5 K (T health 0.7)
+                fault += " (near the alert: repeat the discharge temperature reading at once to confirm)"
         elif dT < -4.5:
             fault = "low discharge temperature: thermostatic valve stuck open, condensate risk in oil"
+            if -dT < 1.5 * 4.5:                                    # safety: alert = 4.5 K (T health 0.7)
+                fault += " (near the alert: repeat the discharge temperature reading at once to confirm)"
         elif ddp > 0.2:
             fault = "oil separator clogged: replace element"
+            if ddp < 1.5 * 0.21:                                   # safety (oil carry-over): alert = 0.21 bar (dp health 0.7)
+                fault += " (near the alert: repeat the separator pressure-drop reading at once to confirm)"
         elif sp_rise > 3:
             fault = "specific power up with normal separator: internal wear, inlet valve not fully open or internal leak"
         else:
@@ -119,10 +125,14 @@ if __name__ == "__main__":
     runs = [features(*simulate("healthy", seed=s)) for s in range(5)]
     base = {k: float(np.mean([x[k] for x in runs])) for k in runs[0]}
     cases = [("healthy", 1)] + [(f, s) for f in list(WANT)[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"\n{'true condition':<16}{'sev':>4}  {'health':>6}  {'SP':>5}  {'T_dis':>5}  detected")
     for f, s in cases:
         r = detect(features(*simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['sp']:>5}  {r['T_dis']:>5}  {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

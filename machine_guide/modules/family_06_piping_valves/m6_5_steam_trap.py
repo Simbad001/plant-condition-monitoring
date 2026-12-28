@@ -10,7 +10,7 @@ Faults: blow-through (failed open), leaking (seat wear, partial), blocked (faile
 (return line high), undersized / overloaded (continuous discharge, condensate backs up).
 Trap types (VALVES): thermodynamic (base), inverted bucket, float and thermostatic, thermostatic, fixed orifice,
 pump-trap.  Fault keys avoid the word "valve" (the re-check harness reserves it).  All values are *example* values.
-Safety-related alerts (not raised to hide scatter; near-alert retest note where applicable): blocked trap (water hammer)
+Safety-related alerts (not raised to hide scatter; near-alert retest note added): blocked trap (water hammer)
 Simbad has no rules here; these follow steam trap survey practice (ISO 6552 terms, ISO 7841 steam loss test - verify).
 
 Run:  python -I m6_5_steam_trap.py
@@ -85,6 +85,8 @@ def detect(sig, base, kind="thermodynamic"):
         elif h["sub"] < 0.7:
             if dduty / 0.04 + dfloor / 1.5 < SPLIT:                    # quieter and discharging less: nothing gets through
                 fault = f"blocked (inlet {sig['sub']:.0f} K below saturation, trap quiet): failed closed or strainer blocked - water hammer risk; clean or replace"
+                if sig["sub"] - base["sub"] < 1.5 * 6:             # safety (water hammer): alert = 6 K subcooling rise
+                    fault += " (near the alert: repeat the inlet temperature reading at once to confirm)"
             else:
                 fault = f"undersized or overloaded (inlet {sig['sub']:.0f} K below saturation, discharging continuously): check load and trap capacity"
         elif h["floor"] < 0.7:
@@ -100,6 +102,8 @@ def detect(sig, base, kind="thermodynamic"):
                 fault = f"undersized or overloaded (discharging {sig['duty']:.0%} of the time): trap near capacity - check load"
             else:
                 fault = f"blocked (discharging only {sig['duty']:.0%} of the time): partly blocked - clean strainer"
+                if -dduty < 1.5 * 0.15:                            # safety (water hammer): alert = 0.15 duty drop
+                    fault += " (near the alert: repeat the ultrasound survey at once to confirm)"
         else:
             fault = "unclear: analyst review"
     return dict(health=round(health, 2), fault=fault, worst=min(h, key=h.get))
@@ -123,10 +127,14 @@ def faults_for(kind):
 if __name__ == "__main__":
     base = baseline()
     cases = [("healthy", 1)] + [(f, s) for f in FAULTS[1:] for s in (0.3, 1.0)]
-    ok = 0
+    ok = miss = 0; hok = False   # named faults, mild faults missed, healthy case clean
     print(f"{'true condition':<16}{'sev':>4}  {'health':>6}  {'worst':<6} detected")
     for f, s in cases:
         r = detect(features(simulate(f, s, seed=99)), base)
         print(f"{f:<16}{s:>4}  {r['health']:>6}  {r['worst']:<6} {r['fault']}")
-        ok += WANT[f] in r["fault"] or (s < 0.5 and r["fault"] == "none")
-    print(f"\n{ok}/{len(cases)} cases named correctly (a mild fault still rated healthy counts as correct)")
+        good = bool(WANT[f] in r["fault"])
+        if f == "healthy":
+            hok = good
+        else:
+            ok += good; miss += (not good) and s < 0.5 and r["fault"] == "none"
+    print(f"\nnamed {ok} of {len(cases) - 1} faults; {miss} mild faults still rated healthy; healthy case {'rated healthy' if hok else 'FALSE ALARM'}")

@@ -1,0 +1,30 @@
+tag,kind,line_no,position,chapter,watches_tag,name,location,normal_position
+HV-101A,manual_valve,CW-101,0.8,6.3,,Pump A suction isolation,,open
+HV-101B,manual_valve,CW-102,0.85,6.3,,Pump B suction isolation,,open
+NRV-101A,check_valve,CW-103,0.2,6.3,,Pump A discharge check valve,,
+HV-103A,manual_valve,CW-103,0.45,6.3,,Pump A discharge isolation,,open
+NRV-101B,check_valve,CW-104,0.2,6.3,,Pump B discharge check valve,,
+HV-103B,manual_valve,CW-104,0.45,6.3,,Pump B discharge isolation,,open
+PDT-101,instrument,CW-105,0.15,10.1,FS-101,Strainer differential pressure,field,
+PT-105,instrument,CW-105,0.4,10.1,P-101A,Pump discharge header pressure,field,
+AT-105,instrument,CW-105,0.7,10.1,,Cooling water conductivity analyser (example: left unlinked on purpose),field,
+PIC-105,instrument,,,10.1,,Discharge pressure controller,shared,
+TIC-201,instrument,,,10.1,,HX outlet temperature controller,shared,
+HV-108,manual_valve,CW-108,0.4,6.3,,Tower return isolation,,open
+HV-109,manual_valve,CW-109,0.2,6.3,,Compressor 1 cooling inlet isolation,,open
+FT-109,instrument,CW-109,0.4,10.1,CP-601,Compressor 1 cooling water flow,field,
+FCV-109,control_valve,CW-109,0.65,6.2,,Compressor 1 cooling flow valve (example: no downstream isolation on purpose),,
+FIC-109,instrument,,,10.1,,Compressor 1 cooling flow controller,shared,
+HV-401A,manual_valve,MU-401,0.2,6.3,,Make-up isolation upstream,,open
+LV-401,control_valve,MU-401,0.5,6.2,,Basin make-up level valve,,
+HV-401B,manual_valve,MU-401,0.8,6.3,,Make-up isolation downstream,,open
+LIC-401,instrument,,,10.1,,Basin level controller,shared,
+TT-601,instrument,IA-601,0.12,10.1,CP-601,Compressor 1 discharge temperature (safety),field,
+TSH-601,instrument,,,10.1,CP-601,Compressor 1 high temperature trip logic (in the SIS),plc,
+PSV-602,relief_valve,IA-601,0.3,6.4,,Compressor 1 discharge relief valve,,closed
+NRV-601,check_valve,IA-601,0.6,6.3,,Compressor 1 discharge check valve,,
+PSV-603,relief_valve,IA-602,0.3,6.4,,Compressor 2 discharge relief valve,,closed
+NRV-602,check_valve,IA-602,0.6,6.3,,Compressor 2 discharge check valve,,
+VT-601,instrument,,,10.1,CP-601,Compressor 1 vibration,field,
+VT-602,instrument,,,10.1,CP-602,Compressor 2 vibration,field,
+VSH-602,instrument,,,10.1,CP-602,Compressor 2 high vibration trip logic (example: no final element on purpose),plc,

@@ -284,7 +284,7 @@
    "x_m": 18.5,
    "y_m": 3,
    "z_m": 0,
-   "parent_tag": "",
+   "parent_tag": "E-201",
    "duty": "running",
    "consequence": 2,
    "monitoring": "online"
@@ -354,7 +354,7 @@
    "x_m": 45,
    "y_m": 4,
    "z_m": 0,
-   "parent_tag": "",
+   "parent_tag": "CT-401",
    "duty": "running",
    "consequence": 2,
    "monitoring": "online"
@@ -480,7 +480,7 @@
    "x_m": 21,
    "y_m": 30,
    "z_m": 0,
-   "parent_tag": "",
+   "parent_tag": "AIR-601",
    "duty": "running",
    "consequence": 2,
    "monitoring": "online"
@@ -943,6 +943,15 @@
    "junction_box": ""
   },
   {
+   "point_id": "TR-01-OTH",
+   "tag": "TR-01",
+   "sensor": "Other (read the catalogue text)",
+   "x_m": 31,
+   "y_m": 29,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
    "point_id": "SWG-01-TMP",
    "tag": "SWG-01",
    "sensor": "Temperature (RTD / thermocouple)",
@@ -1022,6 +1031,15 @@
    "y_m": 29,
    "z_m": 0,
    "junction_box": "PLC-01"
+  },
+  {
+   "point_id": "PLC-01-VIS",
+   "tag": "PLC-01",
+   "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 40.5,
+   "y_m": 29,
+   "z_m": 0,
+   "junction_box": ""
   },
   {
    "point_id": "VFD-101A-TMP",
@@ -2500,6 +2518,15 @@
    "junction_box": "PLC-01"
   },
   {
+   "point_id": "PSV-601-SPD",
+   "tag": "PSV-601",
+   "sensor": "Speed / position",
+   "x_m": 12,
+   "y_m": 30,
+   "z_m": 0,
+   "junction_box": "PLC-01"
+  },
+  {
    "point_id": "PSV-601-ANA",
    "tag": "PSV-601",
    "sensor": "Analyser (oil, water, gas, humidity)",
@@ -2521,6 +2548,15 @@
    "point_id": "PSV-601-VIS",
    "tag": "PSV-601",
    "sensor": "Visual inspection / NDT / test (on the walk)",
+   "x_m": 12,
+   "y_m": 30,
+   "z_m": 0,
+   "junction_box": ""
+  },
+  {
+   "point_id": "PSV-601-OTH",
+   "tag": "PSV-601",
+   "sensor": "Other (read the catalogue text)",
    "x_m": 12,
    "y_m": 30,
    "z_m": 0,
@@ -2749,5 +2785,533 @@
   "read_time_min": 2,
   "walk_only_route": false,
   "snap_m": 0.5
- }
+ },
+ "lines": [
+  {
+   "line_no": "CW-101",
+   "from_tag": "CT-401",
+   "to_tag": "P-101A",
+   "medium": "cooling water",
+   "size_DN": 250,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-102",
+   "from_tag": "CT-401",
+   "to_tag": "P-101B",
+   "medium": "cooling water",
+   "size_DN": 250,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-103",
+   "from_tag": "P-101A",
+   "to_tag": "FS-101",
+   "medium": "cooling water",
+   "size_DN": 200,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-104",
+   "from_tag": "P-101B",
+   "to_tag": "FS-101",
+   "medium": "cooling water",
+   "size_DN": 200,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-105",
+   "from_tag": "FS-101",
+   "to_tag": "E-201",
+   "medium": "cooling water",
+   "size_DN": 200,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-106",
+   "from_tag": "E-201",
+   "to_tag": "XV-201",
+   "medium": "cooling water",
+   "size_DN": 200,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-107",
+   "from_tag": "XV-201",
+   "to_tag": "TCV-201",
+   "medium": "cooling water",
+   "size_DN": 200,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-108",
+   "from_tag": "TCV-201",
+   "to_tag": "CT-401",
+   "medium": "cooling water",
+   "size_DN": 200,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-109",
+   "from_tag": "E-201",
+   "to_tag": "CP-601",
+   "medium": "closed-loop water",
+   "size_DN": 50,
+   "line_class": "C2 stainless PN16 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "CW-110",
+   "from_tag": "E-201",
+   "to_tag": "CP-602",
+   "medium": "closed-loop water",
+   "size_DN": 50,
+   "line_class": "C2 stainless PN16 (example)",
+   "insulation": "none",
+   "flow_direction": ""
+  },
+  {
+   "line_no": "MU-401",
+   "from_tag": "",
+   "to_tag": "CT-401",
+   "medium": "make-up water",
+   "size_DN": 50,
+   "line_class": "C1 carbon steel PN10 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "IA-601",
+   "from_tag": "CP-601",
+   "to_tag": "R-601",
+   "medium": "compressed air",
+   "size_DN": 80,
+   "line_class": "A1 galvanised PN16 (example)",
+   "insulation": "personnel protection (hot)",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "IA-602",
+   "from_tag": "CP-602",
+   "to_tag": "R-601",
+   "medium": "compressed air",
+   "size_DN": 80,
+   "line_class": "A1 galvanised PN16 (example)",
+   "insulation": "personnel protection (hot)",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "IA-603",
+   "from_tag": "R-601",
+   "to_tag": "AF-601",
+   "medium": "compressed air",
+   "size_DN": 80,
+   "line_class": "A1 galvanised PN16 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "IA-604",
+   "from_tag": "AF-601",
+   "to_tag": "AIR-601",
+   "medium": "compressed air",
+   "size_DN": 80,
+   "line_class": "A1 galvanised PN16 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  },
+  {
+   "line_no": "",
+   "from_tag": "R-601",
+   "to_tag": "PSV-601",
+   "medium": "compressed air",
+   "size_DN": 50,
+   "line_class": "A1 galvanised PN16 (example)",
+   "insulation": "none",
+   "flow_direction": "forward"
+  }
+ ],
+ "inline": [
+  {
+   "tag": "HV-101A",
+   "kind": "manual_valve",
+   "line_no": "CW-101",
+   "position": 0.8,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Pump A suction isolation",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "HV-101B",
+   "kind": "manual_valve",
+   "line_no": "CW-102",
+   "position": 0.85,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Pump B suction isolation",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "NRV-101A",
+   "kind": "check_valve",
+   "line_no": "CW-103",
+   "position": 0.2,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Pump A discharge check valve",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-103A",
+   "kind": "manual_valve",
+   "line_no": "CW-103",
+   "position": 0.45,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Pump A discharge isolation",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "NRV-101B",
+   "kind": "check_valve",
+   "line_no": "CW-104",
+   "position": 0.2,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Pump B discharge check valve",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-103B",
+   "kind": "manual_valve",
+   "line_no": "CW-104",
+   "position": 0.45,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Pump B discharge isolation",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "PDT-101",
+   "kind": "instrument",
+   "line_no": "CW-105",
+   "position": 0.15,
+   "chapter": "10.1",
+   "watches_tag": "FS-101",
+   "name": "Strainer differential pressure",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "PT-105",
+   "kind": "instrument",
+   "line_no": "CW-105",
+   "position": 0.4,
+   "chapter": "10.1",
+   "watches_tag": "P-101A",
+   "name": "Pump discharge header pressure",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "AT-105",
+   "kind": "instrument",
+   "line_no": "CW-105",
+   "position": 0.7,
+   "chapter": "10.1",
+   "watches_tag": "",
+   "name": "Cooling water conductivity analyser (example: left unlinked on purpose)",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "PIC-105",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "",
+   "name": "Discharge pressure controller",
+   "location": "shared",
+   "normal_position": ""
+  },
+  {
+   "tag": "TIC-201",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "",
+   "name": "HX outlet temperature controller",
+   "location": "shared",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-108",
+   "kind": "manual_valve",
+   "line_no": "CW-108",
+   "position": 0.4,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Tower return isolation",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "HV-109",
+   "kind": "manual_valve",
+   "line_no": "CW-109",
+   "position": 0.2,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Compressor 1 cooling inlet isolation",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "FT-109",
+   "kind": "instrument",
+   "line_no": "CW-109",
+   "position": 0.4,
+   "chapter": "10.1",
+   "watches_tag": "CP-601",
+   "name": "Compressor 1 cooling water flow",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "FCV-109",
+   "kind": "control_valve",
+   "line_no": "CW-109",
+   "position": 0.65,
+   "chapter": "6.2",
+   "watches_tag": "",
+   "name": "Compressor 1 cooling flow valve (example: no downstream isolation on purpose)",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "FIC-109",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "",
+   "name": "Compressor 1 cooling flow controller",
+   "location": "shared",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-401A",
+   "kind": "manual_valve",
+   "line_no": "MU-401",
+   "position": 0.2,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Make-up isolation upstream",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "LV-401",
+   "kind": "control_valve",
+   "line_no": "MU-401",
+   "position": 0.5,
+   "chapter": "6.2",
+   "watches_tag": "",
+   "name": "Basin make-up level valve",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "HV-401B",
+   "kind": "manual_valve",
+   "line_no": "MU-401",
+   "position": 0.8,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Make-up isolation downstream",
+   "location": "",
+   "normal_position": "open"
+  },
+  {
+   "tag": "LIC-401",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "",
+   "name": "Basin level controller",
+   "location": "shared",
+   "normal_position": ""
+  },
+  {
+   "tag": "TT-601",
+   "kind": "instrument",
+   "line_no": "IA-601",
+   "position": 0.12,
+   "chapter": "10.1",
+   "watches_tag": "CP-601",
+   "name": "Compressor 1 discharge temperature (safety)",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "TSH-601",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "CP-601",
+   "name": "Compressor 1 high temperature trip logic (in the SIS)",
+   "location": "plc",
+   "normal_position": ""
+  },
+  {
+   "tag": "PSV-602",
+   "kind": "relief_valve",
+   "line_no": "IA-601",
+   "position": 0.3,
+   "chapter": "6.4",
+   "watches_tag": "",
+   "name": "Compressor 1 discharge relief valve",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "NRV-601",
+   "kind": "check_valve",
+   "line_no": "IA-601",
+   "position": 0.6,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Compressor 1 discharge check valve",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "PSV-603",
+   "kind": "relief_valve",
+   "line_no": "IA-602",
+   "position": 0.3,
+   "chapter": "6.4",
+   "watches_tag": "",
+   "name": "Compressor 2 discharge relief valve",
+   "location": "",
+   "normal_position": "closed"
+  },
+  {
+   "tag": "NRV-602",
+   "kind": "check_valve",
+   "line_no": "IA-602",
+   "position": 0.6,
+   "chapter": "6.3",
+   "watches_tag": "",
+   "name": "Compressor 2 discharge check valve",
+   "location": "",
+   "normal_position": ""
+  },
+  {
+   "tag": "VT-601",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "CP-601",
+   "name": "Compressor 1 vibration",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "VT-602",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "CP-602",
+   "name": "Compressor 2 vibration",
+   "location": "field",
+   "normal_position": ""
+  },
+  {
+   "tag": "VSH-602",
+   "kind": "instrument",
+   "line_no": "",
+   "position": "",
+   "chapter": "10.1",
+   "watches_tag": "CP-602",
+   "name": "Compressor 2 high vibration trip logic (example: no final element on purpose)",
+   "location": "plc",
+   "normal_position": ""
+  }
+ ],
+ "loops": [
+  {
+   "loop_id": "LIC-401",
+   "tags": "LT-401 > LIC-401 > LV-401",
+   "type": "control",
+   "chapter": "10.2",
+   "description": "Cooling tower basin level by the make-up valve (example)"
+  },
+  {
+   "loop_id": "PIC-105",
+   "tags": "PT-105 > PIC-105 > VFD-101A",
+   "type": "control",
+   "chapter": "10.2",
+   "description": "Pump discharge pressure by drive speed (example)"
+  },
+  {
+   "loop_id": "TIC-201",
+   "tags": "TT-201 > TIC-201 > TCV-201",
+   "type": "control",
+   "chapter": "10.2",
+   "description": "HX outlet temperature by the tower return valve (example)"
+  },
+  {
+   "loop_id": "FIC-109",
+   "tags": "FT-109 > FIC-109 > FCV-109",
+   "type": "control",
+   "chapter": "10.2",
+   "description": "Compressor 1 cooling water flow (example)"
+  },
+  {
+   "loop_id": "SIF-601",
+   "tags": "TT-601 > TSH-601 > M-601",
+   "type": "safety",
+   "chapter": "10.3",
+   "description": "Compressor 1 high discharge temperature trip: stops motor M-601 (example)"
+  },
+  {
+   "loop_id": "SIF-602",
+   "tags": "VT-602 > VSH-602",
+   "type": "safety",
+   "chapter": "10.3",
+   "description": "Compressor 2 high vibration trip (example: final element missing on purpose)"
+  }
+ ],
+ "pid_layout": []
 }

@@ -10,7 +10,7 @@ high_bar         0.3     0.0  high or low commutator bar (impact once per turn a
 high_bar         1.0     0.0  high or low commutator bar (impact once per turn at the brush): measure bar-to-bar profile
 brush_wear       0.3    0.79  none
 brush_wear       1.0     0.2  brush wear rate high: check grade, spring pressure, current density, contamination
-field_short      0.3    0.69  field weak (flux estimate down): field winding shorted turns or field supply fault
+field_short      0.3    0.69  field weak (flux estimate down): field winding shorted turns or field supply fault (near the alert: repeat the field current and speed check at once to confirm)
 field_short      1.0     0.0  field weak (flux estimate down): field winding shorted turns or field supply fault
 filter           0.3    0.67  cooling air filter clogged (filter dp and armature temperature up): replace filter
 filter           1.0    0.11  cooling air filter clogged (filter dp and armature temperature up): replace filter

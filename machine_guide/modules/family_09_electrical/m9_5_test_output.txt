@@ -1,5 +1,5 @@
 true condition       sev  health  worst   detected
-healthy                1    0.91  battT   none
+healthy                1     0.9  chg     none
 battery_ageing       0.3    0.49  capf    battery ageing (capacity 9 % down, internal resistance +5 %): plan string replacement - autonomy is shrinking
 battery_ageing       1.0     0.0  capf    battery ageing (capacity 30 % down, internal resistance +15 %): plan string replacement - autonomy is shrinking
 weak_cell            0.3    0.59  vspread weak cell (block float voltage spread +41 mV, worst block resistance +8 %): exchange the block
@@ -18,6 +18,8 @@ bypass_slow          0.3    0.65  xfer    slow bypass transfer (transfer time +2
 bypass_slow          1.0     0.0  xfer    slow bypass transfer (transfer time +7.9 ms): test the static switch and its control - the load can drop out
 open_string          0.3    0.39  openc   open string (battery test current 31 % short): find the break - string fuse, breaker or a broken connector - the load is NOT backed up at the next mains loss
 open_string          1.0     0.0  openc   open string (battery test current 101 % short): find the break - string fuse, breaker or a broken connector - the load is NOT backed up at the next mains loss
+charger_fault        0.3     0.6  chg     charger voltage off (+1.6 % from the set point, overcharging): check the charger / rectifier setting, temperature compensation and voltage sensing - overcharge heats and dries the battery, undercharge sulphates it and shortens autonomy
+charger_fault        1.0     0.0  chg     charger voltage off (+4.4 % from the set point, overcharging): check the charger / rectifier setting, temperature compensation and voltage sensing - overcharge heats and dries the battery, undercharge sulphates it and shortens autonomy
 
-19/19 cases named correctly (a mild fault still rated healthy counts as correct)
+21/21 cases named correctly (a mild fault still rated healthy counts as correct)
 type names missing from their messages: none

@@ -1,38 +1,38 @@
 == 2.1 induction motor
-  tefc_squirrel_cage   main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 29 green 19 unclear 0 wrong 0
-  vfd_fed              main 21/21 | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
-  wound_rotor          main 19/19 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 29 green 18 unclear 1 wrong 0
-  ex_protected         main 21/21 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
-  submersible          main 17/17 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 25 green 22 unclear 1 wrong 0
+  tefc_squirrel_cage   main named 15 of 18 faults, 3 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 29 green 19 unclear 0 wrong 0
+  vfd_fed              main named 16 of 20 faults, 4 mild still healthy | fresh: named 45 green  3 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+  wound_rotor          main named 15 of 18 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 29 green 18 unclear 1 wrong 0
+  ex_protected         main named 17 of 20 faults, 3 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+  submersible          main named 12 of 16 faults, 4 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 25 green 22 unclear 1 wrong 0
 == 2.2 MV motor
-  caca_sleeve          main 19/19 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
-  cacw_water_cooled    main 21/21 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
-  rolling_bearing      main 19/19 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
-  ex_p_pressurised     main 21/21 | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
+  caca_sleeve          main named 14 of 18 faults, 4 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 20 green 28 unclear 0 wrong 0
+  cacw_water_cooled    main named 16 of 20 faults, 4 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 17 green 31 unclear 0 wrong 0
+  rolling_bearing      main named 13 of 18 faults, 5 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
+  ex_p_pressurised     main named 16 of 20 faults, 4 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 15 green 33 unclear 0 wrong 0
 == 2.3 synchronous motor
-  brushless_synchronous main 13/13 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 14 green 32 unclear 2 wrong 0
-  slip_ring_synchronous main 13/13 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 12 green 34 unclear 2 wrong 0
-  permanent_magnet     main  9/9  | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 16 green 32 unclear 0 wrong 0
+  brushless_synchronous main named 12 of 16 faults, 4 mild still healthy | fresh: named 42 green  6 unclear 0 wrong 0 | mild: named 17 green 30 unclear 1 wrong 0
+  slip_ring_synchronous main named 12 of 16 faults, 4 mild still healthy | fresh: named 42 green  6 unclear 0 wrong 0 | mild: named 14 green 32 unclear 2 wrong 0
+  permanent_magnet     main named  5 of 8  faults, 3 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 16 green 32 unclear 0 wrong 0
 == 2.4 DC motor
-  thyristor_fed        main 19/19 | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
-  chopper_fed          main 19/19 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
-  brushless_ec         main 11/11 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
+  thyristor_fed        main named 15 of 18 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+  chopper_fed          main named 14 of 18 faults, 4 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+  brushless_ec         main named  8 of 10 faults, 2 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
 == 2.5 steam turbine
-  condensing           main 21/21 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
-  back_pressure        main 19/19 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
-  mechanical_drive_single_stage main 21/21 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 24 green 24 unclear 0 wrong 0
+  condensing           main named 23 of 28 faults, 5 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 22 green 26 unclear 0 wrong 0
+  back_pressure        main named 21 of 26 faults, 5 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 25 green 23 unclear 0 wrong 0
+  mechanical_drive_single_stage main named 18 of 22 faults, 4 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
 == 2.6 gas turbine
-  heavy_duty           main 17/17 | fresh: named 40 green  8 unclear 0 wrong 0 | mild: named  4 green 44 unclear 0 wrong 0
-  aeroderivative       main 19/19 | fresh: named 39 green  9 unclear 0 wrong 0 | mild: named  9 green 39 unclear 0 wrong 0
-  microturbine         main 19/19 | fresh: named 39 green  9 unclear 0 wrong 0 | mild: named  9 green 39 unclear 0 wrong 0
+  heavy_duty           main named 21 of 28 faults, 7 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 13 green 35 unclear 0 wrong 0
+  aeroderivative       main named 23 of 30 faults, 7 mild still healthy | fresh: named 43 green  5 unclear 0 wrong 0 | mild: named 16 green 32 unclear 0 wrong 0
+  microturbine         main named 18 of 24 faults, 6 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 16 green 32 unclear 0 wrong 0
 == 2.7 engine
-  diesel_turbocharged  main 17/17 | fresh: named 41 green  7 unclear 0 wrong 0 | mild: named 12 green 36 unclear 0 wrong 0
-  gas_engine_spark     main 19/19 | fresh: named 39 green  9 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
-  small_genset         main 13/13 | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 11 green 37 unclear 0 wrong 0
+  diesel_turbocharged  main named 10 of 16 faults, 6 mild still healthy | fresh: named 41 green  7 unclear 0 wrong 0 | mild: named 12 green 36 unclear 0 wrong 0
+  gas_engine_spark     main named 12 of 18 faults, 6 mild still healthy | fresh: named 39 green  9 unclear 0 wrong 0 | mild: named 14 green 34 unclear 0 wrong 0
+  small_genset         main named  8 of 12 faults, 4 mild still healthy | fresh: named 44 green  4 unclear 0 wrong 0 | mild: named 11 green 37 unclear 0 wrong 0
 == 2.8 hydraulic motor
-  axial_piston         main 19/19 | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
-  radial_piston        main 21/21 | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
-  gear_motor           main 15/15 | fresh: named 47 green  0 unclear 1 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
-  orbital              main 15/15 | fresh: named 47 green  0 unclear 1 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
+  axial_piston         main named 17 of 18 faults, 1 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
+  radial_piston        main named 18 of 20 faults, 2 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 26 green 22 unclear 0 wrong 0
+  gear_motor           main named 13 of 14 faults, 1 mild still healthy | fresh: named 47 green  0 unclear 1 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
+  orbital              main named 13 of 14 faults, 1 mild still healthy | fresh: named 47 green  0 unclear 1 wrong 0 | mild: named 28 green 20 unclear 0 wrong 0
 
-TOTAL: main 496/496; fresh named 1243/1344, green 99, unclear 2; mild named 557/1344; wrong (all) 0
+TOTAL: main 415/524; fresh named 1254/1344, green 88, unclear 2; mild named 586/1344; wrong (all) 0

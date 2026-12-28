@@ -3,6 +3,7 @@ import sys, re, numpy as np
 import os, glob
 _here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [_here] + sorted(glob.glob(os.path.join(_here, 'modules', 'family_*')))
+from _fault_key import fault_key
 import m1_1_centrifugal_pump as a, m1_2_pd_pump as b, m1_3_fan as c, m1_4_axial_fan as d, m1_5_centrifugal_compressor as e, m1_6_screw_compressor as f6, m1_7_recip_compressor as g7, m1_8_vacuum_pump as h8, m1_9_agitator as i9, m1_10_decanter as j10, m2_1_induction_motor as k21, m2_2_mv_motor as l22, m2_3_synchronous_motor as m23, m2_4_dc_motor as n24, m2_5_steam_turbine as o25, m2_6_gas_turbine as p26, m2_7_engine as q27, m2_8_hydraulic_motor as r28, m3_1_rolling_bearing as s31, m3_2_plain_bearing as t32, m3_3_gearbox as u33, m3_4_planetary as v34, m3_5_worm_gearbox as w35, m3_6_coupling as x36, m3_7_belt_drive as y37, m3_8_chain_drive as z38, m3_9_spindle as z39, m4_1_shell_tube_hx as hx41, m4_2_plate_hx as hx42, m4_3_air_cooler as hx43, m4_4_cooling_tower as ct44, m4_5_boiler as bo45, m4_6_fired_heater as fh46, m5_1_pressure_vessel as pv51, m5_2_storage_tank as st52, m5_3_column_reactor as cr53, m5_4_filter_strainer as fs54, m6_1_process_piping as pp61, m6_2_control_valve as cv62, m6_3_onoff_valve as ov63, m6_4_safety_relief_valve as sr64, m6_5_steam_trap as st65, m6_6_compressed_air as ca66, m7_1_belt_conveyor as bc71, m7_2_screw_conveyor as sc72, m7_3_bucket_elevator as be73, m7_4_crane_hoist as ch74, m7_5_robot_arm as ra75, m7_5b_inspection_robot as ir75, m7_6_forklift_agv as fa76, m8_1_cnc_machine as cn81, m8_2_press as pr82, m8_3_injection_moulding as im83, m8_4_extruder as ex84, m8_5_rolls as rl85, m8_6_hydraulic_unit as hp86, m9_1_power_transformer as tr91, m9_2_switchgear as sw92, m9_3_vfd as vf93, m9_4_cables as cb94, m9_5_ups_battery as up95, m10_1_sensors as se101, m10_2_plc_dcs as pl102, m10_3_sis as si103
 
 def base_of(feats):
@@ -157,7 +158,7 @@ for name in sorted(mods) if len(sys.argv) < 2 else [n for n in sorted(mods) if n
             s = float(rng.uniform(lo, hi)); pl = int(rng.integers(0, 3))
             r = run(f, s, n0 + i, pl)
             where = (("head" if pl % 2 == 0 else "crank") + " end") if name.startswith("1.7") else f"plunger {pl + 1}"
-            good = want[f] in r["fault"] and (where in r["fault"] if "valve" in f else True)
+            good = fault_key(r["fault"], want) == f and (where in r["fault"] if "valve" in f else True)
             if good: ok += 1
             elif r["fault"] == "none" and f != "healthy": green += 1
             elif "unclear" in r["fault"]: unclear += 1
