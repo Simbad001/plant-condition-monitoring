@@ -40,6 +40,15 @@ class Rainflow(unittest.TestCase):
             got[r] = got.get(r, 0) + n
         self.assertEqual(got, {3: 0.5, 4: 1.5, 6: 0.5, 8: 1.0, 9: 0.5})
 
+    def test_astm_example_published_table(self):
+        # the same sequence in MathWorks' rainflow documentation (cites ASTM E1049-85(2017)): count, range, mean
+        published = sorted([(3, -0.5, 0.5), (4, -1, 0.5), (4, 1, 1.0), (8, 1, 0.5), (9, 0.5, 0.5), (8, 0, 0.5), (6, 1, 0.5)])
+        self.assertEqual(sorted(F.rainflow([-2, 1, -3, 5, -1, 3, -4, 4, -2])), published)
+
+    def test_tie_closes_cycle(self):
+        # four-point rule with equal ranges: 0 2 0 2 closes the inner 2..0 as a full cycle (inner <= both neighbours)
+        self.assertEqual(F.rainflow([0, 2, 0, 2]), [(2.0, 1.0, 1.0), (2.0, 1.0, 0.5)])
+
     def test_turning_points(self):
         self.assertEqual(F.turning_points([0, 1, 1, 2, 1, 1, 0, 3]), [0, 2, 0, 3])
         self.assertEqual(F.turning_points([5, 5, 5]), [5])

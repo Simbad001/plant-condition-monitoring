@@ -32,6 +32,17 @@ class Tolerances(unittest.TestCase):
         self.assertEqual(FI.hole_limits("G", 7, 100), (47.0, 12.0))      # 100 G7: +47/+12
         self.assertEqual(FI.shaft_limits("js", 6, 80), (9.5, -9.5))
 
+    def test_checked_against_free_sources(self):
+        # ISO 286-2 preview table 1 row 30..50 mm: IT5..IT11 = 11 16 25 39 62 100 160; table 3: D EI 80, E EI 50
+        self.assertEqual([FI.it_value(50, g)[0] for g in range(5, 12)], [11, 16, 25, 39, 62, 100, 160])
+        self.assertEqual(FI.hole_limits("E", 9, 60), (134.0, 60.0))
+        # supplier table (sources.md #2), 180..250 mm: g6 -15/-44, k5 +24/+4, K7 +13/-33, N7 -14/-60, P7 -33/-79
+        self.assertEqual(FI.shaft_limits("g", 6, 200), (-15.0, -44.0))
+        self.assertEqual(FI.shaft_limits("k", 5, 200), (24.0, 4.0))
+        self.assertEqual(FI.hole_limits("K", 7, 200), (13.0, -33.0))
+        self.assertEqual(FI.hole_limits("N", 7, 200), (-14.0, -60.0))
+        self.assertEqual(FI.hole_limits("P", 7, 200), (-33.0, -79.0))
+
     def test_fit_kinds(self):
         f = FI.fit(50, "H7", "g6")
         self.assertEqual((f["max_clearance"], f["min_clearance"], f["kind"]), (50.0, 9.0, "clearance"))

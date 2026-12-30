@@ -111,6 +111,14 @@ class FaultFrequencies(unittest.TestCase):
         self.assertAlmostEqual(o["FTF"], 0.39828, 4)
         self.assertAlmostEqual(2 * o["BSF"], 4.7135, 3)
 
+    def test_cwru_6203_published_factors(self):
+        # CWRU fan end 6203-2RS: BPFI 4.9469, BPFO 3.0530, FTF 0.3817, rolling element 3.9874 (= 2 x BSF)
+        o = B.fault_orders(8, 0.2656 * 25.4, 1.122 * 25.4, 0)
+        self.assertAlmostEqual(o["BPFI"], 4.9469, 3)
+        self.assertAlmostEqual(o["BPFO"], 3.0530, 3)
+        self.assertAlmostEqual(o["FTF"], 0.3817, 3)
+        self.assertAlmostEqual(2 * o["BSF"], 3.9874, 3)
+
     def test_ims_published_hz(self):
         # NASA IMS readme: at 2000 rpm BPFO 236.4, BPFI 296.9, BSF 139.9, FTF 14.8 Hz
         f = B.fault_frequencies(16, 0.331 * 25.4, 2.815 * 25.4, 15.17, 2000, 3)

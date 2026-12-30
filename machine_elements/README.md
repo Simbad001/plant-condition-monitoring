@@ -26,6 +26,8 @@ Started 30 Dec 2026.
 
 Example bearings are limited to three with public geometry: CWRU 6205 and 6203, and the NASA IMS Rexnord ZA-2115. Their values are written out in `bearings.py` with sources. Maker catalogue banks are not part of this repository.
 
+`sources/sources.md` lists the free pages the numbers were checked against on 30 Dec 2026, and what is still unchecked.
+
 ## 1. Bearing record
 
 A catalogue row becomes a record with:
@@ -58,7 +60,7 @@ All four are multiples of the shaft speed ("orders"), with the outer ring fixed.
 Hz = order x rpm/60. The search band is ±4 % by default (pick 3 to 5 %). It covers the speed error and the slip of the rolling elements.
 
 Checks:
-- CWRU 6205 lists BPFI 5.4152, BPFO 3.5848, FTF 0.39828 and 2 x BSF 4.7135. The code gives the same to 4 digits.
+- CWRU 6205 lists BPFI 5.4152, BPFO 3.5848, FTF 0.39828 and 2 x BSF 4.7135. The code gives the same to 4 digits. The CWRU 6203 (4.9469 / 3.0530 / 0.3817 / 3.9874) agrees as well.
 - The NASA IMS readme lists 236.4 / 296.9 / 139.9 / 14.8 Hz at 2000 rpm. The code gives the same to 0.1 Hz.
 
 ## 3. ISO 281 life
@@ -139,7 +141,7 @@ From Simbad `duty-life.ts`:
 
 **Rainflow** (ASTM E1049-85, four-point method):
 - Take the turning points. Close a full cycle whenever the inner range of four consecutive points is no larger than both neighbouring ranges. The points left over (the residue) count as half cycles.
-- Check: the ASTM example -2 1 -3 5 -1 3 -4 4 -2 gives ranges 3 (½), 4 (1½), 6 (½), 8 (1), 9 (½), as the standard shows.
+- Check: the ASTM example -2 1 -3 5 -1 3 -4 4 -2 gives ranges 3 (½), 4 (1½), 6 (½), 8 (1), 9 (½). That is cycle for cycle, range and mean included, the table in MathWorks' rainflow documentation, which cites ASTM E1049-85(2017).
 - It gives the same damage as the three-point method and as the `rainflow` package (ratio 1 - 8e-16; the package is only used for that one-off check).
 
 **S-N and Miner:**
@@ -170,16 +172,17 @@ From Simbad `duty-life.ts`:
 - The cruder approximation kappa^m (1 + m(m - 1) h4) is far off at m = 5 to 8, so it is not used.
 
 **What the checks showed** (seeded simulations, 2^15-2^16 samples):
-- Narrow band, lambda from the measured moments against the simulated damage ratio: within 12 % at m = 3.
+- Narrow band, lambda from the measured moments against the simulated damage ratio: within 5 % at m = 3 (the test allows 12 %).
 - On a broad-band Hermite signal with kurtosis about 6:
   - Dirlik alone gives 0.29 of rainflow at m = 5.
-  - lambda x Dirlik gives 1.4.
+  - lambda x Dirlik gives 1.36 (1.11 at m = 3, where Dirlik alone gives 0.71).
   - That is closer, but still not good enough. This is why spiky pieces go to rainflow, and lambda is only offered when no time series exists.
 - At m = 8 lambda is very sensitive to the tail. Treat it as an order of magnitude.
 
 ## Limits
 
-- ISO 281 a_ISO, nu1, a1 and eC, the ISO 286 tables, ISO 3448 and the SKF ratings in the examples are typed in from the standards and catalogues. Each one is on the verification list.
+- Checked against free sources (see `sources/sources.md`): the a1 and eC tables, the a_ISO cap and kappa clamp (Schaeffler); nu1 (NSK); all ISO 286 IT5-IT11 values and the d and e deviations (ISO 286-2 preview); f, g, k, m, n, p and K, M, N, P in five size ranges (supplier table); 6205 C and C0.
+- Still on the verification list: the a_ISO equation constants (the ISO text is paywalled and makers show only charts), the remaining shaft deviations, ISO 3448, Pu and the 6203 ratings, and the IMS roller geometry.
 - The residual-clearance formula is for steel on steel and gives no hoop stress from rotation.
 - Fatigue damage without a measured or FE transfer function is a relative index for comparing like with like, never hours.
 
