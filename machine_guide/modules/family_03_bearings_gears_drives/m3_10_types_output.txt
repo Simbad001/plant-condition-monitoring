@@ -1,0 +1,14 @@
+== 3.10 magnetic bearing
+  amb_turbo_compressor main named 33 of 36 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 36 green 11 unclear 1 wrong 0
+  amb_turbo_blower     main named 35 of 38 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 39 green  9 unclear 0 wrong 0
+  amb_chiller_compressor main named 35 of 38 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 39 green  9 unclear 0 wrong 0
+  amb_turboexpander    main named 35 of 38 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 39 green  9 unclear 0 wrong 0
+  amb_canned_pump      main named 33 of 36 faults, 3 mild still healthy | fresh: named 47 green  1 unclear 0 wrong 0 | mild: named 36 green 11 unclear 1 wrong 0
+  amb_flywheel         main named 31 of 34 faults, 3 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 40 green  8 unclear 0 wrong 0
+  amb_spindle          main named 30 of 34 faults, 4 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 38 green 10 unclear 0 wrong 0
+  hybrid_pm_amb        main named 35 of 38 faults, 3 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 39 green  9 unclear 0 wrong 0
+  passive_magnetic     main named 14 of 16 faults, 2 mild still healthy | fresh: named 46 green  2 unclear 0 wrong 0 | mild: named 36 green 11 unclear 1 wrong 0
+     WRONG bearingless_motor cooling_loss sev 0.22 -> coil overheating (coil +6.7 K at the same current, cooling normal): insulation ageing - check the bias current setting, plan an insulation test
+  bearingless_motor    main named 27 of 28 faults, 1 mild still healthy | fresh: named 48 green  0 unclear 0 wrong 0 | mild: named 40 green  7 unclear 0 wrong 1
+
+TOTAL: main 308/336; fresh named 473/480, green 7, unclear 0; mild named 382/480; wrong (all) 1

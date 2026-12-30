@@ -1,0 +1,42 @@
+healthy sensitivity peak of the loop model: 3.57 (11.1 dB)
+true condition   sev  health zone  D/Cmin  TD  worst   detected
+healthy            1    0.85    A   0.023   0  flags   none
+unbalance        0.3     0.6    A   0.033   0  d1x     unbalance
+unbalance        1.0     0.0    A   0.057   0  d1x     unbalance
+misalignment     0.3    0.19    A   0.023   0  harm    misalignment or side load (static coil current moved 0.49 A with the rotor centred, 2x x11.0): check coupling alignment and pipe forces
+misalignment     1.0     0.0    A   0.023   0  harm    misalignment or side load (static coil current moved 1.54 A with the rotor centred, 2x x35.1): check coupling alignment and pipe forces
+rub              0.3     0.0    A    0.18   0  harm    rub: 1x harmonics/sub-harmonics with backward whirl
+rub              1.0     0.0    A   0.188   0  harm    rub: 1x harmonics/sub-harmonics with backward whirl
+sensor_offset    0.3     0.5    A   0.023   0  flags   sensor offset/drift: probe-pair sum moved 12 um (the rotor really sits off-centre)
+sensor_offset    1.0     0.5    A   0.023   0  static  sensor offset/drift: probe-pair sum moved 40 um (the rotor really sits off-centre)
+sensor_noise     0.3     0.0    A   0.039   0  harm    sensor noise: probe-pair sum noisy, rotor 1x unchanged (probe, cable screen, earthing)
+sensor_noise     1.0     0.0    A   0.094   0  harm    sensor noise: probe-pair sum noisy, rotor 1x unchanged (probe, cable screen, earthing)
+sensor_dead      0.3     0.5    A   0.023   0  flags   sensor dead: X channel flat while coil currents still move (cable, probe or electronics)
+sensor_dead      1.0     0.5    A   0.023   0  flags   sensor dead: X channel flat while coil currents still move (cable, probe or electronics)
+cable_connector  0.3     0.4    A   0.023   0  flags   cable or connector fault (intermittent channel fault flags +4.0 per day): check plugs, screens and strain relief of sensor and coil cables - an open coil cable can drop the rotor
+cable_connector  1.0     0.0    A   0.023   0  flags   cable or connector fault (intermittent channel fault flags +11.0 per day): check plugs, screens and strain relief of sensor and coil cables - an open coil cable can drop the rotor
+amplifier        0.3    0.32    A   0.026   0  sens    amplifier fault: coil current does not follow the command
+amplifier        1.0     0.0    B   0.377   0  nsync   amplifier fault: coil current does not follow the command
+coil_fault       0.3     0.6    A   0.024   0  rcoil   coil fault (coil resistance -4.0 %, coil +2.1 K): shorted turns or insulation damage - measure insulation resistance, plan coil repair
+coil_fault       1.0     0.0    A   0.029   0  rcoil   coil fault (coil resistance -12.4 %, coil +5.6 K): shorted turns or insulation damage - measure insulation resistance, plan coil repair
+amp_overheat     0.3    0.57    A   0.023   0  t_amp   amplifier overheating (heatsink +5.7 K at the same load): clean the cabinet filter and fan, check the cabinet temperature
+amp_overheat     1.0     0.0    A   0.023   0  t_amp   amplifier overheating (heatsink +16.2 K at the same load): clean the cabinet filter and fan, check the cabinet temperature
+coil_overheat    0.3     0.6    A   0.023   0  t_coil  coil overheating (coil +8.1 K at the same current, cooling normal): insulation ageing - check the bias current setting, plan an insulation test
+coil_overheat    1.0     0.0    A   0.023   0  t_coil  coil overheating (coil +25.6 K at the same current, cooling normal): insulation ageing - check the bias current setting, plan an insulation test
+cooling_loss     0.3    0.75    A   0.023   0  cool    none
+cooling_loss     1.0     0.0    A   0.023   0  cool    cooling loss (bearing cooling flow 36 % down, coil +10.6 K, amplifier +5.2 K): check cooling gas or air path, filter and fan
+instability      0.3     0.0    A    0.03   0  sens    controller instability (stability margin down: sensitivity peak +82 % in the built-in test, non-synchronous peak x1.6): check controller settings, repeat the sine-sweep test
+instability      1.0     0.0    D   1.133   1  harm    controller instability: non-synchronous oscillation at 42 Hz stronger than 1x; 1 touchdown events logged - backup bearing life used; orbit zone D (Dmax/Cmin 1.133) - stop and find the cause
+surge            0.3     0.0    B   0.369   0  nsync   process surge: low-frequency axial and radial load swings (below 10 Hz)
+surge            1.0     0.0    D   1.043   4  sub     process surge: low-frequency axial and radial load swings (below 10 Hz); 4 touchdown events logged - backup bearing life used; orbit zone D (Dmax/Cmin 1.043) - stop and find the cause
+touchdown        0.3     0.5    A   0.023   2  td      touchdown events: 2 in the log with no cause in the orbit snapshot - check the event log (speed at each event, power dips, process upsets) and the drop count against the maker allowance
+touchdown        1.0     0.1    A   0.023   6  td      touchdown events: 6 in the log with no cause in the orbit snapshot - check the event log (speed at each event, power dips, process upsets) and the drop count against the maker allowance
+backup_wear      0.3    0.71    A   0.023   0  clr     none
+backup_wear      1.0    0.08    A   0.023   0  clr     backup bearing wear (standstill clearance check +62 % over commissioning): plan backup bearing exchange - a worn set may not survive the next drop
+ups_fault        0.3    0.39    A   0.023   0  ups     UPS ride-through short (hold-up test 20 % below the required time): battery or DC-link capacitors - on a power loss the rotor may drop at speed onto the backup bearings
+ups_fault        1.0     0.0    A   0.023   0  ups     UPS ride-through short (hold-up test 62 % below the required time): battery or DC-link capacitors - on a power loss the rotor may drop at speed onto the backup bearings
+thermal_growth   0.3    0.71    A   0.023   0  iz_st   none
+thermal_growth   1.0     0.0    A   0.023   0  iz_st   thermal growth or axial drift (axial static current +0.75 A at the same speed and load): check warm-up, axial sensor target and thrust balance
+
+named 33 of 36 faults; 3 mild faults still rated healthy; healthy case rated healthy
+Simulator and detector share author and assumptions: this checks the code, not field performance.

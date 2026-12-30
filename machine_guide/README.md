@@ -2,7 +2,7 @@
 
 One Python file per machine. `simulate()` makes the signals or readings for a healthy machine or a chosen fault at a severity from 0 to 1. `features()` turns them into the numbers a monitoring system would trend. `detect()` compares them with a healthy reference and returns a health value from 0 to 1 and a fault message. From 1.7 on, `baseline()` builds that reference; in 1.1 to 1.6 the caller averages a few healthy runs. Running a file on its own runs its main test.
 
-A few modules work at signal level, for example 1.1 (pump), 3.1 (rolling bearing), 3.3 and 3.4 (gearboxes): they make a waveform and compute spectra and envelopes from it. Most of the others work at feature level and simulate the trended values directly. 7.5 is split in two files, a jointed robot arm (7.5a) and a wheeled inspection robot (7.5b), so there are 64 files for 63 chapters.
+A few modules work at signal level, for example 1.1 (pump), 3.1 (rolling bearing), 3.3 and 3.4 (gearboxes): they make a waveform and compute spectra and envelopes from it. Most of the others work at feature level and simulate the trended values directly. 7.5 is split in two files, a jointed robot arm (7.5a) and a wheeled inspection robot (7.5b). Chapter 3.10 (magnetic bearings and bearingless drives) was added on 30 Dec, so there are 65 files for 64 chapters.
 
 All limits and machine data in the modules are example values unless a comment says otherwise. Anything quoted from memory is listed in `../docs/open-checks.md`.
 
@@ -26,7 +26,7 @@ The main test runs the healthy case and every fault at severity 0.3 and 1.0 with
 
 `_recheck.py` then runs 48 "fresh" cases at random severity 0.3 to 1.0 and 48 "mild" cases at 0.12 to 0.45, with other seeds than the main test. Each case ends as named (right fault), still green (no alarm), unclear, or wrong (a different fault named). Green on a mild fault is a miss, not an error; wrong is what we try to keep at zero.
 
-Saved results sit next to each module (`*_test_output.txt`, `*_types_output.txt`) and in `recheck_all_modules.txt`. Over all 64 modules the last full re-check gave 2 wrong out of 6144 cases: one mild oil-debris case on 3.4 read as uneven load sharing, and one mild tool-wear case on 8.1 read as thermal drift.
+Saved results sit next to each module (`*_test_output.txt`, `*_types_output.txt`) and in `recheck_all_modules.txt`. Over the 64 modules that existed then, the last full re-check gave 2 wrong out of 6144 cases: one mild oil-debris case on 3.4 read as uneven load sharing, and one mild tool-wear case on 8.1 read as thermal drift.
 
 ## New seeds (28 Dec)
 
@@ -34,11 +34,11 @@ The limits were tuned on seeds below about 20,000, so the results above are in-s
 
 ## Machine types
 
-From 6.1 on each module carries its own types (pipe materials, valve designs, conveyor kinds and so on). Families 1 to 5 got their types afterwards through `plant_types.py` and the `familyN_types.py` scripts, 142 types in total. A type drops the faults it cannot have and may add its own sensor and fault.
+From 6.1 on each module carries its own types (pipe materials, valve designs, conveyor kinds and so on). Families 1 to 5 got their types afterwards through `plant_types.py` and the `familyN_types.py` scripts, 142 types in total; chapter 3.10 adds 10 more in `family3_types.py`. A type drops the faults it cannot have and may add its own sensor and fault.
 
 ## Catalogue
 
-`machine-catalogue.csv` has one row per failure mode, 861 rows: early sign, sensor, example alert and alarm limits, action, standard and notes. The layout planner in `../plant_layout/platform` reads it.
+`machine-catalogue.csv` has one row per failure mode, 889 rows (28 of them for 3.10): early sign, sensor, example alert and alarm limits, action, standard and notes. The layout planner in `../plant_layout/platform` reads it.
 
 ## Chapters
 
@@ -73,6 +73,7 @@ Main test = faults named out of the faults in the main test (fixed seed, severit
 | 3.7 | Belt drive | `family_03_bearings_gears_drives/m3_7_belt_drive.py` | 7 of 12, 5 mild still healthy | 47/48 | 12/48 | 0 | 532/600 | 165/600 | 0 |
 | 3.8 | Chain drive | `family_03_bearings_gears_drives/m3_8_chain_drive.py` | 9 of 12, 3 mild still healthy | 47/48 | 18/48 | 0 | 582/600 | 227/600 | 0 |
 | 3.9 | Machine tool spindle | `family_03_bearings_gears_drives/m3_9_spindle.py` | 9 of 12, 3 mild still healthy | 45/48 | 18/48 | 0 | 528/600 | 268/600 | 0 |
+| 3.10 | Magnetic bearings and bearingless drives | `family_03_bearings_gears_drives/m3_10_magnetic_bearing.py` | 33 of 36, 3 mild still healthy | 48/48 | 36/48 (1 unclear) | 0 | not run | not run | not run |
 | 4.1 | Shell-and-tube heat exchanger | `family_04_heat_transfer/m4_1_shell_tube_hx.py` | 9 of 14, 5 mild still healthy | 42/48 | 15/48 | 0 | 623/700 | 270/700 | 1 |
 | 4.2 | Plate heat exchanger | `family_04_heat_transfer/m4_2_plate_hx.py` | 9 of 12, 3 mild still healthy | 47/48 | 22/48 | 0 | 555/600 | 318/600 | 0 |
 | 4.3 | Air cooler (fin-fan) | `family_04_heat_transfer/m4_3_air_cooler.py` | 9 of 14, 5 mild still healthy | 43/48 | 12/48 | 0 | 630/700 | 261/700 | 1 |
@@ -110,3 +111,5 @@ Main test = faults named out of the faults in the main test (fixed seed, severit
 | 10.1 | Sensors and transmitters | `family_10_instrumentation_control/m10_1_sensors.py` | 21 of 22, 1 mild still healthy | 43/48 | 32/48 | 0 | 1085/1200 | 872/1200 | 0 |
 | 10.2 | PLC and DCS hardware | `family_10_instrumentation_control/m10_2_plc_dcs.py` | 19 of 20, 1 mild still healthy | 48/48 | 28/48 | 0 | 992/1000 | 708/1000 | 0 |
 | 10.3 | Safety instrumented system | `family_10_instrumentation_control/m10_3_sis.py` | 18 of 18 | 48/48 | 39/48 | 0 | 900/900 | 788/900 | 0 |
+
+3.10 (added 30 Dec): the re-check columns come from the base type `amb_turbo_compressor` in `family3_types.py` (48 strong and 48 mild cases, the `plant_types.check` protocol), not from a `_recheck.py` run; the new-seed check has not been run. The module works from what an AMB controller already gives: rotor orbit and coil currents at 10 kHz, plus its counters, temperatures and built-in tests. Simulator and detector share the same assumptions and no real magnetic-bearing data was tested, so the score checks the code, not field performance. Types and their results: `m3_10_types_output.txt` next to the module.

@@ -1,4 +1,4 @@
-"""Family 3 machine types (retrofit, 26 Dec).  Base models are the unchanged chapter modules (3.1/3.3/3.9 use
+"""Family 3 machine types (retrofit, 26 Dec; 3.10 magnetic bearings added 30 Dec).  Base models are the unchanged chapter modules (3.1/3.3/3.9 use
 Simbad-based rules - unchanged); each type drops the faults it cannot have and adds its own sensor + fault
 (see plant_types.py).  All values are *example* values.
 
@@ -11,6 +11,7 @@ sys.path[:0] = [_here] + sorted(glob.glob(os.path.join(_here, 'modules', 'family
 from plant_types import Machine, check
 import m3_1_rolling_bearing as s31, m3_2_plain_bearing as t32, m3_3_gearbox as u33, m3_4_planetary as v34, \
     m3_5_worm_gearbox as w35, m3_6_coupling as x36, m3_7_belt_drive as y37, m3_8_chain_drive as z38, m3_9_spindle as z39
+import m3_10_magnetic_bearing as z310
 
 
 def X(fault, feat, mode, alert, step, name, text):
@@ -96,6 +97,32 @@ def build(only=""):
                                          "spindle belt slip ({:.1f} % below ratio): re-tension or replace belt")]),
             "hydrostatic_grinding": dict(drop=["bearing_damage", "lubrication"], extra=[X("hydrostatic", "pocket pressure", "drop", 10, 40, "hydrostatic bearing pressure low",
                                                   "hydrostatic bearing pressure low ({:.0f} % down): check pump, restrictors, filter")]),
+        })
+    if want("3.10"):
+        # 3.10 base = turbo compressor on active magnetic bearings (2 radial + 1 axial). The other types keep the same
+        # base model (one radial plane + axial bearing) and only drop faults they cannot have or add their own signal.
+        NO_CTRL = ["sensor_offset", "sensor_noise", "sensor_dead", "cable_connector", "amplifier", "coil_fault",
+                   "amp_overheat", "coil_overheat", "cooling_loss", "instability", "ups_fault"]
+        M["3.10 magnetic bearing"] = Machine(std(z310), z310.WANT, {
+            "amb_turbo_compressor": dict(),
+            "amb_turbo_blower": dict(extra=[X("inlet_filter", "inlet filter differential pressure", "pct", 25, 100, "inlet filter blocked",
+                                              "inlet filter blocked (filter dp {:+.0f} %): change the filter - a blocked inlet pushes the blower toward surge")]),
+            "amb_chiller_compressor": dict(extra=[X("condenser", "condenser approach temperature", "add", 1.0, 4.0, "condenser approach high",
+                                                    "condenser approach high ({:+.1f} K): clean condenser tubes, check water flow - higher lift pushes the compressor toward surge")]),
+            "amb_turboexpander": dict(extra=[X("shuttling", "axial thrust reversals per hour (axial position and current)", "add", 2, 8, "axial shuttling",
+                                               "axial shuttling ({:+.1f} thrust reversals per hour): check thrust balance, seal leakage and the axial control loop")]),
+            "amb_canned_pump": dict(drop=["surge"], extra=[X("containment", "containment shell leak detector / secondary casing pressure", "add", 0.2, 1.0, "containment shell leak",
+                                                             "containment shell leak (secondary casing {:+.2f} bar): process liquid reaches the motor and bearing space - stop and inspect the can")]),
+            "amb_flywheel": dict(drop=["surge", "misalignment"], extra=[X("vacuum", "flywheel housing pressure (vacuum)", "pct", 25, 200, "housing vacuum loss",
+                                                                          "housing vacuum loss (housing pressure {:+.0f} %): air drag heats the rotor - check the vacuum pump and seals")]),
+            "amb_spindle": dict(drop=["surge", "misalignment"], extra=[X("chatter", "non-synchronous peak in the coil current during the cut", "db", 6, 18, "chatter in the coil current",
+                                                                         "chatter in the coil current ({:+.1f} dB, not a tooth-pass multiple): change speed or cut depth - maker limits apply (ISO 14839-2 excludes spindles)")]),
+            "hybrid_pm_amb": dict(extra=[X("pm_bias", "bias current needed to hold the rotor", "pct", 10, 40, "permanent-magnet bias loss",
+                                           "permanent-magnet bias loss (static current {:+.0f} %): magnets weakening from heat or demagnetisation - check magnet temperature, plan exchange")]),
+            "passive_magnetic": dict(drop=NO_CTRL, extra=[X("pm_stiffness", "rotor natural frequency (run-up or tap test)", "drop", 3, 12, "passive bearing stiffness loss",
+                                                            "passive bearing stiffness loss (natural frequency {:.1f} % down): magnets weakening or gap grown - the critical speed moves toward running speed")]),
+            "bearingless_motor": dict(drop=["surge", "misalignment", "backup_wear", "ups_fault", "thermal_growth"], extra=[X("suspension", "suspension current at the same flow", "pct", 15, 60, "suspension current rise",
+                                                    "suspension current rise ({:+.0f} %): deposit on the impeller, gas or solids in the pump, or a side load - clean and check the process")]),
         })
     return M
 
