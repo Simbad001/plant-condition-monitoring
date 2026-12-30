@@ -48,7 +48,9 @@ def simulate(fault="healthy", sev=1.0, plunger=1, fs=10000, T=4.0, seed=1, c=CFG
             ang = np.mod(th - ph, 2 * np.pi)
             late = 0.6 * sev
             q = np.where(ang < late, 0, q)
-            start = np.where(np.diff((ang >= late) & (ang < np.pi)).astype(int) == 1)[0]
+            # rising edge only: np.diff of a boolean array is XOR and marked BOTH edges, which put a second, unphysical
+            # hammer at the end of the delivery stroke
+            start = np.where(np.diff(((ang >= late) & (ang < np.pi)).astype(int)) == 1)[0]
             imp[start] += 1.0 * sev
         if fault == "knock":                                 # crosshead clearance: impact at each stroke reversal
             ang = np.mod(th - ph, np.pi)
@@ -82,16 +84,42 @@ def templates():
     return np.array(cols).T, names
 
 
+WIN_DEG = (-6, 40)   # crank-angle window after each dead centre (EXAMPLE)
+
+
+def crank_impacts(th, env):
+    """Impact timing per crank angle: envelope averaged over 360 crank-angle bins, then for the three delivery starts
+    (top dead centres, phi_i) and the three suction starts (phi_i + 180 deg): impact energy above the median and the
+    angle of the peak. Knock sits ON both dead centres; a cavitation hammer comes late after the delivery start only."""
+    idx = np.minimum((th / (2 * np.pi) * NB).astype(int), NB - 1)
+    ce = np.bincount(idx, env, NB) / np.maximum(np.bincount(idx, minlength=NB), 1)
+    x = np.maximum(ce - np.median(ce), 0.0)
+    offs = np.arange(WIN_DEG[0], WIN_DEG[1] + 1)
+
+    def side(centres):
+        e, d = 0.0, []
+        for cdeg in centres:
+            v = np.array([x[int(round(cdeg + o)) % NB] for o in offs])
+            e += float(v.sum()); d.append(float(offs[int(np.argmax(v))]))
+        return e, float(np.mean(d))
+    tdc = [np.degrees(ph) for ph in PHI]
+    ea, da = side(tdc)
+    eb, db = side([t + 180.0 for t in tdc])
+    return ea / max(eb, 1e-12), da - db
+
+
 def features(th, p, a, flow, fs=10000, c=CFG):
     fc = c["rpm"] / 60
     hf = sosfiltfilt(butter(4, [1000, 4500], "bandpass", fs=fs, output="sos"), a)
     env = np.abs(hilbert(hf))
+    ratio_ab, delay_diff = crank_impacts(th, env)
     env -= env.mean()
     E = np.abs(np.fft.rfft(env * np.hanning(env.size)))
     fq = np.fft.rfftfreq(env.size, 1 / fs)
     at = lambda f0: float(E[(fq > f0 - 0.5) & (fq < f0 + 0.5)].max())
     return dict(avg=sync_average(th, p), eta=flow / q_theory(c), kurt=float(kurtosis(hf, fisher=False)),
-                hf=float(np.sqrt(np.mean(hf ** 2))), e3=at(3 * fc), e6=at(6 * fc))
+                hf=float(np.sqrt(np.mean(hf ** 2))), e3=at(3 * fc), e6=at(6 * fc),
+                ratio_ab=ratio_ab, delay_diff=delay_diff)
 
 
 def detect(sig, base, c=CFG):
@@ -118,7 +146,11 @@ def detect(sig, base, c=CFG):
         # e3/e6 threshold 0.10 (was 0.15, changed 26 Dec): sweep of 330 impulsive cases, done twice on fresh seeds -
         # knock stays below 0.09, mild cavitation starts at about 0.08-0.14; 0.15 called 18/180 cavitation cases knock, 0.10 called 4
         if kr > 1.5 or hr > 2:
-            fault = "cavitation / incomplete filling (check suction pressure and dampener)" if sig["e3"] > 0.10 * sig["e6"] \
+            # decide by WHERE in the crank turn the impacts are, not by the 3x/6x line ratio.
+            # Cavitation: impact energy mainly after the delivery starts (ratio_ab >= 2) or later than at the other
+            # dead centre (delay_diff >= 3 deg). Knock: equal at both dead centres, on the dead centre. Limits EXAMPLE.
+            cav = sig["ratio_ab"] >= 2.0 or sig["delay_diff"] >= 3.0
+            fault = "cavitation / incomplete filling (check suction pressure and dampener)" if cav \
                 else "crosshead or crank bearing knock"
         elif lead > 0.03:   # healthy runs give at most ~0.001
             fault = f"{names[k][0]} leak on plunger {names[k][1]}"

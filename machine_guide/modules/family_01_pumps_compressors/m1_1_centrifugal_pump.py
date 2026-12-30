@@ -110,17 +110,38 @@ def features(x, fs, c=CFG):
         bpfi=sum(amp_at(fq, E, k * f["bpfi"]) for k in (1, 2, 3)) / floor,
         bsf=sum(amp_at(fq, E, k * 2 * f["bsf"]) for k in (1, 2, 3)) / floor,   # rolling element: envelope lines at 2 x BSF
         hf_rms=float(np.sqrt(np.mean(hf ** 2))),
+        env_floor=floor,   # median envelope-spectrum level: random (cavitation) energy lifts it as much as the HF RMS
     )
 
 
-def detect(x, fs, base, c=CFG):
-    """Compare with a healthy baseline (features of a healthy run). Returns health 0..1 and the fault."""
+def suction_link(npsh_series):
+    """npsh_series: [(NPSH margin or NPSHa in m, hf_rms ratio), ...] over >= 4 operating points.
+    Returns 'confirmed' (HF rises as the margin falls), 'not linked', or None (no data / in between)."""
+    if npsh_series is None or len(npsh_series) < 4:
+        return None
+    from scipy.stats import spearmanr
+    m_, h_ = zip(*npsh_series)
+    rho = spearmanr(m_, h_).correlation
+    if rho <= -0.8 and max(h_) / max(min(h_), 1e-12) >= 1.5:
+        return "confirmed"
+    return "not linked" if rho > -0.3 else None
+
+
+def detect(x, fs, base, c=CFG, npsh_series=None):
+    """Compare with a healthy baseline (features of a healthy run). Returns health 0..1 and the fault.
+    Cavitation is NAMED only when suction data confirm it (npsh_series, see suction_link): on real bearing data
+    (CWRU) a broadband HF rise without a clear bearing comb was common, so vibration alone cannot tell the two apart."""
     ft = features(x, fs, c)
     ratio = {k: ft[k] / max(base[k], 1e-9) for k in ft}
     # health of each feature: 1 at baseline, 0 at the alarm ratio (example: x4 velocity, x8 envelope)
     alarm = dict(v_rms=4, a1x=4, a2x=4, harm=4, bpfo=8, bpfi=8, bsf=8, hf_rms=4, kurt=2)
     h = {k: float(np.clip(1 - (ratio[k] - 1) / (alarm[k] - 1), 0, 1)) for k in alarm}
     health = min(h.values())
+    # random share of the HF rise: bearing impacts lift the HF RMS more than the
+    # envelope floor (simulation 0.4-0.9), random cavitation noise lifts both about equally (1.2-1.3). Limit 1.0 = EXAMPLE.
+    rnd = ratio.get("env_floor", 1.0) / max(ratio["hf_rms"], 1e-9)
+    broadband = ratio["hf_rms"] > 1.9 and rnd >= 1.0
+    link = suction_link(npsh_series) if broadband else None
     fault = "none"
     if health < 0.7:
         # naming thresholds sit where each feature's health reaches 0.7 (yellow), so a yellow light always gets a name
@@ -131,10 +152,17 @@ def detect(x, fs, base, c=CFG):
             fault = "inner race bearing defect"
         elif ratio["bsf"] > 3:
             fault = "rolling element bearing defect (ball or roller; envelope at 2 x BSF)"
-        elif ratio["hf_rms"] > 1.9 and ratio["bpfo"] < 3 and ratio["bpfi"] < 3 and ratio["bsf"] < 3:
+        elif broadband and ratio["bpfo"] < 3 and ratio["bpfi"] < 3 and ratio["bsf"] < 3:
             # cavitation is random broadband noise: only when no bearing defect tone is present (27 Dec fix:
-            # ball damage used to be read as cavitation because no BSF check existed)
-            fault = "cavitation (check suction pressure)"
+            # ball damage used to be read as cavitation because no BSF check existed); named only with suction data
+            if link == "confirmed":
+                fault = "cavitation (HF rises as the NPSH margin falls)"
+            elif link == "not linked":
+                fault = "broadband HF rise not linked to suction (HF does not follow NPSH margin): check bearing, rubbing, flow noise"
+            else:
+                fault = "unclear: HF rise without bearing comb - cavitation or bearing damage (check suction pressure and bearing)"
+        elif ratio["hf_rms"] > 1.9 and ratio["bpfo"] < 3 and ratio["bpfi"] < 3 and ratio["bsf"] < 3:
+            fault = "unclear: HF rise is not random and has no bearing comb (analyst review)"
         elif ratio["harm"] > 1.9 and ratio["harm"] > ratio["a1x"]:
             fault = "mechanical looseness"
         elif ratio["a2x"] > 1.9 and ratio["a2x"] > ratio["a1x"]:
@@ -146,6 +174,8 @@ def detect(x, fs, base, c=CFG):
             cand = {"unbalance": ratio["a1x"], "misalignment": ratio["a2x"], "mechanical looseness": ratio["harm"]}
             best = max(cand, key=cand.get)
             fault = f"early {best} (low confidence)" if cand[best] > 1.5 else "unclear: analyst review"
+    if health < 0.7 and "bearing defect" in fault and link == "confirmed":
+        fault += "; cavitation (HF rises as the NPSH margin falls)"
     zone = "A" if ft["v_rms"] <= 2.5 else "B" if ft["v_rms"] <= 4.0 else "C" if ft["v_rms"] <= 6.6 else "D"
     return dict(health=round(health, 2), fault=fault, iso_zone_example=zone, v_rms=round(ft["v_rms"], 2),
                 worst_feature=min(h, key=h.get))
@@ -167,7 +197,7 @@ if __name__ == "__main__":
         want = {"healthy": "none", "unbalance": "unbalance", "misalignment": "misalignment", "looseness": "looseness",
                 "outer_race": "outer race", "inner_race": "inner race", "rolling_element": "rolling element",
                 "cavitation": "cavitation"}[fl]
-        good = bool(want in r["fault"])
+        good = bool(want in r["fault"]) and not r["fault"].startswith("unclear")   # "unclear: cavitation or bearing" is not a name
         if fl == "healthy":
             hok = good
         else:
