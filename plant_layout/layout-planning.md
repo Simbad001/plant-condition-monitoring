@@ -2,7 +2,7 @@
 
 Why a layout: where machines sit and how they connect decides sensor and cable routes, inspection walk routes, which failures spread to neighbours, and routes for an inspection robot (module 7.5b). We keep the layout as our own plain data, linked to the 64 chapters and to `machine-catalogue.csv`, so any drawing tool can be used on top of it. The planner in `platform/` reads and writes this format.
 
-Some ideas in the planner (control function blocks and an operator mimic screen) came from SimuLacrum Community Edition, a DCS simulator a colleague pointed us to. No code from it is used.
+Some ideas in the planner (control function blocks and an operator mimic screen) came from an existing control-system simulator. No code from it is used.
 
 ## 1. Established free alternatives (all checked on GitHub on 27 Dec 2026)
 
