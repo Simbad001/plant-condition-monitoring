@@ -304,3 +304,10 @@ grant execute on function pm_create_plant(text,jsonb), pm_save_plan(uuid,jsonb,i
 -- how often each diagnosis was right
 create view pm_diagnosis_quality with (security_invoker = true) as
   select plant_id, diagnosis, count(*) as cases, count(*) filter (where lower(found) = lower(diagnosis)) as confirmed from pm_cases where status = 'closed' group by plant_id, diagnosis;
+
+-- indexes on foreign keys the database advisor flagged (same names as the live migration 0002, 29 Dec 2026)
+create index pm_outbox_case_id_idx on pm_outbox (case_id);
+create index pm_outbox_user_id_idx on pm_outbox (user_id);
+create index pm_photos_case_id_plant_id_idx on pm_photos (case_id, plant_id);
+create index pm_photos_user_id_idx on pm_photos (user_id);
+create index pm_readings_signal_id_plant_id_idx on pm_readings (signal_id, plant_id);
