@@ -197,7 +197,7 @@ SETTINGS = {
     'snap_m': 0.5,
 }
 
-# Function-block rules (SimuLacrum idea), EXAMPLE only.
+# Function-block rules, EXAMPLE only.
 RULES = {
     'P-101A': {
         'enabled': True, 'join': 'AND', 'out': 'trip',
