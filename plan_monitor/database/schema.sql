@@ -311,3 +311,41 @@ create index pm_outbox_user_id_idx on pm_outbox (user_id);
 create index pm_photos_case_id_plant_id_idx on pm_photos (case_id, plant_id);
 create index pm_photos_user_id_idx on pm_photos (user_id);
 create index pm_readings_signal_id_plant_id_idx on pm_readings (signal_id, plant_id);
+
+-- bearing bank (30 Dec 2026): sizes, load ratings and defect-frequency factors, one row per bearing.
+-- Columns match the bank CSV, so it loads with the table editor's CSV import. Catalogue values belong to the
+-- makers: signed-in users may read, nobody may write through the API, visitors without login see nothing.
+create table pm_bearings (
+  bearing_id text primary key, designation text not null, base_designation text, manufacturer text, bearing_type text,
+  series text, variant text, seal_shield text,
+  d_mm float8, "D_mm" float8, "B_mm" float8, "T_mm" float8, r_min_mm float8, "C_kN" float8, "C0_kN" float8, "Pu_kN" float8,
+  n_ref_rpm float8, n_lim_rpm float8, n_grease_rpm float8, n_oil_rpm float8, mass_kg float8,
+  z int, dw_mm float8, dm_mm float8, contact_angle_deg float8, rows int,           -- z = rolling elements per row
+  geometry_kind text, geometry_source text, geometry_uncertainty text,              -- published | published_factors | cross_ref | estimated
+  ftf float8, bpfo float8, bpfi float8, bsf float8, bsf_2x float8, gamma float8,     -- multiples of shaft speed, outer ring fixed
+  source text, publisher text, source_location text, source_url text, source_kind text, license text,
+  redistribution_allowed boolean not null default false, verification_status text, notes text,
+  check (d_mm is null or "D_mm" is null or d_mm < "D_mm"),
+  check (z is null or z > 0)
+);
+create index pm_bearings_designation_idx on pm_bearings (upper(designation));
+create index pm_bearings_base_idx on pm_bearings (upper(base_designation));
+create index pm_bearings_size_idx on pm_bearings (d_mm, "D_mm");
+alter table pm_bearings enable row level security;
+revoke all on pm_bearings from anon;
+create policy r on pm_bearings for select to authenticated using (true);
+
+-- defect frequencies in Hz for a designation at a shaft speed; published geometry first
+create function pm_bearing_frequencies(p_designation text, p_rpm float8)
+returns table (bearing_id text, designation text, manufacturer text, geometry_kind text, geometry_uncertainty text,
+  fr_hz float8, ftf_hz float8, bpfo_hz float8, bpfi_hz float8, bsf_hz float8, bsf_2x_hz float8, z int)
+language sql stable security invoker set search_path = public as $$
+  select b.bearing_id, b.designation, b.manufacturer, b.geometry_kind, b.geometry_uncertainty, p_rpm / 60,
+         b.ftf * p_rpm / 60, b.bpfo * p_rpm / 60, b.bpfi * p_rpm / 60, b.bsf * p_rpm / 60, b.bsf_2x * p_rpm / 60, b.z
+  from pm_bearings b
+  where b.z is not null and p_rpm > 0
+    and (upper(b.designation) = upper(trim(p_designation)) or upper(b.base_designation) = upper(trim(p_designation)))
+  order by case b.geometry_kind when 'published' then 0 when 'published_factors' then 1 when 'cross_ref' then 2 else 3 end, b.manufacturer, b.bearing_id;
+$$;
+revoke all on function pm_bearing_frequencies(text, float8) from public, anon;
+grant execute on function pm_bearing_frequencies(text, float8) to authenticated;
