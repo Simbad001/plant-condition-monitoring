@@ -22,3 +22,6 @@ node_modules/
 *.tdms
 *.pdf
 data/
+
+# signal_tools reference PDFs without a licence: keep local, link in sources.md
+signal_tools/sources/*.pdf

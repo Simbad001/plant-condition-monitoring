@@ -30,10 +30,10 @@ class Spectrum(unittest.TestCase):
             s = S.amplitude_spectrum(sine(8192, 8192, 1.7, hz), 8192, "flattop")
             self.assertLess(abs(max(s["amp"]) - 1.7) / 1.7, 0.01, hz)
 
-    def test_hann_half_bin_loss_matches_harris(self):
-        # Harris (1978), Table 1: Hann scalloping loss 1.42 dB, i.e. a sine half a bin off reads 10^(-1.42/20) = 0.849
+    def test_hann_half_bin_loss_matches_heinzel(self):
+        # Heinzel et al. (2002), Table 2, Hanning flatness -1.4236 dB: a sine half a bin off reads 10^(-1.4236/20) = 0.84883
         s = S.amplitude_spectrum(sine(8192, 8192, 1.0, 100.5), 8192)
-        self.assertAlmostEqual(max(s["amp"]), 10 ** (-1.42 / 20), delta=0.002)
+        self.assertAlmostEqual(max(s["amp"]), 10 ** (-1.4236 / 20), delta=1e-4)
 
     def test_against_numpy_and_scipy_windows(self):
         x = np.array(S.synth(dict(fs=1000, n=1000, parts=[dict(type="sine", amp=1.0, hz=50.0), dict(type="noise", amp=0.2, seed=11)])))

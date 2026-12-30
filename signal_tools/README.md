@@ -36,7 +36,7 @@ PlantPulse twins: `spectrum.ts` (reuses the FFT in `signals.ts`), `baseline.ts`,
 - **mean square** of bin k = 2 |X[k]|^2 / (nfft S2). Summing it over a band gives the band RMS squared (Parseval's
   theorem, with the window's power taken out).
 - Windows (periodic form, i = 0 .. n-1, x = 2 pi i / n):
-  - Hann: w = 0.5 - 0.5 cos x. Good for finding lines. A sine half a bin off reads 15 % low (1.42 dB, Harris 1978).
+  - Hann: w = 0.5 - 0.5 cos x. Good for finding lines. A sine half a bin off reads 15 % low (1.4236 dB, Heinzel et al. 2002 Table 2; Harris 1978 rounds it to 1.42 dB).
   - Flat-top: w = a0 - a1 cos x + a2 cos 2x - a3 cos 3x + a4 cos 4x with a = 0.21557895, 0.41663158, 0.277263158,
     0.083578947, 0.006947368. Reads a sine at any frequency within about 0.11 % (worst case, half a bin off), but its lines are wide.
   - rect: w = 1 (only for checks).
@@ -135,7 +135,7 @@ plain words (what ratio, dB, crest, kurtosis and the noise-floor ratio mean).
 |---|---|---|
 | sine amplitude | 2.5 at 100 Hz, Hann, on a bin | 2.5 (exact to 1e-9); task asked for 1 % |
 | sine between bins | 1.7 at 123.4, 200.5, 777.77 Hz, flat-top; sweep over a whole bin | within 0.01 % at those three; worst 0.11 % half a bin off |
-| Hann half-bin loss | sine at 100.5 Hz | 0.8488; Harris (1978) Table 1 gives 1.42 dB = 0.849 |
+| Hann half-bin loss | sine at 100.5 Hz | 0.84883; Heinzel et al. (2002) Table 2 gives -1.4236 dB = 0.84883 (Harris 1978: 1.42 dB) |
 | amplitude scaling | against numpy.fft.rfft with scipy's hann / flattop windows | equal to 1e-9 |
 | band RMS | against scipy.signal.periodogram (density x df), 3 bands | equal to 1e-9 |
 | Parseval | rect window, full band vs time-domain RMS | equal to 1e-12 |
@@ -166,6 +166,9 @@ JSON and its TypeScript copy.
 
 ## Sources
 
+- G. Heinzel, A. Rüdiger, R. Schilling, "Spectrum and spectral density estimation by the DFT, including a
+  comprehensive list of window functions and some new flat-top windows", MPI für Gravitationsphysik, 2002, Table 2 and
+  Eq. (21). Details of every fetched source and what it checked: `sources/sources.md`.
 - F. J. Harris, "On the use of windows for harmonic analysis with the discrete Fourier transform", Proc. IEEE 66(1),
   1978, Table 1 (Hann scalloping loss 1.42 dB, noise bandwidth 1.5 bins).
 - Flat-top coefficients: SciPy `scipy.signal.windows.flattop` documentation (same as Matlab `flattopwin`).
