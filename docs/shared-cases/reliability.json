@@ -1,0 +1,2721 @@
+{
+ "about": "Reliability tools: shared cases for reliability/reliability.py and PlantPulse src/monitoring/reliability.ts. 'cases' must match to 1e-6 relative in both languages; 'references' are independent values with their tolerance and source; 'monteCarlo' must land within tol (relative) of the analytic value.",
+ "cases": [
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    []
+   ],
+   "expect": {
+    "beta": 2.485978054141153,
+    "eta": 8659.711028907608,
+    "r2": 0.9896148675526542,
+    "failures": 5,
+    "suspensions": 0,
+    "method": "rank regression"
+   },
+   "why": "Simbad duty-life test set, no suspensions"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    [
+     15000,
+     15000,
+     15000
+    ]
+   ],
+   "expect": {
+    "beta": 2.085701840389281,
+    "eta": 12181.56868210379,
+    "r2": 0.969841584891588,
+    "failures": 5,
+    "suspensions": 3,
+    "method": "rank regression"
+   },
+   "why": "same with three holders still running at 15,000 h"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     1500,
+     2300,
+     3100,
+     4800,
+     6200,
+     8000
+    ],
+    [
+     2000,
+     5000,
+     7000
+    ]
+   ],
+   "expect": {
+    "beta": 1.6860787299746087,
+    "eta": 6220.113641838659,
+    "r2": 0.9786323768679185,
+    "failures": 6,
+    "suspensions": 3,
+    "method": "rank regression"
+   },
+   "why": "mixed failures and suspensions"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     2410.552443057,
+     3839.957436523622,
+     4955.507916466829,
+     5952.927405490957,
+     6902.725141213092,
+     7845.947656045578,
+     8816.066570588533,
+     9849.537876951275,
+     10997.107133063733,
+     12346.840484920454,
+     14096.340736335866,
+     16953.971265015527
+    ],
+    []
+   ],
+   "expect": {
+    "beta": 2.0,
+    "eta": 9999.99999999999,
+    "r2": 1.0,
+    "failures": 12,
+    "suspensions": 0,
+    "method": "rank regression"
+   },
+   "why": "lives placed exactly on Bernard ranks of beta 2, eta 10,000"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     17.88,
+     28.92,
+     33.0,
+     41.52,
+     42.12,
+     45.6,
+     48.48,
+     51.84,
+     51.96,
+     54.12,
+     55.56,
+     67.8,
+     68.64,
+     68.64,
+     68.88,
+     84.12,
+     93.12,
+     98.64,
+     105.12,
+     105.84,
+     127.92,
+     128.04,
+     173.4
+    ],
+    []
+   ],
+   "expect": {
+    "beta": 2.102058875194621,
+    "eta": 81.87833405163153,
+    "loglik": -113.69129093232014,
+    "failures": 23,
+    "suspensions": 0,
+    "method": "maximum likelihood"
+   },
+   "why": "Lieblein-Zelen 23 ball bearings (millions of revolutions)"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    [
+     15000,
+     15000,
+     15000
+    ]
+   ],
+   "expect": {
+    "beta": 1.7808453901173225,
+    "eta": 14353.441852155958,
+    "loglik": -52.71706065937179,
+    "failures": 5,
+    "suspensions": 3,
+    "method": "maximum likelihood"
+   },
+   "why": "MLE with suspensions"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     1500,
+     2300,
+     3100,
+     4800,
+     6200,
+     8000
+    ],
+    [
+     2000,
+     5000,
+     7000
+    ]
+   ],
+   "expect": {
+    "beta": 2.059983281730137,
+    "eta": 6061.5998802359845,
+    "loglik": -57.06976456761788,
+    "failures": 6,
+    "suspensions": 3,
+    "method": "maximum likelihood"
+   },
+   "why": "MLE with suspensions"
+  },
+  {
+   "fn": "weibullSummary",
+   "args": [
+    1.5,
+    89600.0
+   ],
+   "expect": {
+    "b10": 19987.56709706777,
+    "b50": 70176.49128220876,
+    "mttf": 80885.97824840366
+   },
+   "why": "B10, B50, MTTF of one Weibull"
+  },
+  {
+   "fn": "etaFromB10",
+   "args": [
+    20000,
+    1.5
+   ],
+   "expect": 89655.73405193927,
+   "why": "bearing B10 20,000 h, beta 1.5"
+  },
+  {
+   "fn": "machineStats",
+   "args": [
+    [
+     {
+      "machine": "P-101",
+      "failed_at": "2026-01-10T06:00:00Z",
+      "restored_at": "2026-01-10T14:00:00Z"
+     },
+     {
+      "machine": "P-101",
+      "failed_at": "2026-03-01T00:00:00Z",
+      "restored_at": "2026-03-02T00:00:00Z"
+     },
+     {
+      "machine": "P-101",
+      "failed_at": "2026-06-15T12:00:00Z",
+      "restored_at": "2026-06-15T16:00:00Z"
+     },
+     {
+      "machine": "K-201",
+      "failed_at": "2026-02-01T00:00:00Z",
+      "restored_at": "2026-02-03T00:00:00Z"
+     },
+     {
+      "machine": "K-201",
+      "failed_at": "2026-12-31T20:00:00Z",
+      "restored_at": "2027-01-01T08:00:00Z"
+     },
+     {
+      "machine": "K-201",
+      "failed_at": "2026-11-01T00:00:00Z",
+      "restored_at": null
+     }
+    ],
+    "2026-01-01T00:00:00Z",
+    "2027-01-01T00:00:00Z"
+   ],
+   "expect": [
+    {
+     "machine": "K-201",
+     "failures": 2,
+     "openCases": 1,
+     "uptime": 8708.0,
+     "mtbf": 4354.0,
+     "mttr": 30.0,
+     "failureRate": 0.00022967386311437759,
+     "availability": 0.9931569343065694
+    },
+    {
+     "machine": "P-101",
+     "failures": 3,
+     "openCases": 0,
+     "uptime": 8724.0,
+     "mtbf": 2908.0,
+     "mttr": 12.0,
+     "failureRate": 0.000343878954607978,
+     "availability": 0.9958904109589041
+    }
+   ],
+   "why": "year 2026, one open case, one repair past the year end"
+  },
+  {
+   "fn": "series",
+   "args": [
+    [
+     0.99,
+     0.98,
+     0.995
+    ]
+   ],
+   "expect": 0.9653489999999999,
+   "why": "series"
+  },
+  {
+   "fn": "parallel",
+   "args": [
+    [
+     0.9,
+     0.8
+    ]
+   ],
+   "expect": 0.98,
+   "why": "parallel"
+  },
+  {
+   "fn": "kOfNIdentical",
+   "args": [
+    2,
+    3,
+    0.9
+   ],
+   "expect": 0.9720000000000001,
+   "why": "2 out of 3"
+  },
+  {
+   "fn": "kOfN",
+   "args": [
+    2,
+    [
+     0.9,
+     0.8,
+     0.95
+    ]
+   ],
+   "expect": 0.9670000000000001,
+   "why": "2 out of 3, different units"
+  },
+  {
+   "fn": "standbyExp",
+   "args": [
+    0.001,
+    0.001,
+    1000,
+    0.9,
+    0.0
+   ],
+   "expect": 0.6989709382257405,
+   "why": "cold standby, equal rates"
+  },
+  {
+   "fn": "standbyExp",
+   "args": [
+    0.001,
+    0.002,
+    700,
+    0.9,
+    0.3
+   ],
+   "expect": 0.6758716728246337,
+   "why": "warm standby"
+  },
+  {
+   "fn": "standbyExp",
+   "args": [
+    0.001,
+    0.002,
+    700,
+    0.9,
+    1.0
+   ],
+   "expect": 0.6083117859111715,
+   "why": "hot standby"
+  },
+  {
+   "fn": "betaFactor",
+   "args": [
+    1,
+    2,
+    0.01,
+    0.1
+   ],
+   "expect": {
+    "availability": 0.998919081,
+    "unavailability": 0.001080918999999958,
+    "independentOnly": 9.999999999998899e-05
+   },
+   "why": "1oo2 with 10 % common cause"
+  },
+  {
+   "fn": "betaFactor",
+   "args": [
+    2,
+    3,
+    0.02,
+    0.05
+   ],
+   "expect": {
+    "availability": 0.997931787282,
+    "unavailability": 0.002068212717999951,
+    "independentOnly": 0.0011840000000000739
+   },
+   "why": "2oo3 with 5 % common cause"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "b10": 6004.251866130857,
+    "b50": 22364.933547354303,
+    "mttf": 25735.647755088514,
+    "t": 6004.251866130857,
+    "r": 0.9000000000000025,
+    "shares": {
+     "t": 6004.251866130857,
+     "units": [
+      {
+       "name": "bearing",
+       "share": 0.17514764120384538
+      },
+      {
+       "name": "bearing",
+       "share": 0.17514764120384538
+      },
+      {
+       "name": "bearing",
+       "share": 0.17514764120384538
+      },
+      {
+       "name": "bearing",
+       "share": 0.17514764120384538
+      },
+      {
+       "name": "gear",
+       "share": 0.015491981131282374
+      },
+      {
+       "name": "seal",
+       "share": 0.28391745405333607
+      }
+     ],
+     "groups": {
+      "bearing": 0.7005905648153815,
+      "gear": 0.015491981131282374,
+      "seal": 0.28391745405333607
+     }
+    }
+   },
+   "why": "worked example: 4 bearings + gear + seal in series"
+  },
+  {
+   "fn": "bLifeNode",
+   "args": [
+    {
+     "type": "parallel",
+     "children": [
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      },
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      }
+     ]
+    },
+    0.1
+   ],
+   "expect": 14783.853684764821,
+   "why": "two trains in parallel, B10"
+  },
+  {
+   "fn": "redundancyGain",
+   "args": [
+    {
+     "type": "parallel",
+     "children": [
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      },
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "withRedundancy": {
+     "b10": 14783.853684764821,
+     "mttf": 35379.09984661581
+    },
+    "withoutRedundancy": {
+     "b10": 6004.251866130857,
+     "mttf": 25735.647755088514
+    },
+    "b10Gain": 2.4622307681925317,
+    "mttfGain": 1.374711846513386
+   },
+   "why": "two trains vs one"
+  },
+  {
+   "fn": "rel",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    },
+    5000
+   ],
+   "expect": 0.9217744472469059,
+   "why": "new train survives 5,000 h"
+  },
+  {
+   "fn": "conditional",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    },
+    10000,
+    5000
+   ],
+   "expect": 0.842733663745321,
+   "why": "train at 10,000 h survives 5,000 h more"
+  },
+  {
+   "fn": "remainingLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    },
+    10000
+   ],
+   "expect": {
+    "age": 10000,
+    "mean": 20595.816464186588,
+    "median": 16927.90067477571,
+    "b10": 3185.3394673512084
+   },
+   "why": "remaining life of a train at 10,000 h"
+  },
+  {
+   "fn": "rel",
+   "args": [
+    {
+     "type": "standby",
+     "switch": 0.9,
+     "dormant": 0.0,
+     "children": [
+      {
+       "type": "weibull",
+       "name": "pump A",
+       "beta": 1.0,
+       "eta": 1000
+      },
+      {
+       "type": "weibull",
+       "name": "pump B",
+       "beta": 1.0,
+       "eta": 1000
+      }
+     ]
+    },
+    1000
+   ],
+   "expect": 0.6989711487280853,
+   "why": "cold standby of two exponential pumps"
+  },
+  {
+   "fn": "rel",
+   "args": [
+    {
+     "type": "standby",
+     "switch": 0.95,
+     "dormant": 0.3,
+     "children": [
+      {
+       "type": "weibull",
+       "name": "motor A",
+       "beta": 2.0,
+       "eta": 8000
+      },
+      {
+       "type": "weibull",
+       "name": "motor B",
+       "beta": 2.0,
+       "eta": 8000
+      }
+     ]
+    },
+    6000
+   ],
+   "expect": 0.9091187179701263,
+   "why": "warm standby, Weibull motors"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "kofn",
+       "k": 2,
+       "children": [
+        {
+         "type": "weibull",
+         "name": "fan 1",
+         "beta": 1.8,
+         "eta": 30000
+        },
+        {
+         "type": "weibull",
+         "name": "fan 2",
+         "beta": 1.8,
+         "eta": 30000
+        },
+        {
+         "type": "weibull",
+         "name": "fan 3",
+         "beta": 1.8,
+         "eta": 30000
+        }
+       ]
+      },
+      {
+       "type": "weibull",
+       "name": "drive",
+       "beta": 3.0,
+       "eta": 50000
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "b10": 12266.496251540724,
+    "b50": 23126.365516872145,
+    "mttf": 23874.549649900317,
+    "t": 12266.496251540724,
+    "r": 0.8999999999999961,
+    "shares": {
+     "t": 12266.496251540724,
+     "units": [
+      {
+       "name": "fan 1",
+       "share": 0.2887904636314143
+      },
+      {
+       "name": "fan 2",
+       "share": 0.2887904636314143
+      },
+      {
+       "name": "fan 3",
+       "share": 0.2887904636314143
+      },
+      {
+       "name": "drive",
+       "share": 0.1336286091057572
+      }
+     ],
+     "groups": {
+      "fan 1": 0.2887904636314143,
+      "fan 2": 0.2887904636314143,
+      "fan 3": 0.2887904636314143,
+      "drive": 0.1336286091057572
+     }
+    }
+   },
+   "why": "2-of-3 fans in series with a drive"
+  },
+  {
+   "fn": "hazardShares",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "kofn",
+       "k": 2,
+       "children": [
+        {
+         "type": "weibull",
+         "name": "fan 1",
+         "beta": 1.8,
+         "eta": 30000
+        },
+        {
+         "type": "weibull",
+         "name": "fan 2",
+         "beta": 1.8,
+         "eta": 30000
+        },
+        {
+         "type": "weibull",
+         "name": "fan 3",
+         "beta": 1.8,
+         "eta": 30000
+        }
+       ]
+      },
+      {
+       "type": "weibull",
+       "name": "drive",
+       "beta": 3.0,
+       "eta": 50000
+      }
+     ]
+    },
+    20000
+   ],
+   "expect": {
+    "t": 20000,
+    "units": [
+     {
+      "name": "fan 1",
+      "share": 0.2848486620170093
+     },
+     {
+      "name": "fan 2",
+      "share": 0.2848486620170093
+     },
+     {
+      "name": "fan 3",
+      "share": 0.2848486620170093
+     },
+     {
+      "name": "drive",
+      "share": 0.145454013948972
+     }
+    ],
+    "groups": {
+     "fan 1": 0.2848486620170093,
+     "fan 2": 0.2848486620170093,
+     "fan 3": 0.2848486620170093,
+     "drive": 0.145454013948972
+    }
+   },
+   "why": "hazard shares in a 2-of-3 + series tree"
+  },
+  {
+   "fn": "trendRul",
+   "args": [
+    [
+     {
+      "t": 0,
+      "v": 0.203
+     },
+     {
+      "t": 10,
+      "v": 0.29800000000000004
+     },
+     {
+      "t": 20,
+      "v": 0.404
+     },
+     {
+      "t": 30,
+      "v": 0.499
+     },
+     {
+      "t": 40,
+      "v": 0.6000000000000001
+     },
+     {
+      "t": 50,
+      "v": 0.702
+     }
+    ],
+    1.0
+   ],
+   "expect": {
+    "slope": 0.009988571428571428,
+    "r2": 0.9998409680659953,
+    "rul": 29.962814645308924,
+    "rulLow": 29.618396789380526,
+    "rulHigh": 30.311603791561453,
+    "slopeStdErr": 6.298687910013847e-05
+   },
+   "why": "Simbad trendRul linear case"
+  },
+  {
+   "fn": "trendRul",
+   "args": [
+    [
+     {
+      "t": 0,
+      "v": 0.95
+     },
+     {
+      "t": 100,
+      "v": 0.93
+     },
+     {
+      "t": 200,
+      "v": 0.88
+     },
+     {
+      "t": 300,
+      "v": 0.86
+     },
+     {
+      "t": 400,
+      "v": 0.81
+     },
+     {
+      "t": 500,
+      "v": 0.79
+     }
+    ],
+    0.4,
+    "falling"
+   ],
+   "expect": {
+    "slope": -0.00033714285714285704,
+    "r2": 0.9847241867043847,
+    "rul": 1144.06779661017,
+    "rulLow": 1062.3415149197192,
+    "rulHigh": 1236.6491123333456,
+    "slopeStdErr": 2.099562636671297e-05
+   },
+   "why": "health score falling to 0.4"
+  },
+  {
+   "fn": "ageReplacement",
+   "args": [
+    {
+     "type": "weibull",
+     "name": "bearing",
+     "beta": 2.5,
+     "eta": 1000
+    },
+    1,
+    10
+   ],
+   "expect": {
+    "tStar": 354.5744136716087,
+    "costRate": 0.004750546798993464,
+    "runToFailureRate": 0.011270604979860297,
+    "saving": 0.5785011711898053,
+    "mttf": 887.2638175030737
+   },
+   "why": "age replacement, beta 2.5"
+  },
+  {
+   "fn": "ageReplacement",
+   "args": [
+    {
+     "type": "weibull",
+     "name": "bearing",
+     "beta": 1.0,
+     "eta": 1000
+    },
+    1,
+    10
+   ],
+   "expect": {
+    "tStar": null,
+    "costRate": 0.009999999999955309,
+    "runToFailureRate": 0.009999999999955309,
+    "saving": 0.0,
+    "mttf": 1000.0000000044691
+   },
+   "why": "constant hazard: no planned replacement"
+  },
+  {
+   "fn": "spares",
+   "args": [
+    0.0001,
+    20,
+    2000,
+    0.95
+   ],
+   "expect": {
+    "mean": 4.0,
+    "stock": 9,
+    "fillRate": 0.9786365655120156,
+    "noStockout": 0.9918677572030659,
+    "backorders": 0.01226355277953186
+   },
+   "why": "20 installed, lead time 2,000 h"
+  },
+  {
+   "fn": "spares",
+   "args": [
+    2e-05,
+    50,
+    720,
+    0.99
+   ],
+   "expect": {
+    "mean": 0.72,
+    "stock": 4,
+    "fillRate": 0.9936599493347338,
+    "noStockout": 0.9991103285157102,
+    "backorders": 0.0010061505418325837
+   },
+   "why": "50 installed, one month lead time"
+  },
+  {
+   "fn": "npv",
+   "args": [
+    {
+     "upfront": 18000,
+     "annual": 6000,
+     "growth": 0.08
+    },
+    10,
+    0.06
+   ],
+   "expect": {
+    "npv": 79659.73266858295,
+    "eac": 10823.205230061963
+   },
+   "why": "repair stream"
+  },
+  {
+   "fn": "repairOrReplace",
+   "args": [
+    {
+     "upfront": 18000,
+     "annual": 6000,
+     "growth": 0.08
+    },
+    {
+     "upfront": 60000,
+     "annual": 1500,
+     "salvage": 8000
+    },
+    10,
+    0.06
+   ],
+   "expect": {
+    "repair": {
+     "npv": 79659.73266858295,
+     "eac": 10823.205230061963
+    },
+    "replace": {
+     "npv": 66572.97236180112,
+     "eac": 9045.133827459955
+    },
+    "cheaper": "replace",
+    "difference": 13086.760306781827
+   },
+   "why": "repair vs replace over 10 years at 6 %"
+  },
+  {
+   "fn": "fmea",
+   "args": [
+    [
+     {
+      "mode": "bearing outer race spall",
+      "s": 7,
+      "o": 5,
+      "d": 3
+     },
+     {
+      "mode": "seal leak, toxic gas",
+      "s": 10,
+      "o": 2,
+      "d": 2
+     },
+     {
+      "mode": "coupling misalignment",
+      "s": 5,
+      "o": 6,
+      "d": 4
+     },
+     {
+      "mode": "motor winding insulation",
+      "s": 8,
+      "o": 3,
+      "d": 6
+     },
+     {
+      "mode": "loose guard bolt",
+      "s": 3,
+      "o": 4,
+      "d": 2
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "mode": "seal leak, toxic gas",
+     "s": 10,
+     "o": 2,
+     "d": 2,
+     "rpn": 40,
+     "severityFlag": true,
+     "criticality": "medium"
+    },
+    {
+     "mode": "motor winding insulation",
+     "s": 8,
+     "o": 3,
+     "d": 6,
+     "rpn": 144,
+     "severityFlag": false,
+     "criticality": "medium"
+    },
+    {
+     "mode": "coupling misalignment",
+     "s": 5,
+     "o": 6,
+     "d": 4,
+     "rpn": 120,
+     "severityFlag": false,
+     "criticality": "medium"
+    },
+    {
+     "mode": "bearing outer race spall",
+     "s": 7,
+     "o": 5,
+     "d": 3,
+     "rpn": 105,
+     "severityFlag": false,
+     "criticality": "medium"
+    },
+    {
+     "mode": "loose guard bolt",
+     "s": 3,
+     "o": 4,
+     "d": 2,
+     "rpn": 24,
+     "severityFlag": false,
+     "criticality": "low"
+    }
+   ],
+   "why": "FMEA ranking"
+  },
+  {
+   "fn": "criticalityMatrix",
+   "args": [
+    [
+     {
+      "mode": "bearing outer race spall",
+      "s": 7,
+      "o": 5,
+      "d": 3
+     },
+     {
+      "mode": "seal leak, toxic gas",
+      "s": 10,
+      "o": 2,
+      "d": 2
+     },
+     {
+      "mode": "coupling misalignment",
+      "s": 5,
+      "o": 6,
+      "d": 4
+     },
+     {
+      "mode": "motor winding insulation",
+      "s": 8,
+      "o": 3,
+      "d": 6
+     },
+     {
+      "mode": "loose guard bolt",
+      "s": 3,
+      "o": 4,
+      "d": 2
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "s": 10,
+     "o": 2,
+     "count": 1,
+     "bucket": "medium"
+    },
+    {
+     "s": 8,
+     "o": 3,
+     "count": 1,
+     "bucket": "medium"
+    },
+    {
+     "s": 7,
+     "o": 5,
+     "count": 1,
+     "bucket": "medium"
+    },
+    {
+     "s": 5,
+     "o": 6,
+     "count": 1,
+     "bucket": "medium"
+    },
+    {
+     "s": 3,
+     "o": 4,
+     "count": 1,
+     "bucket": "low"
+    }
+   ],
+   "why": "criticality matrix"
+  }
+ ],
+ "references": [
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    []
+   ],
+   "path": "beta",
+   "value": 2.4859780541411527,
+   "tol": 1e-09,
+   "source": "Simbad fleet-life.ts weibullFit (run 30 Dec 2026)"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    []
+   ],
+   "path": "eta",
+   "value": 8659.711028907608,
+   "tol": 1e-09,
+   "source": "Simbad weibullFit"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    []
+   ],
+   "path": "r2",
+   "value": 0.9896148675526538,
+   "tol": 1e-09,
+   "source": "Simbad weibullFit"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    [
+     15000,
+     15000,
+     15000
+    ]
+   ],
+   "path": "beta",
+   "value": 2.085701840389281,
+   "tol": 1e-09,
+   "source": "Simbad weibullFit"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    [
+     15000,
+     15000,
+     15000
+    ]
+   ],
+   "path": "eta",
+   "value": 12181.56868210379,
+   "tol": 1e-09,
+   "source": "Simbad weibullFit"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     1500,
+     2300,
+     3100,
+     4800,
+     6200,
+     8000
+    ],
+    [
+     2000,
+     5000,
+     7000
+    ]
+   ],
+   "path": "beta",
+   "value": 1.6860787299746087,
+   "tol": 1e-09,
+   "source": "Simbad weibullFit"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     1500,
+     2300,
+     3100,
+     4800,
+     6200,
+     8000
+    ],
+    [
+     2000,
+     5000,
+     7000
+    ]
+   ],
+   "path": "eta",
+   "value": 6220.113641838659,
+   "tol": 1e-09,
+   "source": "Simbad weibullFit"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     2410.552443057,
+     3839.957436523622,
+     4955.507916466829,
+     5952.927405490957,
+     6902.725141213092,
+     7845.947656045578,
+     8816.066570588533,
+     9849.537876951275,
+     10997.107133063733,
+     12346.840484920454,
+     14096.340736335866,
+     16953.971265015527
+    ],
+    []
+   ],
+   "path": "beta",
+   "value": 2.0,
+   "tol": 1e-09,
+   "source": "Simbad duty-life test: lives on Bernard ranks give beta 2 exactly"
+  },
+  {
+   "fn": "weibullRr",
+   "args": [
+    [
+     2410.552443057,
+     3839.957436523622,
+     4955.507916466829,
+     5952.927405490957,
+     6902.725141213092,
+     7845.947656045578,
+     8816.066570588533,
+     9849.537876951275,
+     10997.107133063733,
+     12346.840484920454,
+     14096.340736335866,
+     16953.971265015527
+    ],
+    []
+   ],
+   "path": "eta",
+   "value": 10000.0,
+   "tol": 1e-09,
+   "source": "same"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     17.88,
+     28.92,
+     33.0,
+     41.52,
+     42.12,
+     45.6,
+     48.48,
+     51.84,
+     51.96,
+     54.12,
+     55.56,
+     67.8,
+     68.64,
+     68.64,
+     68.88,
+     84.12,
+     93.12,
+     98.64,
+     105.12,
+     105.84,
+     127.92,
+     128.04,
+     173.4
+    ],
+    []
+   ],
+   "path": "beta",
+   "value": 2.102,
+   "tol": 0.0005,
+   "source": "Lawless, Statistical Models and Methods for Lifetime Data: b = 0.476 -> beta 2.10; scipy weibull_min.fit 2.10206"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     17.88,
+     28.92,
+     33.0,
+     41.52,
+     42.12,
+     45.6,
+     48.48,
+     51.84,
+     51.96,
+     54.12,
+     55.56,
+     67.8,
+     68.64,
+     68.64,
+     68.88,
+     84.12,
+     93.12,
+     98.64,
+     105.12,
+     105.84,
+     127.92,
+     128.04,
+     173.4
+    ],
+    []
+   ],
+   "path": "eta",
+   "value": 81.88,
+   "tol": 0.0005,
+   "source": "Lawless: u = 4.405 -> eta 81.9; scipy weibull_min.fit 81.8783"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    [
+     15000,
+     15000,
+     15000
+    ]
+   ],
+   "path": "beta",
+   "value": 1.78084544,
+   "tol": 1e-06,
+   "source": "scipy Nelder-Mead on the censored log-likelihood"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     4000,
+     6000,
+     7000,
+     9000,
+     12000
+    ],
+    [
+     15000,
+     15000,
+     15000
+    ]
+   ],
+   "path": "eta",
+   "value": 14353.4417,
+   "tol": 1e-06,
+   "source": "scipy Nelder-Mead on the censored log-likelihood"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    }
+   ],
+   "path": "b10",
+   "value": 6004,
+   "tol": 0.0001,
+   "source": "task worked example (about 6,004 h); scipy brentq 6004.25"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    }
+   ],
+   "path": "b50",
+   "value": 22365,
+   "tol": 0.0001,
+   "source": "task worked example (about 22,365 h); scipy brentq 22364.93"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    }
+   ],
+   "path": "mttf",
+   "value": 25735.6477550884,
+   "tol": 1e-08,
+   "source": "mpmath.quad with break points; task said about 25,736"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    }
+   ],
+   "path": "shares.groups.bearing",
+   "value": 0.70059,
+   "tol": 0.0001,
+   "source": "h_i / sum h at B10 by hand (numpy); task ~70 %"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    }
+   ],
+   "path": "shares.groups.seal",
+   "value": 0.28392,
+   "tol": 0.0001,
+   "source": "same; task ~28 %"
+  },
+  {
+   "fn": "systemLife",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    }
+   ],
+   "path": "shares.groups.gear",
+   "value": 0.015492,
+   "tol": 0.0001,
+   "source": "same; task ~1.5 %"
+  },
+  {
+   "fn": "bLifeNode",
+   "args": [
+    {
+     "type": "parallel",
+     "children": [
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      },
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      }
+     ]
+    },
+    0.1
+   ],
+   "path": "",
+   "value": 14784,
+   "tol": 0.0001,
+   "source": "task worked example (about 14,784 h); scipy brentq 14783.85"
+  },
+  {
+   "fn": "conditional",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    },
+    10000,
+    5000
+   ],
+   "path": "",
+   "value": 0.842734,
+   "tol": 1e-05,
+   "source": "task (about 0.843); numpy R(15000)/R(10000)"
+  },
+  {
+   "fn": "rel",
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    },
+    5000
+   ],
+   "path": "",
+   "value": 0.921774,
+   "tol": 1e-05,
+   "source": "task's 0.922 is R(5000) of a new train"
+  },
+  {
+   "fn": "standbyExp",
+   "args": [
+    0.001,
+    0.001,
+    1000,
+    0.9,
+    0.0
+   ],
+   "path": "",
+   "value": 0.69897093822574,
+   "tol": 1e-12,
+   "source": "hand: e^-1 (1 + 0.9)"
+  },
+  {
+   "fn": "rel",
+   "args": [
+    {
+     "type": "standby",
+     "switch": 0.9,
+     "dormant": 0.0,
+     "children": [
+      {
+       "type": "weibull",
+       "name": "pump A",
+       "beta": 1.0,
+       "eta": 1000
+      },
+      {
+       "type": "weibull",
+       "name": "pump B",
+       "beta": 1.0,
+       "eta": 1000
+      }
+     ]
+    },
+    1000
+   ],
+   "path": "",
+   "value": 0.69897093822574,
+   "tol": 1e-06,
+   "source": "hand: e^-1 (1 + 0.9), by the numeric standby integral"
+  },
+  {
+   "fn": "kOfNIdentical",
+   "args": [
+    2,
+    3,
+    0.9
+   ],
+   "path": "",
+   "value": 0.972,
+   "tol": 1e-12,
+   "source": "hand: 3 x 0.81 x 0.1 + 0.729"
+  },
+  {
+   "fn": "kOfN",
+   "args": [
+    2,
+    [
+     0.9,
+     0.8,
+     0.95
+    ]
+   ],
+   "path": "",
+   "value": 0.967,
+   "tol": 1e-12,
+   "source": "hand: 0.9*0.8 + 0.9*0.95 + 0.8*0.95 - 2*0.9*0.8*0.95"
+  },
+  {
+   "fn": "betaFactor",
+   "args": [
+    1,
+    2,
+    0.01,
+    0.1
+   ],
+   "path": "unavailability",
+   "value": 0.001080919,
+   "tol": 1e-09,
+   "source": "hand: 1 - (1 - 0.001)(1 - 0.009^2)"
+  },
+  {
+   "fn": "trendRul",
+   "args": [
+    [
+     {
+      "t": 0,
+      "v": 0.203
+     },
+     {
+      "t": 10,
+      "v": 0.29800000000000004
+     },
+     {
+      "t": 20,
+      "v": 0.404
+     },
+     {
+      "t": 30,
+      "v": 0.499
+     },
+     {
+      "t": 40,
+      "v": 0.6000000000000001
+     },
+     {
+      "t": 50,
+      "v": 0.702
+     }
+    ],
+    1.0
+   ],
+   "path": "rul",
+   "value": 29.962814645308924,
+   "tol": 1e-09,
+   "source": "Simbad rul.ts trendRul (linear branch chosen)"
+  },
+  {
+   "fn": "trendRul",
+   "args": [
+    [
+     {
+      "t": 0,
+      "v": 0.203
+     },
+     {
+      "t": 10,
+      "v": 0.29800000000000004
+     },
+     {
+      "t": 20,
+      "v": 0.404
+     },
+     {
+      "t": 30,
+      "v": 0.499
+     },
+     {
+      "t": 40,
+      "v": 0.6000000000000001
+     },
+     {
+      "t": 50,
+      "v": 0.702
+     }
+    ],
+    1.0
+   ],
+   "path": "r2",
+   "value": 0.9998409680659949,
+   "tol": 1e-09,
+   "source": "Simbad rul.ts trendRul"
+  },
+  {
+   "fn": "ageReplacement",
+   "args": [
+    {
+     "type": "weibull",
+     "name": "bearing",
+     "beta": 2.5,
+     "eta": 1000
+    },
+    1,
+    10
+   ],
+   "path": "tStar",
+   "value": 354.574,
+   "tol": 1e-05,
+   "source": "scipy minimize_scalar on C(T) with quad"
+  },
+  {
+   "fn": "spares",
+   "args": [
+    0.0001,
+    20,
+    2000,
+    0.95
+   ],
+   "path": "stock",
+   "value": 9,
+   "tol": 0,
+   "source": "scipy.stats.poisson(4): fill rate = cdf(S - 1); cdf(7) = 0.949 < 0.95 <= cdf(8) = 0.979, so S - 1 = 8"
+  },
+  {
+   "fn": "npv",
+   "args": [
+    {
+     "upfront": 1000,
+     "annual": 100
+    },
+    3,
+    0.1
+   ],
+   "path": "npv",
+   "value": 1248.6851990984221,
+   "tol": 1e-12,
+   "source": "hand: 1000 + 100 (1/1.1 + 1/1.21 + 1/1.331)"
+  }
+ ],
+ "monteCarlo": [
+  {
+   "args": [
+    {
+     "type": "series",
+     "children": [
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "bearing",
+       "beta": 1.5,
+       "b10": 20000
+      },
+      {
+       "type": "weibull",
+       "name": "gear",
+       "beta": 2.5,
+       "b10": 40000
+      },
+      {
+       "type": "weibull",
+       "name": "seal",
+       "beta": 1.2,
+       "b10": 15000
+      }
+     ]
+    },
+    20000,
+    1,
+    10000
+   ],
+   "compare": {
+    "b10": [
+     "systemLife",
+     [
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      }
+     ],
+     "b10"
+    ],
+    "b50": [
+     "systemLife",
+     [
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      }
+     ],
+     "b50"
+    ],
+    "mttf": [
+     "systemLife",
+     [
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      }
+     ],
+     "mttf"
+    ],
+    "r": [
+     "rel",
+     [
+      {
+       "type": "series",
+       "children": [
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "bearing",
+         "beta": 1.5,
+         "b10": 20000
+        },
+        {
+         "type": "weibull",
+         "name": "gear",
+         "beta": 2.5,
+         "b10": 40000
+        },
+        {
+         "type": "weibull",
+         "name": "seal",
+         "beta": 1.2,
+         "b10": 15000
+        }
+       ]
+      },
+      10000
+     ],
+     ""
+    ]
+   },
+   "tol": 0.03,
+   "why": "20,000 simulated trains, seed 1"
+  },
+  {
+   "args": [
+    {
+     "type": "standby",
+     "switch": 0.95,
+     "dormant": 0.3,
+     "children": [
+      {
+       "type": "weibull",
+       "name": "motor A",
+       "beta": 2.0,
+       "eta": 8000
+      },
+      {
+       "type": "weibull",
+       "name": "motor B",
+       "beta": 2.0,
+       "eta": 8000
+      }
+     ]
+    },
+    20000,
+    7,
+    6000
+   ],
+   "compare": {
+    "r": [
+     "rel",
+     [
+      {
+       "type": "standby",
+       "switch": 0.95,
+       "dormant": 0.3,
+       "children": [
+        {
+         "type": "weibull",
+         "name": "motor A",
+         "beta": 2.0,
+         "eta": 8000
+        },
+        {
+         "type": "weibull",
+         "name": "motor B",
+         "beta": 2.0,
+         "eta": 8000
+        }
+       ]
+      },
+      6000
+     ],
+     ""
+    ],
+    "mttf": [
+     "mttfNode",
+     [
+      {
+       "type": "standby",
+       "switch": 0.95,
+       "dormant": 0.3,
+       "children": [
+        {
+         "type": "weibull",
+         "name": "motor A",
+         "beta": 2.0,
+         "eta": 8000
+        },
+        {
+         "type": "weibull",
+         "name": "motor B",
+         "beta": 2.0,
+         "eta": 8000
+        }
+       ]
+      }
+     ],
+     ""
+    ]
+   },
+   "tol": 0.03,
+   "why": "warm standby by simulation"
+  }
+ ]
+}
