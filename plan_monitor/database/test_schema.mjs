@@ -62,4 +62,12 @@ T('nobody can add a photo in someone else\'s name',fail(await as('op',"insert in
 T('a broken fingerprint is refused',fail(await as('op',PH,[P3,'d1',null,'p3/z.jpg','not-a-hash',1000,''])));
 T('members see the plant photos',(await as('plan','select * from pm_photos where plant_id=$1',[P3])).length===2);T('another plant sees none of them',(await as('op','select * from pm_photos where plant_id=$1',[P])).length===0);
 T('photos cannot be edited',(r=>fail(r)||r.length===0)(await as('op',"update pm_photos set caption='x' returning *")));T('only an admin removes a photo',(await as('op','delete from pm_photos returning *')).length===0&&(await as('admin','delete from pm_photos where path=$1 returning *',['p3/d9/b.jpg'])).length===1);
+// bearing bank (30 Dec 2026): read-only for signed-in users, defect frequencies in Hz
+const BI='insert into pm_bearings(bearing_id,designation,manufacturer,d_mm,"D_mm","B_mm",z,geometry_kind,ftf,bpfo,bpfi,bsf,bsf_2x) values($1,$2,$3,25,52,15,$4,$5,$6,$7,$8,$9,$10)';
+await root(BI,['B-EST','6205','Maker E',8,'estimated',0.4,3.2,4.8,2.1,4.2]);await root(BI,['B-PUB','6205','Maker P',9,'published',0.39828,3.5848,5.4152,2.3567,4.7135]);
+T('visitors without login see no bearings',(r=>fail(r)||r.length===0)(await as(null,'select * from pm_bearings')));T('signed-in users read the bearing bank',(await as('other','select * from pm_bearings')).length===2);
+T('nobody adds bearings through the API',fail(await as('admin',"insert into pm_bearings(bearing_id,designation) values('X','x')")));T('nobody changes bearings through the API',(r=>fail(r)||r.length===0)(await as('admin',"update pm_bearings set z=1 returning *")));T('nobody deletes bearings through the API',(r=>fail(r)||r.length===0)(await as('admin','delete from pm_bearings returning *')));
+const BF=await as('op','select * from pm_bearing_frequencies($1,$2)',[' 6205 ',1797]);T('frequencies: published geometry first',BF.length===2&&BF[0].bearing_id==='B-PUB');T('outer race 3.5848 x 1797/60 = 107.36 Hz',Math.abs(BF[0].bpfo_hz-107.3648)<0.001&&Math.abs(BF[0].fr_hz-29.95)<1e-9);
+T('visitors cannot ask for frequencies',fail(await as(null,'select * from pm_bearing_frequencies($1,$2)',['6205',1797])));T('zero speed gives nothing',(await as('op','select * from pm_bearing_frequencies($1,$2)',['6205',0])).length===0);
+T('bore must be smaller than outside diameter',fail(await root(`insert into pm_bearings(bearing_id,designation,d_mm,"D_mm") values('BAD','x',60,50)`).catch(e=>e.message)));
 console.log(`${ok} passed, ${bad} failed`);process.exit(bad?1:0);
