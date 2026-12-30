@@ -1,0 +1,1498 @@
+{
+ "about": "Bearings, fits, fluids and units. Shared by machine_elements (Python) and PlantPulse (TypeScript); both must agree to 1e-6 relative. Lengths mm, loads kN, speed rpm, tolerances um, viscosity mm2/s.",
+ "normalize": [
+  {
+   "name": "6205-2RS C3",
+   "out": "6205"
+  },
+  {
+   "name": "Rillenkugellager 6205.2RS",
+   "out": "6205"
+  },
+  {
+   "name": "6205ZZ",
+   "out": "6205"
+  },
+  {
+   "name": "Rillenkugellager 6206 2ZRNR",
+   "out": "6206"
+  },
+  {
+   "name": "7205 BE",
+   "out": "7205BE"
+  },
+  {
+   "name": "7205AC",
+   "out": "7205AC"
+  },
+  {
+   "name": "NU 206 E",
+   "out": "NU206E"
+  },
+  {
+   "name": "60/22",
+   "out": "60/22"
+  },
+  {
+   "name": "6022",
+   "out": "6022"
+  },
+  {
+   "name": "Spindellager 7000 C/UL",
+   "out": "7000CUL"
+  }
+ ],
+ "factors": [
+  {
+   "bpfo": 7.2,
+   "bpfi": 9.8,
+   "bsf": 3.1,
+   "bore": 25,
+   "od": 52,
+   "out": {
+    "z": 17,
+    "dm": 38.5,
+    "dw": 6.064426833351937,
+    "alpha": 13.844981958361954,
+    "bsf_verified": true
+   }
+  },
+  {
+   "bpfo": 3.585,
+   "bpfi": 5.415,
+   "bsf": null,
+   "bore": null,
+   "od": null,
+   "out": {
+    "z": 9,
+    "dm": 100.0,
+    "dw": 20.333333333333332,
+    "alpha": 0.0,
+    "bsf_verified": false
+   }
+  },
+  {
+   "bpfo": 4.0,
+   "bpfi": 3.0,
+   "bsf": null,
+   "bore": null,
+   "od": null,
+   "out": null
+  }
+ ],
+ "records": [
+  {
+   "row": {
+    "bearing_id": "x",
+    "designation": "6205",
+    "base_designation": "6205",
+    "manufacturer": "example",
+    "bearing_type": "deep groove ball",
+    "d_mm": 25,
+    "D_mm": 52,
+    "B_mm": 15,
+    "T_mm": null,
+    "C_kN": 14.8,
+    "C0_kN": 7.8,
+    "z": 9,
+    "dw_mm": 7.94,
+    "dm_mm": 39.04,
+    "contact_angle_deg": 0,
+    "geometry_kind": "published",
+    "source": "CWRU / example",
+    "bpfo": null,
+    "bpfi": null,
+    "bsf": null
+   },
+   "out": {
+    "designation": "6205",
+    "type": "deep groove ball",
+    "d": 25,
+    "D": 52,
+    "B": 15,
+    "C": 14.8,
+    "C0": 7.8,
+    "quality": "published",
+    "geometry": {
+     "z": 9,
+     "dw": 7.94,
+     "dm": 39.04,
+     "alpha": 0.0
+    },
+    "note": "",
+    "source": "CWRU / example"
+   }
+  },
+  {
+   "row": {
+    "bearing_id": "x",
+    "designation": "6205",
+    "base_designation": "6205",
+    "manufacturer": "example",
+    "bearing_type": "deep groove ball",
+    "d_mm": 25,
+    "D_mm": 52,
+    "B_mm": 15,
+    "T_mm": null,
+    "C_kN": 14.8,
+    "C0_kN": 7.8,
+    "z": 9,
+    "dw_mm": 7.94,
+    "dm_mm": 39.04,
+    "contact_angle_deg": 0,
+    "geometry_kind": "estimated",
+    "source": "CWRU / example",
+    "bpfo": null,
+    "bpfi": null,
+    "bsf": null
+   },
+   "out": {
+    "designation": "6205",
+    "type": "deep groove ball",
+    "d": 25,
+    "D": 52,
+    "B": 15,
+    "C": 14.8,
+    "C0": 7.8,
+    "quality": "estimated",
+    "geometry": {
+     "z": 9,
+     "dw": 7.94,
+     "dm": 39.04,
+     "alpha": 0.0
+    },
+    "note": "",
+    "source": "CWRU / example"
+   }
+  },
+  {
+   "row": {
+    "bearing_id": "x",
+    "designation": "6205",
+    "base_designation": "6205",
+    "manufacturer": "example",
+    "bearing_type": "deep groove ball",
+    "d_mm": 25,
+    "D_mm": 52,
+    "B_mm": 15,
+    "T_mm": null,
+    "C_kN": 14.8,
+    "C0_kN": 7.8,
+    "z": 9,
+    "dw_mm": 7.94,
+    "dm_mm": 39.04,
+    "contact_angle_deg": 0,
+    "geometry_kind": "not_available",
+    "source": "CWRU / example",
+    "bpfo": null,
+    "bpfi": null,
+    "bsf": null
+   },
+   "out": {
+    "designation": "6205",
+    "type": "deep groove ball",
+    "d": 25,
+    "D": 52,
+    "B": 15,
+    "C": 14.8,
+    "C0": 7.8,
+    "quality": "not available",
+    "geometry": null,
+    "note": "",
+    "source": "CWRU / example"
+   }
+  },
+  {
+   "row": {
+    "bearing_id": "x",
+    "designation": "6205",
+    "base_designation": "6205",
+    "manufacturer": "example",
+    "bearing_type": "deep groove ball",
+    "d_mm": 25,
+    "D_mm": 52,
+    "B_mm": 15,
+    "T_mm": null,
+    "C_kN": 14.8,
+    "C0_kN": 7.8,
+    "z": 9,
+    "dw_mm": 7.94,
+    "dm_mm": 39.04,
+    "contact_angle_deg": 0,
+    "geometry_kind": "cross_ref",
+    "source": "CWRU / example",
+    "bpfo": null,
+    "bpfi": null,
+    "bsf": null
+   },
+   "out": {
+    "designation": "6205",
+    "type": "deep groove ball",
+    "d": 25,
+    "D": 52,
+    "B": 15,
+    "C": 14.8,
+    "C0": 7.8,
+    "quality": "cross-referenced",
+    "geometry": {
+     "z": 9,
+     "dw": 7.94,
+     "dm": 39.04,
+     "alpha": 0.0
+    },
+    "note": "",
+    "source": "CWRU / example"
+   }
+  },
+  {
+   "row": {
+    "bearing_id": "x",
+    "designation": "6205",
+    "base_designation": "6205",
+    "manufacturer": "example",
+    "bearing_type": "deep groove ball",
+    "d_mm": 25,
+    "D_mm": 52,
+    "B_mm": 15,
+    "T_mm": null,
+    "C_kN": 14.8,
+    "C0_kN": 7.8,
+    "z": null,
+    "dw_mm": null,
+    "dm_mm": null,
+    "contact_angle_deg": 0,
+    "geometry_kind": "published_factors",
+    "source": "CWRU / example",
+    "bpfo": 7.2,
+    "bpfi": 9.8,
+    "bsf": 3.1
+   },
+   "out": {
+    "designation": "6205",
+    "type": "deep groove ball",
+    "d": 25,
+    "D": 52,
+    "B": 15,
+    "C": 14.8,
+    "C0": 7.8,
+    "quality": "published",
+    "geometry": {
+     "z": 17,
+     "dw": 6.064426833351937,
+     "dm": 38.5,
+     "alpha": 13.844981958361954
+    },
+    "note": "equivalent geometry from published fault factors",
+    "source": "CWRU / example"
+   }
+  },
+  {
+   "row": {
+    "bearing_id": "x",
+    "designation": "6205",
+    "base_designation": "6205",
+    "manufacturer": "example",
+    "bearing_type": "deep groove ball",
+    "d_mm": null,
+    "D_mm": null,
+    "B_mm": 15,
+    "T_mm": null,
+    "C_kN": 14.8,
+    "C0_kN": 7.8,
+    "z": null,
+    "dw_mm": null,
+    "dm_mm": null,
+    "contact_angle_deg": 0,
+    "geometry_kind": "published_factors",
+    "source": "CWRU / example",
+    "bpfo": 3.585,
+    "bpfi": 5.415,
+    "bsf": null
+   },
+   "out": {
+    "designation": "6205",
+    "type": "deep groove ball",
+    "d": null,
+    "D": null,
+    "B": 15,
+    "C": 14.8,
+    "C0": 7.8,
+    "quality": "published",
+    "geometry": {
+     "z": 9,
+     "dw": 20.333333333333332,
+     "dm": 100.0,
+     "alpha": 0.0
+    },
+    "note": "equivalent geometry from published fault factors (BSF not verified); secondary source without dimensions - verify",
+    "source": "CWRU / example"
+   }
+  }
+ ],
+ "best_match": [
+  {
+   "name": "6205-2RS C3",
+   "bore": 25,
+   "rows": [
+    {
+     "bearing_id": "e",
+     "designation": "6205",
+     "base_designation": "6205",
+     "manufacturer": "example",
+     "bearing_type": "deep groove ball",
+     "d_mm": 25,
+     "D_mm": 52,
+     "B_mm": 15,
+     "T_mm": null,
+     "C_kN": 14.8,
+     "C0_kN": 7.8,
+     "z": 9,
+     "dw_mm": 7.94,
+     "dm_mm": 39.04,
+     "contact_angle_deg": 0,
+     "geometry_kind": "estimated",
+     "source": "CWRU / example",
+     "bpfo": null,
+     "bpfi": null,
+     "bsf": null
+    },
+    {
+     "bearing_id": "p",
+     "designation": "6205",
+     "base_designation": "6205",
+     "manufacturer": "example",
+     "bearing_type": "deep groove ball",
+     "d_mm": 25,
+     "D_mm": 52,
+     "B_mm": 15,
+     "T_mm": null,
+     "C_kN": 14.8,
+     "C0_kN": 7.8,
+     "z": 9,
+     "dw_mm": 7.94,
+     "dm_mm": 39.04,
+     "contact_angle_deg": 0,
+     "geometry_kind": "published",
+     "source": "CWRU / example",
+     "bpfo": null,
+     "bpfi": null,
+     "bsf": null
+    },
+    {
+     "bearing_id": "w",
+     "designation": "6205",
+     "base_designation": "6205",
+     "manufacturer": "example",
+     "bearing_type": "deep groove ball",
+     "d_mm": 22,
+     "D_mm": 52,
+     "B_mm": 15,
+     "T_mm": null,
+     "C_kN": 14.8,
+     "C0_kN": 7.8,
+     "z": 9,
+     "dw_mm": 7.94,
+     "dm_mm": 39.04,
+     "contact_angle_deg": 0,
+     "geometry_kind": "published",
+     "source": "CWRU / example",
+     "bpfo": null,
+     "bpfi": null,
+     "bsf": null
+    }
+   ],
+   "id": "p"
+  },
+  {
+   "name": "6205",
+   "bore": 25,
+   "rows": [
+    {
+     "bearing_id": "x",
+     "designation": "6205",
+     "base_designation": "6205",
+     "manufacturer": "example",
+     "bearing_type": "deep groove ball",
+     "d_mm": 22,
+     "D_mm": 52,
+     "B_mm": 15,
+     "T_mm": null,
+     "C_kN": 14.8,
+     "C0_kN": 7.8,
+     "z": 9,
+     "dw_mm": 7.94,
+     "dm_mm": 39.04,
+     "contact_angle_deg": 0,
+     "geometry_kind": "published",
+     "source": "CWRU / example",
+     "bpfo": null,
+     "bpfi": null,
+     "bsf": null
+    }
+   ],
+   "id": null
+  }
+ ],
+ "fault": [
+  {
+   "z": 9,
+   "dw": 7.94,
+   "dm": 39.04,
+   "alpha": 0,
+   "rpm": 1797,
+   "band": 4,
+   "why": "CWRU 6205 drive end, 1797 rpm",
+   "out": {
+    "BPFO": {
+     "order": 3.584784836065573,
+     "hz": 107.36430584016391,
+     "lo": 103.06973360655735,
+     "hi": 111.65887807377047
+    },
+    "BPFI": {
+     "order": 5.415215163934427,
+     "hz": 162.1856941598361,
+     "lo": 155.69826639344265,
+     "hi": 168.67312192622953
+    },
+    "BSF": {
+     "order": 2.3567477133831605,
+     "hz": 70.58459401582566,
+     "lo": 67.76121025519262,
+     "hi": 73.4079777764587
+    },
+    "FTF": {
+     "order": 0.39830942622950816,
+     "hz": 11.929367315573769,
+     "lo": 11.452192622950818,
+     "hi": 12.40654200819672
+    }
+   }
+  },
+  {
+   "z": 16,
+   "dw": 8.407399999999999,
+   "dm": 71.50099999999999,
+   "alpha": 15.17,
+   "rpm": 2000,
+   "band": 3,
+   "why": "NASA IMS Rexnord ZA-2115, 2000 rpm",
+   "out": {
+    "BPFO": {
+     "order": 7.09210413867826,
+     "hz": 236.40347128927536,
+     "lo": 229.31136715059708,
+     "hi": 243.49557542795364
+    },
+    "BPFI": {
+     "order": 8.90789586132174,
+     "hz": 296.929862044058,
+     "lo": 288.02196618273626,
+     "hi": 305.8377579053797
+    },
+    "BSF": {
+     "order": 4.197499673587625,
+     "hz": 139.91665578625418,
+     "lo": 135.71915611266655,
+     "hi": 144.1141554598418
+    },
+    "FTF": {
+     "order": 0.44325650866739125,
+     "hz": 14.77521695557971,
+     "lo": 14.331960446912317,
+     "hi": 15.218473464247102
+    }
+   }
+  },
+  {
+   "z": 8,
+   "dw": 6.746,
+   "dm": 28.5,
+   "alpha": 0,
+   "rpm": 1750,
+   "band": 5,
+   "why": "CWRU 6203 fan end",
+   "out": {
+    "BPFO": {
+     "order": 3.05319298245614,
+     "hz": 89.05146198830408,
+     "lo": 84.59888888888888,
+     "hi": 93.50403508771929
+    },
+    "BPFI": {
+     "order": 4.946807017543859,
+     "hz": 144.28187134502923,
+     "lo": 137.06777777777776,
+     "hi": 151.4959649122807
+    },
+    "BSF": {
+     "order": 1.994012004514696,
+     "hz": 58.15868346501197,
+     "lo": 55.250749291761366,
+     "hi": 61.06661763826257
+    },
+    "FTF": {
+     "order": 0.3816491228070175,
+     "hz": 11.13143274853801,
+     "lo": 10.57486111111111,
+     "hi": 11.688004385964911
+    }
+   }
+  }
+ ],
+ "estimate": [
+  {
+   "d": 40,
+   "D": 60,
+   "width": 3,
+   "type": "Thrust needle",
+   "alpha": null,
+   "designation": "Axial-Nadelkranz AXK 4060",
+   "out": {
+    "dm": 50.0,
+    "dw": 3.0,
+    "z": 42,
+    "alpha": 90.0,
+    "quality": "estimated"
+   }
+  },
+  {
+   "d": 10,
+   "D": 26,
+   "width": 8,
+   "type": "Angular contact ball",
+   "alpha": null,
+   "designation": "Spindellager 7000 C/UL",
+   "out": {
+    "dm": 18.0,
+    "dw": 4.8,
+    "z": 9,
+    "alpha": 15.0,
+    "quality": "estimated"
+   }
+  },
+  {
+   "d": 25,
+   "D": 52,
+   "width": 15,
+   "type": "Deep groove ball",
+   "alpha": null,
+   "designation": "6205",
+   "out": {
+    "dm": 38.5,
+    "dw": 8.1,
+    "z": 11,
+    "alpha": 0.0,
+    "quality": "estimated"
+   }
+  },
+  {
+   "d": 50,
+   "D": 90,
+   "width": 23,
+   "type": "Tapered roller",
+   "alpha": null,
+   "designation": "30210",
+   "out": {
+    "dm": 70.0,
+    "dw": 12.0,
+    "z": 14,
+    "alpha": 15.0,
+    "quality": "estimated"
+   }
+  },
+  {
+   "d": 20,
+   "D": 35,
+   "width": 10,
+   "type": "Thrust ball",
+   "alpha": null,
+   "designation": "51104",
+   "out": {
+    "dm": 27.5,
+    "dw": 4.5,
+    "z": 15,
+    "alpha": 90.0,
+    "quality": "estimated"
+   }
+  }
+ ],
+ "contact_angle": [
+  {
+   "name": "7000 C/UL",
+   "out": 15.0
+  },
+  {
+   "name": "B7005-E-T-P4S",
+   "out": 25.0
+  },
+  {
+   "name": "HCB7005-C",
+   "out": 15.0
+  },
+  {
+   "name": "7205 BE",
+   "out": 40.0
+  },
+  {
+   "name": "7206 AC",
+   "out": 25.0
+  },
+  {
+   "name": "7206",
+   "out": 40.0
+  },
+  {
+   "name": "7006",
+   "out": 15.0
+  },
+  {
+   "name": "6205",
+   "out": null
+  }
+ ],
+ "ratings": [
+  {
+   "z": 9,
+   "dw": 7.94,
+   "dm": 39.04,
+   "d": 25,
+   "D": 52,
+   "alpha": 0,
+   "type": "Deep groove ball",
+   "designation": "6205",
+   "width": 15,
+   "out": {
+    "C": 9.37,
+    "C0": 6.98,
+    "n_max": 13000
+   }
+  },
+  {
+   "z": 14,
+   "dw": 9.0,
+   "dm": 70.0,
+   "d": 50,
+   "D": 90,
+   "alpha": 0,
+   "type": "Cylindrical roller",
+   "designation": "NU210",
+   "width": 20,
+   "out": {
+    "C": 52.53,
+    "C0": 67.64,
+    "n_max": 4300
+   }
+  }
+ ],
+ "l10": [
+  {
+   "C": 14.8,
+   "P": 1.0,
+   "rpm": 3000,
+   "roller": false,
+   "hours": 18009.955555555556
+  },
+  {
+   "C": 20,
+   "P": 2,
+   "rpm": 6000,
+   "roller": false,
+   "hours": 2777.777777777778
+  },
+  {
+   "C": 50,
+   "P": 5,
+   "rpm": 1500,
+   "roller": true,
+   "hours": 23938.163222576495
+  },
+  {
+   "C": 14.8,
+   "P": 0,
+   "rpm": 3000,
+   "roller": false,
+   "hours": null
+  }
+ ],
+ "a1": [
+  {
+   "reliability": 90,
+   "a1": 1.0
+  },
+  {
+   "reliability": 95,
+   "a1": 0.64
+  },
+  {
+   "reliability": 96,
+   "a1": 0.55
+  },
+  {
+   "reliability": 97,
+   "a1": 0.47
+  },
+  {
+   "reliability": 98,
+   "a1": 0.37
+  },
+  {
+   "reliability": 99,
+   "a1": 0.25
+  },
+  {
+   "reliability": 99.2,
+   "a1": 0.22
+  },
+  {
+   "reliability": 99.4,
+   "a1": 0.19
+  },
+  {
+   "reliability": 99.6,
+   "a1": 0.16
+  },
+  {
+   "reliability": 99.8,
+   "a1": 0.12
+  },
+  {
+   "reliability": 99.9,
+   "a1": 0.093
+  },
+  {
+   "reliability": 99.92,
+   "a1": 0.087
+  },
+  {
+   "reliability": 99.94,
+   "a1": 0.08
+  },
+  {
+   "reliability": 99.95,
+   "a1": 0.077
+  }
+ ],
+ "nu1": [
+  {
+   "rpm": 3000,
+   "dm": 38.5,
+   "nu1": 13.241022442571243
+  },
+  {
+   "rpm": 500,
+   "dm": 100,
+   "nu1": 25.886146827044357
+  },
+  {
+   "rpm": 999,
+   "dm": 100,
+   "nu1": 14.573811854255943
+  },
+  {
+   "rpm": 1000,
+   "dm": 100,
+   "nu1": 14.230249470757707
+  },
+  {
+   "rpm": 10,
+   "dm": 200,
+   "nu1": 470.64940712263973
+  }
+ ],
+ "a_iso": [
+  {
+   "kind": "radial ball",
+   "kappa": 1.0,
+   "ec": 0.5,
+   "cu": 0.335,
+   "P": 1.0,
+   "a_iso": 5.109498417154717,
+   "notes": 0
+  },
+  {
+   "kind": "radial ball",
+   "kappa": 0.3,
+   "ec": 0.5,
+   "cu": 0.335,
+   "P": 1.0,
+   "a_iso": 0.30657718501008213,
+   "notes": 0
+  },
+  {
+   "kind": "radial ball",
+   "kappa": 0.6,
+   "ec": 0.8,
+   "cu": 0.335,
+   "P": 0.5,
+   "a_iso": 5.563058265478977,
+   "notes": 0
+  },
+  {
+   "kind": "radial ball",
+   "kappa": 6.0,
+   "ec": 1.0,
+   "cu": 0.335,
+   "P": 0.2,
+   "a_iso": 50.0,
+   "notes": 2
+  },
+  {
+   "kind": "radial roller",
+   "kappa": 2.0,
+   "ec": 0.5,
+   "cu": 4.0,
+   "P": 10.0,
+   "a_iso": 0.9336847448326666,
+   "notes": 0
+  },
+  {
+   "kind": "radial roller",
+   "kappa": 0.2,
+   "ec": 0.3,
+   "cu": 4.0,
+   "P": 10.0,
+   "a_iso": 0.12629748213312098,
+   "notes": 0
+  },
+  {
+   "kind": "thrust ball",
+   "kappa": 1.5,
+   "ec": 0.6,
+   "cu": 1.0,
+   "P": 2.0,
+   "a_iso": 3.3516493847419735,
+   "notes": 0
+  },
+  {
+   "kind": "thrust roller",
+   "kappa": 1.5,
+   "ec": 0.6,
+   "cu": 5.0,
+   "P": 8.0,
+   "a_iso": 0.6256042503284638,
+   "notes": 0
+  },
+  {
+   "kind": "radial ball",
+   "kappa": 0.05,
+   "ec": 0.5,
+   "cu": 0.335,
+   "P": 1.0,
+   "a_iso": 0.10019429974942623,
+   "notes": 1
+  },
+  {
+   "kind": "radial ball",
+   "kappa": 4.0,
+   "ec": 1.0,
+   "cu": 0.335,
+   "P": 0.35,
+   "a_iso": 50.0,
+   "notes": 1
+  }
+ ],
+ "modified": [
+  {
+   "C": 14.8,
+   "P": 1.0,
+   "rpm": 3000,
+   "roller": false,
+   "reliability": 99,
+   "nu": 20,
+   "dm": 38.5,
+   "ec": 0.5,
+   "cu": 0.335,
+   "L10h": 18009.955555555556,
+   "a1": 0.25,
+   "a_iso": 7.796512004645769,
+   "Lnmh": 35103.70867300641
+  },
+  {
+   "C": 14.8,
+   "P": 1.0,
+   "rpm": 3000,
+   "roller": false,
+   "reliability": 95,
+   "nu": null,
+   "dm": null,
+   "ec": null,
+   "cu": null,
+   "L10h": 18009.955555555556,
+   "a1": 0.64,
+   "a_iso": 1.0,
+   "Lnmh": 11526.371555555555
+  },
+  {
+   "C": 100,
+   "P": 12,
+   "rpm": 800,
+   "roller": true,
+   "reliability": 90,
+   "nu": 68,
+   "dm": 80,
+   "ec": 0.4,
+   "cu": 12,
+   "L10h": 24443.005704947125,
+   "a1": 1.0,
+   "a_iso": 3.2935711410257578,
+   "Lnmh": 80504.7781897418
+  }
+ ],
+ "duty": {
+  "stand": {
+   "rpm": 12000,
+   "load": 1.5
+  },
+  "customer": {
+   "rpm": 6000,
+   "load": 1.0
+  },
+  "p": 3,
+  "factor": 6.75,
+  "blocks": [
+   [
+    10,
+    1500,
+    4.0
+   ],
+   [
+    5,
+    3000,
+    2.0
+   ],
+   [
+    1,
+    750,
+    8.0
+   ]
+  ],
+  "ref": {
+   "rpm": 1500,
+   "load": 4.0
+  },
+  "equivalent_hours": 15.25,
+  "equivalent_load": {
+   "P": 3.6243654815858792,
+   "rpm_mean": 1921.875,
+   "revolutions": 1845000
+  }
+ },
+ "it": [
+  {
+   "size": 50,
+   "grade": 7,
+   "value": 25.0,
+   "source": "table",
+   "formula": 24.979887994163096
+  },
+  {
+   "size": 50,
+   "grade": 6,
+   "value": 16.0,
+   "source": "table",
+   "formula": 15.612429996351935
+  },
+  {
+   "size": 25,
+   "grade": 7,
+   "value": 21.0,
+   "source": "table",
+   "formula": 20.9180038044743
+  },
+  {
+   "size": 2,
+   "grade": 6,
+   "value": 6.0,
+   "source": "table",
+   "formula": 5.421536806367701
+  },
+  {
+   "size": 120,
+   "grade": 8,
+   "value": 54.0,
+   "source": "table",
+   "formula": 54.31329700028679
+  },
+  {
+   "size": 400,
+   "grade": 11,
+   "value": 360.0,
+   "source": "table",
+   "formula": 354.1173869626864
+  },
+  {
+   "size": 50,
+   "grade": 12,
+   "value": 250.0,
+   "source": "formula",
+   "formula": 249.79887994163096
+  },
+  {
+   "size": 10,
+   "grade": 14,
+   "value": 360.0,
+   "source": "formula",
+   "formula": 359.24682704119266
+  }
+ ],
+ "fits": [
+  {
+   "size": 50,
+   "hole": "H7",
+   "shaft": "g6",
+   "out": {
+    "hole": [
+     25.0,
+     0.0
+    ],
+    "shaft": [
+     -9.0,
+     -25.0
+    ],
+    "max_clearance": 50.0,
+    "min_clearance": 9.0,
+    "kind": "clearance"
+   }
+  },
+  {
+   "size": 50,
+   "hole": "H7",
+   "shaft": "k6",
+   "out": {
+    "hole": [
+     25.0,
+     0.0
+    ],
+    "shaft": [
+     18.0,
+     2.0
+    ],
+    "max_clearance": 23.0,
+    "min_clearance": -18.0,
+    "kind": "transition"
+   }
+  },
+  {
+   "size": 25,
+   "hole": "H7",
+   "shaft": "p6",
+   "out": {
+    "hole": [
+     21.0,
+     0.0
+    ],
+    "shaft": [
+     35.0,
+     22.0
+    ],
+    "max_clearance": -1.0,
+    "min_clearance": -35.0,
+    "kind": "interference"
+   }
+  },
+  {
+   "size": 50,
+   "hole": "K7",
+   "shaft": "h6",
+   "out": {
+    "hole": [
+     7.0,
+     -18.0
+    ],
+    "shaft": [
+     0.0,
+     -16.0
+    ],
+    "max_clearance": 23.0,
+    "min_clearance": -18.0,
+    "kind": "transition"
+   }
+  },
+  {
+   "size": 50,
+   "hole": "N7",
+   "shaft": "h6",
+   "out": {
+    "hole": [
+     -8.0,
+     -33.0
+    ],
+    "shaft": [
+     0.0,
+     -16.0
+    ],
+    "max_clearance": 8.0,
+    "min_clearance": -33.0,
+    "kind": "transition"
+   }
+  },
+  {
+   "size": 50,
+   "hole": "M8",
+   "shaft": "h7",
+   "out": {
+    "hole": [
+     5.0,
+     -34.0
+    ],
+    "shaft": [
+     0.0,
+     -25.0
+    ],
+    "max_clearance": 30.0,
+    "min_clearance": -34.0,
+    "kind": "transition"
+   }
+  },
+  {
+   "size": 50,
+   "hole": "P7",
+   "shaft": "h6",
+   "out": {
+    "hole": [
+     -17.0,
+     -42.0
+    ],
+    "shaft": [
+     0.0,
+     -16.0
+    ],
+    "max_clearance": -1.0,
+    "min_clearance": -42.0,
+    "kind": "interference"
+   }
+  },
+  {
+   "size": 100,
+   "hole": "G7",
+   "shaft": "h6",
+   "out": {
+    "hole": [
+     47.0,
+     12.0
+    ],
+    "shaft": [
+     0.0,
+     -22.0
+    ],
+    "max_clearance": 69.0,
+    "min_clearance": 12.0,
+    "kind": "clearance"
+   }
+  },
+  {
+   "size": 30,
+   "hole": "H8",
+   "shaft": "f7",
+   "out": {
+    "hole": [
+     33.0,
+     0.0
+    ],
+    "shaft": [
+     -20.0,
+     -41.0
+    ],
+    "max_clearance": 74.0,
+    "min_clearance": 20.0,
+    "kind": "clearance"
+   }
+  },
+  {
+   "size": 80,
+   "hole": "JS7",
+   "shaft": "js6",
+   "out": {
+    "hole": [
+     15.0,
+     -15.0
+    ],
+    "shaft": [
+     9.5,
+     -9.5
+    ],
+    "max_clearance": 24.5,
+    "min_clearance": -24.5,
+    "kind": "transition"
+   }
+  },
+  {
+   "size": 2,
+   "hole": "K7",
+   "shaft": "h6",
+   "out": {
+    "hole": [
+     0.0,
+     -10.0
+    ],
+    "shaft": [
+     0.0,
+     -6.0
+    ],
+    "max_clearance": 6.0,
+    "min_clearance": -10.0,
+    "kind": "transition"
+   }
+  },
+  {
+   "size": 60,
+   "hole": "E9",
+   "shaft": "d9",
+   "out": {
+    "hole": [
+     134.0,
+     60.0
+    ],
+    "shaft": [
+     -100.0,
+     -174.0
+    ],
+    "max_clearance": 308.0,
+    "min_clearance": 160.0,
+    "kind": "clearance"
+   }
+  },
+  {
+   "size": 200,
+   "hole": "N9",
+   "shaft": "m6",
+   "out": {
+    "hole": [
+     0.0,
+     -115.0
+    ],
+    "shaft": [
+     46.0,
+     17.0
+    ],
+    "max_clearance": -17.0,
+    "min_clearance": -161.0,
+    "kind": "interference"
+   }
+  },
+  {
+   "size": 40,
+   "hole": "H7",
+   "shaft": "n6",
+   "out": {
+    "hole": [
+     25.0,
+     0.0
+    ],
+    "shaft": [
+     33.0,
+     17.0
+    ],
+    "max_clearance": 8.0,
+    "min_clearance": -33.0,
+    "kind": "transition"
+   }
+  },
+  {
+   "size": 65,
+   "hole": "H6",
+   "shaft": "e8",
+   "out": {
+    "hole": [
+     19.0,
+     0.0
+    ],
+    "shaft": [
+     -60.0,
+     -106.0
+    ],
+    "max_clearance": 125.0,
+    "min_clearance": 60.0,
+    "kind": "clearance"
+   }
+  }
+ ],
+ "clearance": [
+  {
+   "c0_um": 20,
+   "d": 25,
+   "D": 52,
+   "shaft_interference_um": 10,
+   "dT_inner_outer": 10,
+   "out": {
+    "residual": 7.505984251968504,
+    "inner_fit": 7.874015748031496,
+    "outer_fit": 0.0,
+    "temperature": 4.62,
+    "F": 31.75,
+    "E": 45.25,
+    "preloaded": false
+   }
+  },
+  {
+   "c0_um": 35,
+   "d": 50,
+   "D": 90,
+   "shaft_interference_um": 20,
+   "housing_interference_um": 8,
+   "dT_inner_outer": 5,
+   "F": 60.0,
+   "E": 80.0,
+   "d_bore_shaft": 20,
+   "D_housing_outer": 130,
+   "out": {
+    "residual": 9.090211640211638,
+    "inner_fit": 15.75,
+    "outer_fit": 5.9597883597883605,
+    "temperature": 4.2,
+    "F": 60.0,
+    "E": 80.0,
+    "preloaded": false
+   }
+  }
+ ],
+ "viscosity": [
+  {
+   "nu40": 46,
+   "nu100": 6.8,
+   "t": 70,
+   "nu": 14.847255274121892
+  },
+  {
+   "nu40": 68,
+   "nu100": 8.7,
+   "t": 60,
+   "nu": 28.65873183252306
+  },
+  {
+   "nu40": 220,
+   "nu100": 19.0,
+   "t": 80,
+   "nu": 35.604647899881996
+  },
+  {
+   "nu40": 32,
+   "nu100": 5.4,
+   "t": 20,
+   "nu": 86.27785737773017
+  },
+  {
+   "nu40": 460,
+   "nu100": 30.5,
+   "t": 100,
+   "nu": 30.50000000000007
+  }
+ ],
+ "viscosity_inverse": [
+  {
+   "nu40": 46,
+   "nu100": 6.8,
+   "nu": 20,
+   "t": 60.88136145298728
+  }
+ ],
+ "water": [
+  {
+   "t": 4,
+   "rho": 999.9749477037103,
+   "mu": 0.0015470992036886464
+  },
+  {
+   "t": 20,
+   "rho": 998.2067455596167,
+   "mu": 0.0010017487594089526
+  },
+  {
+   "t": 40,
+   "rho": 992.2152091324414,
+   "mu": 0.0006514278843596057
+  }
+ ],
+ "air": [
+  {
+   "t": 20,
+   "p": 101325,
+   "rho": 1.2041183163746156,
+   "mu": 1.813322120356043e-05,
+   "c": 343.23197767690584
+  },
+  {
+   "t": 0,
+   "p": 101325,
+   "rho": 1.2922836699440552,
+   "mu": 1.716e-05,
+   "c": 331.31675251939794
+  },
+  {
+   "t": 40,
+   "p": 90000,
+   "rho": 1.00122697584704,
+   "mu": 1.907486185194122e-05,
+   "c": 354.74722056698346
+  }
+ ],
+ "units": [
+  {
+   "v": 10,
+   "frm": "mm/s",
+   "to": "in/s",
+   "out": 0.39370078740157477
+  },
+  {
+   "v": 1,
+   "frm": "in/s",
+   "to": "mm/s",
+   "out": 25.4
+  },
+  {
+   "v": 1,
+   "frm": "g",
+   "to": "m/s2",
+   "out": 9.80665
+  },
+  {
+   "v": 3000,
+   "frm": "rpm",
+   "to": "Hz",
+   "out": 50.0
+  },
+  {
+   "v": 100,
+   "frm": "N",
+   "to": "lbf",
+   "out": 22.48089430997105
+  },
+  {
+   "v": 7.5,
+   "frm": "kW",
+   "to": "hp",
+   "out": 10.057665671962708
+  },
+  {
+   "v": 100,
+   "frm": "C",
+   "to": "F",
+   "out": 212.0
+  },
+  {
+   "v": -40,
+   "frm": "F",
+   "to": "C",
+   "out": -40.0
+  },
+  {
+   "v": 6,
+   "frm": "bar",
+   "to": "psi",
+   "out": 87.02264263812553
+  },
+  {
+   "v": 300,
+   "frm": "K",
+   "to": "C",
+   "out": 26.850000000000023
+  },
+  {
+   "v": 1,
+   "frm": "lbf",
+   "to": "N",
+   "out": 4.4482216152605
+  }
+ ]
+}
