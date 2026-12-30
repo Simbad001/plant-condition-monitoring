@@ -199,6 +199,44 @@
    "why": "MLE with suspensions"
   },
   {
+   "fn": "weibullMle",
+   "args": [
+    [
+     54,
+     187,
+     216,
+     240,
+     244,
+     335,
+     361,
+     373,
+     375,
+     386
+    ],
+    [
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500
+    ]
+   ],
+   "expect": {
+    "beta": 1.720797260801357,
+    "eta": 606.527558003572,
+    "loglik": -75.13461816447487,
+    "failures": 10,
+    "suspensions": 10,
+    "method": "maximum likelihood"
+   },
+   "why": "NIST e-Handbook 8.4.1.3: 10 failures, 10 removed at 500 h"
+  },
+  {
    "fn": "weibullSummary",
    "args": [
     1.5,
@@ -1650,6 +1688,105 @@
    "value": 81.88,
    "tol": 0.0005,
    "source": "Lawless: u = 4.405 -> eta 81.9; scipy weibull_min.fit 81.8783"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     54,
+     187,
+     216,
+     240,
+     244,
+     335,
+     361,
+     373,
+     375,
+     386
+    ],
+    [
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500
+    ]
+   ],
+   "path": "beta",
+   "value": 1.7208,
+   "tol": 5e-05,
+   "source": "NIST/SEMATECH e-Handbook 8.4.1.3 (sources/), shape 1.7208"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     54,
+     187,
+     216,
+     240,
+     244,
+     335,
+     361,
+     373,
+     375,
+     386
+    ],
+    [
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500
+    ]
+   ],
+   "path": "eta",
+   "value": 606.528,
+   "tol": 5e-06,
+   "source": "NIST e-Handbook 8.4.1.3, characteristic life 606.5280 h"
+  },
+  {
+   "fn": "weibullMle",
+   "args": [
+    [
+     54,
+     187,
+     216,
+     240,
+     244,
+     335,
+     361,
+     373,
+     375,
+     386
+    ],
+    [
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500,
+     500
+    ]
+   ],
+   "path": "loglik",
+   "value": -75.135,
+   "tol": 1e-05,
+   "source": "NIST e-Handbook 8.4.1.3, log-likelihood -75.135"
   },
   {
    "fn": "weibullMle",

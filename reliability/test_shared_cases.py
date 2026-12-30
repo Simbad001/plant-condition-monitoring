@@ -45,15 +45,23 @@ def check(name, diff):
     print(f"{'FAIL' if diff else 'ok  '}  {name}{': ' + diff if diff else ''}")
 
 
+def run(fn, *args):
+    """A crash is a failed check, not the end of the run."""
+    try:
+        return fn(*args), None
+    except Exception as e:                              # noqa: BLE001
+        return None, f"crashed with {type(e).__name__}: {e}"
+
+
 for c in DATA["cases"]:
-    got = json.loads(json.dumps(FN[c["fn"]](*c["args"])))          # same shape as the JSON (tuples -> lists)
-    check(f"case {c['fn']}: {c['why']}", same(got, c["expect"]))
+    got, err = run(lambda: json.loads(json.dumps(FN[c["fn"]](*c["args"]))))   # same shape as the JSON
+    check(f"case {c['fn']}: {c['why']}", err or same(got, c["expect"]))
 
 for r in DATA["references"]:
-    got = get(FN[r["fn"]](*r["args"]), r["path"])
-    ok = abs(got - r["value"]) <= r["tol"] * abs(r["value"]) + (1e-12 if r["tol"] == 0 else 0)
+    got, err = run(lambda: float(get(FN[r["fn"]](*r["args"]), r["path"])))
+    ok = err is None and abs(got - r["value"]) <= r["tol"] * abs(r["value"]) + (1e-12 if r["tol"] == 0 else 0)
     check(f"reference {r['fn']} {r['path'] or 'value'} = {r['value']} ({r['source']})",
-          None if ok else f"got {got!r}")
+          None if ok else (err or f"got {got!r}"))
 
 for m in DATA["monteCarlo"]:
     sim = FN["monteCarlo"](*m["args"])

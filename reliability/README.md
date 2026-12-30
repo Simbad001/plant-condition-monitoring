@@ -15,7 +15,8 @@ Started 30 Dec 2026.
 | `reliability.py` | all the tools below |
 | `make_cases.py` | builds `docs/shared-cases/reliability.json`; `--ts PATH` also writes the TypeScript copy for PlantPulse (`src/monitoring/reliability-cases.ts`) |
 | `test_reliability.py` | closed forms, hand calculations, scipy cross-checks (26 tests) |
-| `test_shared_cases.py` | the shared cases, the independent references and the Monte Carlo checks (77 checks) |
+| `sources/` | downloaded reference pages used for the checks, listed in `sources/sources.md` |
+| `test_shared_cases.py` | the shared cases, the independent references and the Monte Carlo checks (81 checks) |
 
 Run: `python -I test_reliability.py` and `python -I test_shared_cases.py` (numpy and scipy are used only in the tests). After changing `reliability.py`, run `python -I make_cases.py` and then `python -I make_cases.py --ts <PlantPulse>/src/monitoring/reliability-cases.ts`, and run both test sets in both repos.
 
@@ -116,7 +117,8 @@ Redundancy: two trains in parallel raise B10 by x2.46 but MTTF only by x1.37 (35
 ## Sources and checks
 
 - Rank regression: Simbad `src/lib/fleet-life.ts` `weibullFit`, run on 30 Dec 2026 on four data sets. The shared cases hold its beta, eta and R^2 to 1e-9. Lives placed exactly on Bernard ranks of beta 2 / eta 10,000 give back beta 2 and eta 10,000 (the Simbad duty-life test).
-- Maximum likelihood: Lieblein and Zelen's 23 ball-bearing lives (millions of revolutions), the classic example in Lawless, *Statistical Models and Methods for Lifetime Data* (Wiley), give beta 2.102 and eta 81.88. The Lawless figures are quoted from memory and were not re-read for this work, but scipy `weibull_min.fit(floc=0)` gives the same (2.10206, 81.8783). With suspensions, the tool was checked against scipy Nelder-Mead on the censored log-likelihood (two data sets, 1e-6).
+- Maximum likelihood with suspensions: NIST/SEMATECH e-Handbook of Statistical Methods, section 8.4.1.3 "A Weibull maximum likelihood estimation example" (https://itl.nist.gov/div898/handbook/apr/section4/apr413.htm, saved in `sources/`, see `sources/sources.md`). The data are 10 failures (54 to 386 h) and 10 units removed at 500 h. NIST gives shape 1.7208, characteristic life 606.5280 h and log-likelihood -75.135; this tool gives 1.720797, 606.5276 and -75.1346. This is a shared reference case.
+- Maximum likelihood, no suspensions: Lieblein and Zelen's 23 ball-bearing lives (millions of revolutions), the classic example in Lawless, *Statistical Models and Methods for Lifetime Data* (Wiley), give beta 2.102 and eta 81.88. The Lawless figures are quoted from memory and were not re-read for this work, but scipy `weibull_min.fit(floc=0)` gives the same (2.10206, 81.8783). With suspensions, the tool was checked against scipy Nelder-Mead on the censored log-likelihood (two data sets, 1e-6).
 - Standby, k-of-n and beta-factor: hand calculations in the tests and references, for example 2-of-3 at 0.9 = 0.972, cold standby e^-1 (1 + 0.9) = 0.69897, and 1oo2 with 10 % common cause = 0.001080919.
 - Age replacement: scipy `minimize_scalar` on C(T) with `quad` (T* = 354.574 for beta 2.5, eta 1000, Cp 1, Cf 10), and the optimality condition h(T) * integral R - F(T) = Cp / (Cf - Cp).
 - Spares: scipy.stats.poisson cdf and pmf.

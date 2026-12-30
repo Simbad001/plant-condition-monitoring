@@ -37,6 +37,7 @@ TWO = {"type": "parallel", "children": [TRAIN, TRAIN]}
 LZ = [17.88, 28.92, 33.00, 41.52, 42.12, 45.60, 48.48, 51.84, 51.96, 54.12, 55.56, 67.80, 68.64, 68.64, 68.88,
       84.12, 93.12, 98.64, 105.12, 105.84, 127.92, 128.04, 173.40]
 F5, S3 = [4000, 6000, 7000, 9000, 12000], [15000, 15000, 15000]
+NIST_F, NIST_S = [54, 187, 216, 240, 244, 335, 361, 373, 375, 386], [500] * 10
 F6, S6 = [1500, 2300, 3100, 4800, 6200, 8000], [2000, 5000, 7000]
 Q12 = [10000 * (-__import__("math").log(1 - (i + 0.7) / 12.4)) ** 0.5 for i in range(12)]
 COLD = {"type": "standby", "switch": 0.9, "dormant": 0.0, "children": [wb("pump A", 1.0, eta=1000), wb("pump B", 1.0, eta=1000)]}
@@ -74,6 +75,7 @@ CALLS = [
     ("weibullMle", [LZ, []], "Lieblein-Zelen 23 ball bearings (millions of revolutions)"),
     ("weibullMle", [F5, S3], "MLE with suspensions"),
     ("weibullMle", [F6, S6], "MLE with suspensions"),
+    ("weibullMle", [NIST_F, NIST_S], "NIST e-Handbook 8.4.1.3: 10 failures, 10 removed at 500 h"),
     ("weibullSummary", [1.5, 89600.0], "B10, B50, MTTF of one Weibull"),
     ("etaFromB10", [20000, 1.5], "bearing B10 20,000 h, beta 1.5"),
     ("machineStats", [CASES_IN, "2026-01-01T00:00:00Z", "2027-01-01T00:00:00Z"], "year 2026, one open case, one repair past the year end"),
@@ -121,6 +123,9 @@ REFS = [
     ("weibullRr", [Q12, []], "eta", 10000.0, 1e-9, "same"),
     ("weibullMle", [LZ, []], "beta", 2.102, 5e-4, "Lawless, Statistical Models and Methods for Lifetime Data: b = 0.476 -> beta 2.10; scipy weibull_min.fit 2.10206"),
     ("weibullMle", [LZ, []], "eta", 81.88, 5e-4, "Lawless: u = 4.405 -> eta 81.9; scipy weibull_min.fit 81.8783"),
+    ("weibullMle", [NIST_F, NIST_S], "beta", 1.7208, 5e-5, "NIST/SEMATECH e-Handbook 8.4.1.3 (sources/), shape 1.7208"),
+    ("weibullMle", [NIST_F, NIST_S], "eta", 606.5280, 5e-6, "NIST e-Handbook 8.4.1.3, characteristic life 606.5280 h"),
+    ("weibullMle", [NIST_F, NIST_S], "loglik", -75.135, 1e-5, "NIST e-Handbook 8.4.1.3, log-likelihood -75.135"),
     ("weibullMle", [F5, S3], "beta", 1.78084544, 1e-6, "scipy Nelder-Mead on the censored log-likelihood"),
     ("weibullMle", [F5, S3], "eta", 14353.4417, 1e-6, "scipy Nelder-Mead on the censored log-likelihood"),
     ("systemLife", [TRAIN], "b10", 6004, 1e-4, "task worked example (about 6,004 h); scipy brentq 6004.25"),
@@ -178,7 +183,7 @@ def write_ts(data, path):
         "export type SharedRef = { fn: string; args: unknown[]; path: string; value: number; tol: number; source: string };\n"
         "export type SharedMc = { args: unknown[]; compare: Record<string, [string, unknown[], string]>; tol: number; why: string };\n"
         "export const reliabilityCases: { about: string; cases: SharedCase[]; references: SharedRef[]; monteCarlo: SharedMc[] } =\n"
-        f"{body};\n", encoding="utf-8")
+        f"{body};\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
@@ -186,7 +191,7 @@ if __name__ == "__main__":
         data = json.loads(OUT.read_text(encoding="utf-8"))
     else:
         data = build()
-        OUT.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+        OUT.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"wrote {OUT} ({len(data['cases'])} cases, {len(data['references'])} references)")
     if "--ts" in sys.argv:
         p = sys.argv[sys.argv.index("--ts") + 1]
