@@ -134,7 +134,9 @@ def detect(x, fs, base, c=CFG):
         elif ratio["hf_rms"] > 1.9 and ratio["bpfo"] < 3 and ratio["bpfi"] < 3 and ratio["bsf"] < 3:
             # cavitation is random broadband noise: only when no bearing defect tone is present (27 Dec fix:
             # ball damage used to be read as cavitation because no BSF check existed)
-            fault = "cavitation (check suction pressure)"
+            # Real recordings (real_data/README.md, 30 Dec): damaged bearings often show no clear tone,
+            # so this pattern alone cannot separate the two and the answer names both.
+            fault = "cavitation or bearing damage (check suction pressure and the bearing)"
         elif ratio["harm"] > 1.9 and ratio["harm"] > ratio["a1x"]:
             fault = "mechanical looseness"
         elif ratio["a2x"] > 1.9 and ratio["a2x"] > ratio["a1x"]:
