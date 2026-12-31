@@ -38,12 +38,15 @@ Both sets are examples. The owner has to choose one set with the plant. Until th
 
 In the database, people report findings with `pm_report()`. A server job uses `pm_report_server()`, which only the service role may call.
 
+A database made with an older `schema.sql` is brought up to date with `database/upgrade_alarm_path.sql` (run once). A new database needs only `schema.sql`.
+
 ## Tests
 
 ```
 node tests/diagnosis_check.js
 node tests/real_data_check.js app/index.html <path to SKAB/data>
 cd database && npm install @electric-sql/pglite && node test_schema.mjs
+node test_alarm_path.mjs
 ```
 
 Results of 27 Dec 2026:
@@ -60,7 +63,8 @@ Results of 27 Dec 2026:
 | Sensor stuck at a bad value | recognised on 550 of 550 signals (0 before) |
 | Real pump bench (SKAB), limits only | 14 of 34 faults seen, no false warning in 35 files |
 | Same, with early signs | 30 of 34 seen; early signs also at 4.8 % of healthy points |
-| Database rules | 53 of 53 checks in a Postgres test engine; not yet run on Supabase or Lovable |
+| Database rules | 93 of 93 checks in a Postgres test engine (31 Dec 2026); not yet run on Supabase or Lovable |
+| Alarm path upgrade | 37 of 37 checks: an old database upgraded, and a fresh schema (31 Dec 2026) |
 
 The simulated tests use random numbers, so the counts change a little from run to run. Simulated results show that the logic is consistent, not that it works in a plant. Some settings were chosen on the same SKAB files, so new data can give weaker results.
 
