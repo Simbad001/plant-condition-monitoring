@@ -7,7 +7,7 @@ Notes and code for monitoring a whole process plant, machine by machine. We star
 ## Layout
 
 ```
-machine_guide/     64 machine modules in modules/family_*, test harness, saved results, machine-catalogue.csv
+machine_guide/     65 machine modules in modules/family_*, test harness, saved results, machine-catalogue.csv
 detection_logic/   how the modules detect and escalate today, and cm_engine, a tested upgrade of that chain
 plant_layout/      browser planner: draw the plant, get sensor points, cable estimate, walk route, criticality,
                    P&ID layer, labels, and a live health table fed from the edge boxes over MQTT
@@ -47,11 +47,11 @@ python -I scenario.py        # the 72-hour plant story, writes scenario-report.m
 
 ## Results
 
-Each module's main test names every fault at severity 1.0 and raises no false alarm on the healthy run; the faults it misses are mild ones (severity 0.3) still rated healthy, 192 of 1,002 over all 64 modules. Since 28 Dec the test prints both numbers and the harnesses score by fault key, so a message that names another fault first no longer counts as right. The saved outputs are next to the modules. The random re-check (`machine_guide/recheck_all_modules.txt`) runs 96 more cases per module with other seeds, 6144 in total: 2 were named as the wrong fault, both mild cases (3.4 oil debris read as uneven load sharing, 8.1 tool wear read as thermal drift). Mild faults are often still rated healthy; that is a miss, and the per-chapter numbers are in `machine_guide/README.md`.
+Each module's main test names every fault at severity 1.0 and raises no false alarm on the healthy run; the faults it misses are mild ones (severity 0.3) still rated healthy, 192 of 1,002 over the first 64 modules (3.10, added on 30 Dec, misses 3 of 36). Since 28 Dec the test prints both numbers and the harnesses score by fault key, so a message that names another fault first no longer counts as right. The saved outputs are next to the modules. The random re-check (`machine_guide/recheck_all_modules.txt`) runs 96 more cases per module with other seeds, 6144 in total: 2 were named as the wrong fault, both mild cases (3.4 oil debris read as uneven load sharing, 8.1 tool wear read as thermal drift). Mild faults are often still rated healthy; that is a miss, and the per-chapter numbers are in `machine_guide/README.md`.
 
 Those re-check seeds are close to the ones the limits were tuned on. On 28 Dec all modules and types were run on a new block of seeds with nothing tuned, 335,300 cases (`machine_guide/fresh_seed_summary.txt`). Strong faults were named in 94 % of the base-machine cases and 97 % of the type cases, mild faults in 54 % and 59 %. The "0 wrong" result does not hold there: 38 of 64 modules named a wrong fault at least once, 75 times in 106,800 base-machine cases (7 false alarms on 6,400 healthy runs) and 145 times in 228,500 type cases (13 false alarms on 14,500 healthy runs). The per-chapter numbers are in `machine_guide/README.md`.
 
-The modules also cover machine types (pipe materials, valve designs, conveyor kinds and so on), 287 types over the 10 families, each checked with the same tests. The type outputs are saved as `*_types_output.txt`. The failure-mode catalogue, `machine_guide/machine-catalogue.csv`, now has 861 rows.
+The modules also cover machine types (pipe materials, valve designs, conveyor kinds and so on), 297 types over the 10 families (10 of them added with chapter 3.10 on 30 Dec), each checked with the same tests. The type outputs are saved as `*_types_output.txt`. The failure-mode catalogue, `machine_guide/machine-catalogue.csv`, now has 889 rows.
 
 The detection demo is small but clear on two points. A one-day spike raised an alarm in every run with the current logic and in none with the upgrade, and a sensor frozen at a plausible value was read as a machine fault on every sample by the current logic, while the upgrade flagged the sensor after 2 days. See `detection_logic/comparison.md`.
 

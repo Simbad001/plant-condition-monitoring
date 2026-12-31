@@ -4,7 +4,7 @@ import os, glob
 _here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [_here] + sorted(glob.glob(os.path.join(_here, 'modules', 'family_*')))
 from _fault_key import fault_key
-import m1_1_centrifugal_pump as a, m1_2_pd_pump as b, m1_3_fan as c, m1_4_axial_fan as d, m1_5_centrifugal_compressor as e, m1_6_screw_compressor as f6, m1_7_recip_compressor as g7, m1_8_vacuum_pump as h8, m1_9_agitator as i9, m1_10_decanter as j10, m2_1_induction_motor as k21, m2_2_mv_motor as l22, m2_3_synchronous_motor as m23, m2_4_dc_motor as n24, m2_5_steam_turbine as o25, m2_6_gas_turbine as p26, m2_7_engine as q27, m2_8_hydraulic_motor as r28, m3_1_rolling_bearing as s31, m3_2_plain_bearing as t32, m3_3_gearbox as u33, m3_4_planetary as v34, m3_5_worm_gearbox as w35, m3_6_coupling as x36, m3_7_belt_drive as y37, m3_8_chain_drive as z38, m3_9_spindle as z39, m4_1_shell_tube_hx as hx41, m4_2_plate_hx as hx42, m4_3_air_cooler as hx43, m4_4_cooling_tower as ct44, m4_5_boiler as bo45, m4_6_fired_heater as fh46, m5_1_pressure_vessel as pv51, m5_2_storage_tank as st52, m5_3_column_reactor as cr53, m5_4_filter_strainer as fs54, m6_1_process_piping as pp61, m6_2_control_valve as cv62, m6_3_onoff_valve as ov63, m6_4_safety_relief_valve as sr64, m6_5_steam_trap as st65, m6_6_compressed_air as ca66, m7_1_belt_conveyor as bc71, m7_2_screw_conveyor as sc72, m7_3_bucket_elevator as be73, m7_4_crane_hoist as ch74, m7_5_robot_arm as ra75, m7_5b_inspection_robot as ir75, m7_6_forklift_agv as fa76, m8_1_cnc_machine as cn81, m8_2_press as pr82, m8_3_injection_moulding as im83, m8_4_extruder as ex84, m8_5_rolls as rl85, m8_6_hydraulic_unit as hp86, m9_1_power_transformer as tr91, m9_2_switchgear as sw92, m9_3_vfd as vf93, m9_4_cables as cb94, m9_5_ups_battery as up95, m10_1_sensors as se101, m10_2_plc_dcs as pl102, m10_3_sis as si103
+import m1_1_centrifugal_pump as a, m1_2_pd_pump as b, m1_3_fan as c, m1_4_axial_fan as d, m1_5_centrifugal_compressor as e, m1_6_screw_compressor as f6, m1_7_recip_compressor as g7, m1_8_vacuum_pump as h8, m1_9_agitator as i9, m1_10_decanter as j10, m2_1_induction_motor as k21, m2_2_mv_motor as l22, m2_3_synchronous_motor as m23, m2_4_dc_motor as n24, m2_5_steam_turbine as o25, m2_6_gas_turbine as p26, m2_7_engine as q27, m2_8_hydraulic_motor as r28, m3_1_rolling_bearing as s31, m3_2_plain_bearing as t32, m3_3_gearbox as u33, m3_4_planetary as v34, m3_5_worm_gearbox as w35, m3_6_coupling as x36, m3_7_belt_drive as y37, m3_8_chain_drive as z38, m3_9_spindle as z39, m3_10_magnetic_bearing as z310, m4_1_shell_tube_hx as hx41, m4_2_plate_hx as hx42, m4_3_air_cooler as hx43, m4_4_cooling_tower as ct44, m4_5_boiler as bo45, m4_6_fired_heater as fh46, m5_1_pressure_vessel as pv51, m5_2_storage_tank as st52, m5_3_column_reactor as cr53, m5_4_filter_strainer as fs54, m6_1_process_piping as pp61, m6_2_control_valve as cv62, m6_3_onoff_valve as ov63, m6_4_safety_relief_valve as sr64, m6_5_steam_trap as st65, m6_6_compressed_air as ca66, m7_1_belt_conveyor as bc71, m7_2_screw_conveyor as sc72, m7_3_bucket_elevator as be73, m7_4_crane_hoist as ch74, m7_5_robot_arm as ra75, m7_5b_inspection_robot as ir75, m7_6_forklift_agv as fa76, m8_1_cnc_machine as cn81, m8_2_press as pr82, m8_3_injection_moulding as im83, m8_4_extruder as ex84, m8_5_rolls as rl85, m8_6_hydraulic_unit as hp86, m9_1_power_transformer as tr91, m9_2_switchgear as sw92, m9_3_vfd as vf93, m9_4_cables as cb94, m9_5_ups_battery as up95, m10_1_sensors as se101, m10_2_plc_dcs as pl102, m10_3_sis as si103
 
 def base_of(feats):
     return {k: np.mean([r[k] for r in feats], axis=0) for k in feats[0]}
@@ -71,6 +71,8 @@ B38 = z38.baseline()
 mods["3.8 chain drive"] = (z38.WANT, lambda f, s, sd, pl: z38.detect(z38.features(z38.simulate(f, s, seed=sd)), B38))
 B39 = z39.baseline()
 mods["3.9 spindle"] = (z39.WANT, lambda f, s, sd, pl: z39.detect(z39.features(z39.simulate(f, s, seed=sd)), B39))
+B310 = z310.baseline()
+mods["3.10 magnetic bearing"] = (z310.WANT, lambda f, s, sd, pl: z310.detect(z310.features(z310.simulate(f, s, seed=sd)), B310))
 B41 = hx41.baseline()
 mods["4.1 shell-and-tube HX"] = (hx41.WANT, lambda f, s, sd, pl: hx41.detect(hx41.features(hx41.simulate(f, s, seed=sd)), B41))
 B42 = hx42.baseline()
@@ -147,7 +149,7 @@ B103 = si103.baseline()
 mods["10.3 safety instrumented system"] = (si103.WANT, lambda f, s, sd, pl: si103.detect(si103.features(si103.simulate(f, s, seed=sd)), B103))
 mods["1.5 centrifugal compressor"] = (e.WANT, lambda f, s, sd, pl: e.detect(e.features(e.simulate(f, s, seed=sd)), Be))
 
-for name in sorted(mods) if len(sys.argv) < 2 else [n for n in sorted(mods) if n.startswith(sys.argv[1])]:
+for name in sorted(mods) if len(sys.argv) < 2 else [n for n in sorted(mods) if n.split()[0] == sys.argv[1] or (" " in sys.argv[1] and n.startswith(sys.argv[1]))]:
     want, run = mods[name]
     names = list(want)
     for label, lo, hi, n0 in (("fresh 0.3-1.0", 0.3, 1.0, 200), ("mild 0.12-0.45", 0.12, 0.45, 500)):
