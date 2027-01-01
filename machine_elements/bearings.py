@@ -304,8 +304,8 @@ AISO_CAP = 50.0
 def a_iso(kind, kappa, ec, cu, P):
     """Life modification factor a_ISO (ISO 281:2007 clause 9.3), capped at 50.
     x = eC Cu / P (thrust: eC Cu / (3 Pa) ball, / (2.5 Pa) roller).
-    a_ISO = 0.1 [1 - (c1 - c2/kappa^e)^q x^w]^v, kappa limited to 0.1..4 (above 4 use 4).
-    Returns (value, notes)."""
+    a_ISO = 0.1 [1 - (c1 - c2/kappa^e)^q x^w]^v, kappa limited to 4 (above 4 use 4). Below kappa 0.1 the ISO 281
+    calculation is not valid, so no value is given (None). Returns (value or None, notes)."""
     if kind not in _AISO:
         raise ValueError(f"kind must be one of {list(_AISO)}")
     if not (kappa > 0 and P > 0 and cu >= 0 and 0 <= ec <= 1):
@@ -317,8 +317,8 @@ def a_iso(kind, kappa, ec, cu, P):
         k = 4.0
         notes.append("kappa above 4: 4 used (ISO 281)")
     if k < 0.1:
-        k = 0.1
-        notes.append("kappa below 0.1: outside ISO 281, 0.1 used; expect wear, the life value is not reliable")
+        notes.append("kappa below 0.1: outside ISO 281, the calculation is not valid (no a_ISO); expect wear")
+        return None, notes
     c2, e = lo if k < 0.4 else mid if k < 1 else hi
     x = ec * cu / (div * P)
     base = c1 - c2 / k ** e
@@ -348,7 +348,7 @@ def modified_life_hours(C, P, rpm, roller, reliability_pct=90, nu=None, dm=None,
         out.update(a_iso=a, kappa=kappa, nu1=nu1, notes=notes)
     else:
         out["notes"].append("a_ISO = 1 (viscosity, dm, eC or Cu not given)")
-    out["Lnmh"] = a1 * out["a_iso"] * l10
+    out["Lnmh"] = None if out["a_iso"] is None else a1 * out["a_iso"] * l10
     return out
 
 

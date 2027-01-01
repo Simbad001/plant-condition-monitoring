@@ -182,6 +182,8 @@ class Life(unittest.TestCase):
         self.assertTrue(notes)
         self.assertEqual(B.a_iso("radial ball", 6.0, 0.5, 0.335, 1.0)[0], B.a_iso("radial ball", 4.0, 0.5, 0.335, 1.0)[0])
         self.assertIn("below 0.1", B.a_iso("radial ball", 0.05, 0.5, 0.335, 1.0)[1][0])
+        # below kappa 0.1 the ISO 281 calculation is not valid: no value, and no modified life
+        self.assertIsNone(B.a_iso("radial ball", 0.05, 0.5, 0.335, 1.0)[0])
         # more viscosity, cleaner oil, lighter load -> higher a_ISO
         self.assertLess(B.a_iso("radial ball", 0.5, 0.5, 0.335, 1)[0], B.a_iso("radial ball", 2, 0.5, 0.335, 1)[0])
         self.assertLess(B.a_iso("radial ball", 1, 0.3, 0.335, 1)[0], B.a_iso("radial ball", 1, 0.8, 0.335, 1)[0])
