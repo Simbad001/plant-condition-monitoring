@@ -73,6 +73,13 @@ class Tolerances(unittest.TestCase):
         # IT12..IT16 = 10 x IT7..IT11; the old rounded formula gave 85 and 540 um at 3 mm
         self.assertEqual([FI.it_value(2, g)[0] for g in range(12, 17)], [100, 140, 250, 400, 600])
         self.assertEqual(FI.it_value(450, 16)[0], 4000)
+        # ISO 286-1 Table 3 special cases
+        self.assertEqual(FI.hole_limits("M", 6, 280), (-9.0, -41.0))            # M6 250-315 mm: ES = -9 (IT6 = 32)
+        with self.assertRaises(ValueError):
+            FI.hole_limits("K", 9, 50)                                           # K above IT8 only up to 3 mm
+        # raceway estimate (NSK E728 4.5): outer (4D + d)/5 for ball, (3D + d)/4 for roller
+        self.assertEqual(FI.raceway_diameters(25, 52), (31.75, 46.6))
+        self.assertEqual(FI.raceway_diameters(25, 52, ball=False), (31.75, 45.25))
 
     def test_range_edges(self):
         self.assertEqual(FI.range_index(50), 5)

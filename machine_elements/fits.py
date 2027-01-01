@@ -132,8 +132,9 @@ def shaft_limits(letter, grade, size):
 def hole_limits(letter, grade, size):
     """(ES, EI) in um for a hole tolerance such as H7 -> hole_limits('H', 7, 50) = (25, 0).
     D..H: EI = -es of the shaft letter. JS: +-IT/2. K, M, N (up to IT8) and P (up to IT7):
-    ES = -ei + delta, delta = IT(n) - IT(n-1) (no delta up to 3 mm). Above those grades: K, N: ES = 0
-    (for sizes over 3 mm), M, P: ES = -ei."""
+    ES = -ei + delta, delta = IT(n) - IT(n-1) (no delta up to 3 mm). Above those grades: N: ES = 0 (over 3 mm),
+    M, P: ES = -ei. ISO 286-1 Table 3 special cases: M6 from 250 to 315 mm has ES = -9 um (not -11); K above IT8
+    is given only up to 3 mm and N above IT8 not up to 1 mm, so those raise an error."""
     if letter not in HOLE_LETTERS:
         raise ValueError(f"hole letter must be one of {HOLE_LETTERS}")
     it, _ = it_value(size, grade)
@@ -145,6 +146,12 @@ def hole_limits(letter, grade, size):
         return EI + it, EI
     ei = _shaft_fd(low, size, 7 if letter == "K" else grade)
     limit = 7 if letter == "P" else 8
+    if letter == "K" and grade > 8 and size > 3:
+        raise ValueError("K above IT8 is given by ISO 286-1 only up to 3 mm")
+    if letter == "N" and grade > 8 and size <= 1:
+        raise ValueError("N above IT8 is not used up to 1 mm (ISO 286-1)")
+    if letter == "M" and grade == 6 and 250 < size <= 315:
+        return -9.0, -9.0 - it
     if grade <= limit:
         delta = 0.0 if size <= 3 else it - it_value(size, grade - 1)[0]
         ES = -ei + delta
@@ -183,13 +190,14 @@ def fit(size, hole, shaft):
 STEEL_ALPHA = 12e-6     # 1/K, bearing and shaft steel
 
 
-def raceway_diameters(d, D):
-    """Rough raceway diameters when the maker's values are unknown: inner F = (3d + D)/4, outer E = (d + 3D)/4."""
-    return (3 * d + D) / 4, (d + 3 * D) / 4
+def raceway_diameters(d, D, ball=True):
+    """Rough raceway diameters when the maker's values are unknown. Outer E = (4D + d)/5 for ball bearings and
+    (3D + d)/4 for roller bearings (NSK technical catalogue E728, 4.5). Inner F = (3d + D)/4 (estimate, not from NSK)."""
+    return (3 * d + D) / 4, ((4 * D + d) / 5 if ball else (d + 3 * D) / 4)
 
 
 def residual_clearance(c0_um, d, D, shaft_interference_um=0.0, housing_interference_um=0.0, dT_inner_outer=0.0,
-                       F=None, E=None, d_bore_shaft=0.0, D_housing_outer=None, alpha=STEEL_ALPHA):
+                       F=None, E=None, d_bore_shaft=0.0, D_housing_outer=None, alpha=STEEL_ALPHA, ball=True):
     """Radial internal clearance left in service (um).
 
     c0_um                  clearance of the unmounted bearing (radial internal clearance, um)
@@ -197,6 +205,7 @@ def residual_clearance(c0_um, d, D, shaft_interference_um=0.0, housing_interfere
     housing_interference_um effective interference of the outer ring in the housing (um, diameter)
     dT_inner_outer         inner ring warmer than outer ring by this many kelvin
     F, E                   inner and outer raceway diameters (mm); estimated from d, D when not given
+    ball                   True for ball bearings, False for roller bearings (only used for the E estimate)
     d_bore_shaft           bore of a hollow shaft (mm), 0 for a solid shaft
     D_housing_outer        outside diameter of the housing around the ring (mm), None for a stiff, thick housing
 
@@ -206,7 +215,7 @@ def residual_clearance(c0_um, d, D, shaft_interference_um=0.0, housing_interfere
     temperature            dT_term = alpha dT dm, dm = (d + D)/2
     residual               c = c0 - dF - dE - dT_term
     Limits: not for light-alloy housings or very thin rings; rough raceway diameters give a few % error."""
-    Fe, Ee = raceway_diameters(d, D)
+    Fe, Ee = raceway_diameters(d, D, ball)
     F = F or Fe
     E = E or Ee
     d0 = d_bore_shaft or 0.0
