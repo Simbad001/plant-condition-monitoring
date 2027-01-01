@@ -69,7 +69,10 @@ class Tolerances(unittest.TestCase):
         # hand: 30..50 mm: D = sqrt(1500) = 38.73; i = 0.45 x 3.3833 + 0.0387 = 1.5612 um; IT7 = 16 i = 24.98
         self.assertAlmostEqual(FI.tolerance_factor(50), 1.5612, 4)
         self.assertAlmostEqual(FI.it_formula(50, 7), 24.98, 2)
-        self.assertEqual(FI.it_value(50, 12), (250.0, "formula"))         # 160 i = 249.8 -> 250 (table 250)
+        self.assertEqual(FI.it_value(50, 12), (250.0, "table"))           # 10 x IT7 = 250 (ISO 286-1 Table 1)
+        # IT12..IT16 = 10 x IT7..IT11; the old rounded formula gave 85 and 540 um at 3 mm
+        self.assertEqual([FI.it_value(2, g)[0] for g in range(12, 17)], [100, 140, 250, 400, 600])
+        self.assertEqual(FI.it_value(450, 16)[0], 4000)
 
     def test_range_edges(self):
         self.assertEqual(FI.range_index(50), 5)
