@@ -1025,14 +1025,14 @@
    "size": 50,
    "grade": 12,
    "value": 250.0,
-   "source": "formula",
+   "source": "table",
    "formula": 249.79887994163096
   },
   {
    "size": 10,
    "grade": 14,
    "value": 360.0,
-   "source": "formula",
+   "source": "table",
    "formula": 359.24682704119266
   }
  ],

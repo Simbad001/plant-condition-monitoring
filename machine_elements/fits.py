@@ -64,13 +64,14 @@ def it_formula(size, grade):
 
 
 def it_value(size, grade):
-    """Standard tolerance IT (um): the ISO table value for IT5..IT11, otherwise the formula value rounded
-    (to 1 um below 60, 5 um below 200, 10 um above). Returns (value, 'table' | 'formula')."""
+    """Standard tolerance IT (um), returned as (value, 'table'). IT5..IT11 come from the ISO table. IT12..IT16 are ten
+    times the grade five steps lower (ISO 286-1: from IT6 upwards the standard tolerances are multiplied by 10 at
+    each fifth step), so they are table values too, not rounded formula values."""
     if grade in IT_TABLE:
         return float(IT_TABLE[grade][range_index(size)]), "table"
-    v = it_formula(size, grade)
-    step = 1 if v < 60 else 5 if v < 200 else 10
-    return float(math.floor(v / step + 0.5) * step), "formula"
+    if 12 <= grade <= 16:
+        return float(10 * IT_TABLE[grade - 5][range_index(size)]), "table"
+    raise ValueError("grade must be IT5..IT16")
 
 
 def fd_formula(letter, size, grade=7):
